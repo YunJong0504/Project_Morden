@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+﻿// Copyright Epic Games, Inc. All Rights Reserved.
 
 #pragma once
 
@@ -84,6 +84,10 @@ public:
 	/** Handles jump pressed inputs from either controls or UI interfaces */
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoJumpEnd();
+
+	//[C++ 연동 실습] 블루프린터에서 호출해 화면에 확인 문구를 표시한다.
+	UFUNCTION(BlueprintCallable, Category="Learning")
+	void ShowLearningMessage();
 
 public:
 

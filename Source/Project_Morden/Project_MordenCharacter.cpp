@@ -1,6 +1,7 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+﻿// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Project_MordenCharacter.h"
+#include "Engine/Engine.h"
 #include "Engine/LocalPlayer.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -130,4 +131,13 @@ void AProject_MordenCharacter::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();
+}
+
+void AProject_MordenCharacter::ShowLearningMessage()
+{
+	//[C++ 연동 실습] 엔진이 유효할 때 확인 문구를 5초간 표시한다.
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Green, TEXT("C++ to Blueprint : OK"));
+	}
 }
