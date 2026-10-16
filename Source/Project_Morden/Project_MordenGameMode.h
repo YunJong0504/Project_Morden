@@ -32,6 +32,14 @@ public:
 	/** Constructor */
 	AProject_MordenGameMode();
 
+	//[진행 상태 조회] 현재 게임 단계를 반환한다. 상태는 변경하지 않는다.
+	UFUNCTION(BlueprintPure, Category="Game Flow")
+	EMordenGamePhase GetCurrentPhase() const;
+
+	//[진행 상태 변경] 전달받은 단계로 현재 상태를 변경한다. 화면 전환은 아직 처리하지 않는다.
+	UFUNCTION(BlueprintCallable, Category="Game Flow")
+	void SetCurrentPhase(EMordenGamePhase NewPhase);
+
 protected:
 	//[진행 상태] 현재 게임 단계. 상태 전환 기능은 이후에 구현한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Game Flow")
