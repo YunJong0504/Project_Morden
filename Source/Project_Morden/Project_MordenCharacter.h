@@ -123,6 +123,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Learning")
 	void ShowLearningMessage();
 
+	//[자동 카메라 제어] 행동·연출 상태에 따라 자동 회전을 차단하거나 허용한다.
+	UFUNCTION(BlueprintCallable, Category="Camera|Auto Follow")
+	void SetAutoCameraBlocked(bool bBlocked);
+
 protected:
 	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
@@ -156,6 +160,10 @@ protected:
 	//[카메라 피치 복귀] 기본 시선 각도로 따라붙는 보간 속도.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera|Auto Follow",meta = (ClampMin = "0.0", UIMin = "0.0"))
 	float AutoCameraPitchSpeed = 1.2f;
+
+	//[자동 카메라 제어] 구르기·공격·연출 중 자동 회전을 잠시 막는다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera|Auto Follow")
+	bool bAutoCameraBlocked = false;
 
 	//[카메라 자동 회전] 마지막 수동 시선 입력 이후 경과한 시간(초).
 	float TimeSinceLookInput = 0.f;

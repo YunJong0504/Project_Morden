@@ -262,8 +262,8 @@ void AProject_MordenCharacter::Tick(float DeltaTime)
 
 void AProject_MordenCharacter::UpdateAutoCamera(float DeltaTime)
 {
-	//[자동 회전 조건] 컨트롤러가 없거나 수동 조작 후 대기 중이면 처리하지 않는다.
-	if (!GetController() || TimeSinceLookInput < AutoCameraDelay)
+	//[자동 회전 조건] 차단 중이거나 컨트롤러가 없거나 대기 중이면 처리하지 않는다.
+	if (bAutoCameraBlocked || !GetController() || TimeSinceLookInput < AutoCameraDelay)
 	{
 		return;
 	}
@@ -320,4 +320,13 @@ void AProject_MordenCharacter::StopMove()
 	//[이동 기준 초기화] 다음 이동 입력에서 현재 카메라 방향을 새 기준으로 사용한다.
 	bHasMoveInput = false;
 	LastMoveInput = FVector2D::ZeroVector;
+}
+
+void AProject_MordenCharacter::SetAutoCameraBlocked(bool bBlocked)
+{
+	//[자동 카메라 제어] 전달받은 값으로 자동 회전 차단 상태를 갱신한다.
+	bAutoCameraBlocked = bBlocked;
+
+	//[자동 카메라 재개] 차단 해재 후에도 대기 시간을 거쳐 부드럽게 재개한다.
+	TimeSinceLookInput = 0.f;
 }
