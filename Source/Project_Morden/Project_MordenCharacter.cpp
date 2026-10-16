@@ -144,7 +144,10 @@ void AProject_MordenCharacter::ShowLearningMessage()
 
 void AProject_MordenCharacter::BeginPlay()
 {
-	//[체력 초기화] 블루프린터에 설정된 최대 체력을 시작 체력으로 사용한다.
+	//[체력 검증] 최대 체력이 최소 1 이상이 되도록 보정한다.
+	MaxHealth = FMath::Max(MaxHealth, 1.f);
+
+	//[체력 초기화] 검증된 최대 체력으로 현재 체력을 채운다.
 	CurrentHealth = MaxHealth;
 
 	//[시작 처리] 체력 초기화 후 부모의 시작 처리를 실행한다.

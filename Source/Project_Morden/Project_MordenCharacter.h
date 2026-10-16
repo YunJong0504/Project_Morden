@@ -91,7 +91,7 @@ public:
 
 protected:
 	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
 	float MaxHealth = 100.f;
 
 	//[체력 기초] 플레이 중 남은 체력. 시작 시 최대 체력으로 초기화한다.
