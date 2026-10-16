@@ -149,6 +149,14 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Auto Follow", meta=(ClampMin="0.0", UIMin="0.0"))
 	float AutoCameraYawSpeed = 3.f;
 
+	//[카메라 피치 복귀] 이동 중 돌아갈 기본 시선 각도. 음수는 아래쪽이다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Auto Follow", meta=(ClampMin="-89.0", ClampMax="89.0"))
+	float AutoCameraPitch = -8.f;
+
+	//[카메라 피치 복귀] 기본 시선 각도로 따라붙는 보간 속도.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera|Auto Follow",meta = (ClampMin = "0.0", UIMin = "0.0"))
+	float AutoCameraPitchSpeed = 1.2f;
+
 	//[카메라 자동 회전] 마지막 수동 시선 입력 이후 경과한 시간(초).
 	float TimeSinceLookInput = 0.f;
 

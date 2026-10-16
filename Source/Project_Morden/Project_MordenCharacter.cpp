@@ -289,12 +289,6 @@ void AProject_MordenCharacter::UpdateAutoCamera(float DeltaTime)
 	const float DirectionDot = FMath::Clamp(FVector::DotProduct(CameraForward, MoveDirection), -1.f, 1.f);
 	const float MoveAngle = FMath::RadiansToDegrees(FMath::Acos(DirectionDot));
 
-	//[뒤로 이동 제외] 카메라 정면에서 125도 이상 벗어나면 자동 회전하지 않는다.
-	if (MoveAngle >= 125.f)
-	{
-		return;
-	}
-
 	//[회전 강도] 95도까지는 전량 적용하고, 125도에 가까워질수록 약하게 만든다.
 	const float FollowWeight = FMath::GetMappedRangeValueClamped(FVector2D(95.f, 125.f), FVector2D(1.f, 0.f), MoveAngle);
 
@@ -312,6 +306,12 @@ void AProject_MordenCharacter::UpdateAutoCamera(float DeltaTime)
 	// [회전 적용] 위아래 시선은 유지하고 좌우 회전만 변경한다.
 	FRotator NewRotation = ControlRotation;
 	NewRotation.Yaw = FRotator::NormalizeAxis(ControlRotation.Yaw + YawStep);
+
+	// [카메라 피치 복귀] 이동 중 기본 내려다봄 각도로 부드럽게 돌아간다.
+	const float PitchAlpha = 1.f - FMath::Exp(-AutoCameraPitchSpeed * DeltaTime);
+	const float PitchDifference = FMath::FindDeltaAngleDegrees(ControlRotation.Pitch, AutoCameraPitch);
+	NewRotation.Pitch = FRotator::NormalizeAxis(ControlRotation.Pitch + PitchDifference * PitchAlpha);
+
 	GetController()->SetControlRotation(NewRotation);
 }
 
