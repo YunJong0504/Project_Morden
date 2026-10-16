@@ -94,6 +94,13 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat")
 	float MaxHealth = 100.f;
 
+	//[체력 기초] 플레이 중 남은 체력. 시작 시 최대 체력으로 초기화한다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
+	float CurrentHealth = 0.f;
+
+	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
+	virtual void BeginPlay() override;
+
 public:
 
 	/** Returns CameraBoom subobject **/

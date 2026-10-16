@@ -141,3 +141,12 @@ void AProject_MordenCharacter::ShowLearningMessage()
 		GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Green, TEXT("C++ to Blueprint : OK"));
 	}
 }
+
+void AProject_MordenCharacter::BeginPlay()
+{
+	//[체력 초기화] 블루프린터에 설정된 최대 체력을 시작 체력으로 사용한다.
+	CurrentHealth = MaxHealth;
+
+	//[시작 처리] 체력 초기화 후 부모의 시작 처리를 실행한다.
+	Super::BeginPlay();
+}
