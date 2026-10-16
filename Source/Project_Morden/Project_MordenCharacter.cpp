@@ -258,6 +258,9 @@ void AProject_MordenCharacter::Tick(float DeltaTime)
 
 	//[카메라 자동 회전] 대기 시간과 이동 조건에 따라 회전을 갱신한다.
 	UpdateAutoCamera(DeltaTime);
+
+	//[점프 높이 측정] 매 프레임 위치를 기록하고 착지 시 결과를 출력한다.
+	UpdateJumpMeasurement();
 }
 
 void AProject_MordenCharacter::UpdateAutoCamera(float DeltaTime)
@@ -329,4 +332,42 @@ void AProject_MordenCharacter::SetAutoCameraBlocked(bool bBlocked)
 
 	//[자동 카메라 재개] 차단 해재 후에도 대기 시간을 거쳐 부드럽게 재개한다.
 	TimeSinceLookInput = 0.f;
+}
+
+void AProject_MordenCharacter::UpdateJumpMeasurement()
+{
+	const float CurrentZ = GetActorLocation().Z;
+
+	if (GetCharacterMovement()->IsMovingOnGround())
+	{
+		if (bMeasuringJump)
+		{
+			//[점프 높이 측정] 착지하면 시작 위치 대비 최고 상승 높이를 출력한다.
+			const float JumpHeightCm = JumpPeakZ - JumpStartZ;
+
+			if (GEngine)
+			{
+				GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, FString::Printf(TEXT("Jump Height : %.2f cm"), JumpHeightCm));
+			}
+
+			bMeasuringJump = false;
+		}
+
+		//[점프 높이 측정] 다음 점프에 사용할 지면 높이를 갱신한다.
+		JumpStartZ = CurrentZ;
+		JumpPeakZ = CurrentZ;
+		return;
+	}
+
+	//[점프 높이 측정] 공중에서 위로 움직이기 시작하면 기록한다.
+	if (!bMeasuringJump && GetCharacterMovement()->IsFalling() && GetVelocity().Z > 0.f)
+	{
+		bMeasuringJump = true;
+	}
+
+	if (bMeasuringJump)
+	{
+		//[점프 높이 측정] 매 프레임 관측한 가장 높은 위치를 보존한다.
+		JumpPeakZ = FMath::Max(JumpPeakZ, CurrentZ);
+	}
 }

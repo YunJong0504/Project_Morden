@@ -145,6 +145,9 @@ protected:
 	//[카메라 자동 회전] 입력 대기 시간과 이동 조건을 확인하고 회전을 갱신한다.
 	void UpdateAutoCamera(float DeltaTime);
 
+	//[점프 높이 측정] 지면 위치와 공중 최고점을 기록하고 착지 시 상승 높이를 출력한다.
+	void UpdateJumpMeasurement();
+
 	//[카메라 자동 회전] 수동 시선 입력이 멈춘 뒤 기다릴 시간(초).
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Auto Follow", meta=(ClampMin="0.0", UIMin="0.0"))
 	float AutoCameraDelay = 0.35f;
@@ -176,6 +179,15 @@ protected:
 
 	//[이동 기준] 마지막으로 받은 좌우.앞뒤 입력값.
 	FVector2D LastMoveInput = FVector2D::ZeroVector;
+
+	//[점프 높이 측정] 점프 전 지면에 있을 때의 캐릭터 Z 위치.
+	float JumpStartZ = 0.f;
+
+	//[점프 높이 측정] 점프 중 가장 높았던 Z 위치.
+	float JumpPeakZ = 0.f;
+
+	//[점프 높이 측정] 현재 점프 높이를 기록 중인지 여부.
+	bool bMeasuringJump = false;
 
 public:
 
