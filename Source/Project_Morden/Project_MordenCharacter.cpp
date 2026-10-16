@@ -39,6 +39,9 @@ AProject_MordenCharacter::AProject_MordenCharacter()
 	//[앉기 허용] 이동 컴포넌트가 앉기 상태를 사용할 수 있도록 설정한다.
 	GetCharacterMovement()->GetNavAgentPropertiesRef().bCanCrouch = true;
 
+	//[카메라 자동 회전] 매 프레임 Tick 함수를 실행하도록 허용한다.
+	PrimaryActorTick.bCanEverTick = true;
+
 	// Create a camera boom (pulls in towards the player if there is a collision)
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
@@ -79,6 +82,11 @@ void AProject_MordenCharacter::SetupPlayerInputComponent(UInputComponent* Player
 
 		// Moving
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AProject_MordenCharacter::Move);
+
+		//[이동 입력 종료] 정상 종료와 취소 모두 이동 기준을 정리한다.
+		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Completed, this, &AProject_MordenCharacter::StopMove);
+		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Canceled, this, &AProject_MordenCharacter::StopMove);
+
 		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AProject_MordenCharacter::Look);
 
 		// Looking
@@ -110,11 +118,30 @@ void AProject_MordenCharacter::Look(const FInputActionValue& Value)
 
 void AProject_MordenCharacter::DoMove(float Right, float Forward)
 {
+	//[이동 입력 종료] 방향 입력이 없으면 다음 입력에서 기주을 새로 잡는다.
+	const FVector2D MoveInput(Right, Forward);
+
+	if (MoveInput.IsNearlyZero())
+	{
+		bHasMoveInput = false;
+		LastMoveInput = FVector2D::ZeroVector;
+		return;
+	}
+
 	if (GetController() != nullptr)
 	{
-		// find out which way is forward
-		const FRotator Rotation = GetController()->GetControlRotation();
-		const FRotator YawRotation(0, Rotation.Yaw, 0);
+		//[이동 기준 저장] 이동을 시작하거나 방향키 조합이 바뀌면 현재 시선을 기준으로 잡는다.
+		if (!bHasMoveInput || !MoveInput.Equals(LastMoveInput))
+		{
+			MoveReferenceYaw = GetController()->GetControlRotation().Yaw;
+		}
+
+		//[이동 입력 저장] 같은 입력이 유지되는 동안 기준 방향을 보존한다.
+		bHasMoveInput = true;
+		LastMoveInput = MoveInput;
+
+		//[이동 방향 고정] 자동 카메라 회전과 분리된 기준으로 이동 방향을 계산한다.
+		const FRotator YawRotation(0.f, MoveReferenceYaw, 0.f);
 
 		// get forward vector
 		const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
@@ -130,11 +157,23 @@ void AProject_MordenCharacter::DoMove(float Right, float Forward)
 
 void AProject_MordenCharacter::DoLook(float Yaw, float Pitch)
 {
+	//[수동 시선 우선] 실제 시선 입력이 있으면 자동 회전 대기 시간을 초기화한다.
+	if (!FMath::IsNearlyZero(Yaw) || !FMath::IsNearlyZero(Pitch))
+	{
+		TimeSinceLookInput = 0.f;
+	}
+
 	if (GetController() != nullptr)
 	{
 		// add yaw and pitch input to controller
 		AddControllerYawInput(Yaw);
 		AddControllerPitchInput(Pitch);
+
+		//[수동 시선 우선] 이동 중 직접 좌우 시선을 조작하면 다음 이동 처리에서 기준을 다시 잡는다.
+		if (bHasMoveInput && !FMath::IsNearlyZero(Yaw))
+		{
+			bHasMoveInput = false;
+		}
 	}
 }
 
@@ -208,4 +247,77 @@ void AProject_MordenCharacter::StartParry()
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Cyan, TEXT("Parry Input : OK"));
 	}
+}
+
+void AProject_MordenCharacter::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	//[카메라 자동 회전] 프레임 수 대신 경과 시간을 누적한다.
+	TimeSinceLookInput += DeltaTime;
+
+	//[카메라 자동 회전] 대기 시간과 이동 조건에 따라 회전을 갱신한다.
+	UpdateAutoCamera(DeltaTime);
+}
+
+void AProject_MordenCharacter::UpdateAutoCamera(float DeltaTime)
+{
+	//[자동 회전 조건] 컨트롤러가 없거나 수동 조작 후 대기 중이면 처리하지 않는다.
+	if (!GetController() || TimeSinceLookInput < AutoCameraDelay)
+	{
+		return;
+	}
+
+	//[이동 확인] 수직 속도를 제외하고 지면 방향의 이동 속도만 검사한다.
+	FVector HorizontalVelocity = GetVelocity();
+	HorizontalVelocity.Z = 0.f;
+
+	//[자동 회전 조건] 수평 속도가 100cm/s 미만이면 처리하지 않는다.
+	if (HorizontalVelocity.SizeSquared() < FMath::Square(100.f))
+	{
+		return;
+	}
+
+	//[방향 비교] 카메라의 좌우 회전만 사용해 지면 방향을 구한다.
+	const FRotator ControlRotation = GetController()->GetControlRotation();
+	const FRotator YawRotation(0.f, ControlRotation.Yaw, 0.f);
+
+	const FVector CameraForward = YawRotation.Vector();
+	const FVector MoveDirection = HorizontalVelocity.GetSafeNormal();
+
+	//[방향 비교] 두 방향의 내적으로 사이 각도를 계산한다.
+	const float DirectionDot = FMath::Clamp(FVector::DotProduct(CameraForward, MoveDirection), -1.f, 1.f);
+	const float MoveAngle = FMath::RadiansToDegrees(FMath::Acos(DirectionDot));
+
+	//[뒤로 이동 제외] 카메라 정면에서 125도 이상 벗어나면 자동 회전하지 않는다.
+	if (MoveAngle >= 125.f)
+	{
+		return;
+	}
+
+	//[회전 강도] 95도까지는 전량 적용하고, 125도에 가까워질수록 약하게 만든다.
+	const float FollowWeight = FMath::GetMappedRangeValueClamped(FVector2D(95.f, 125.f), FVector2D(1.f, 0.f), MoveAngle);
+
+	//[목표 회전] 현재 이동 방향을 카메라의 목표 좌우 각도로 사용한다.
+	const float TargetYaw = MoveDirection.Rotation().Yaw;
+	const float YawDifference = FMath::FindDeltaAngleDegrees(ControlRotation.Yaw, TargetYaw);
+
+	//[프레임 독립 보간] 경과 시간에 따라 따라붙는 비율을 계산한다.
+	const float FollowAlpha = 1.f - FMath::Exp(-AutoCameraYawSpeed * FollowWeight * DeltaTime);
+
+	// [회전 속도 제한] 초당 최대 200도까지만 회전한다.
+	const float MaxYawStep = 200.f * DeltaTime;
+	const float YawStep = FMath::Clamp(YawDifference * FollowAlpha, -MaxYawStep, MaxYawStep);
+
+	// [회전 적용] 위아래 시선은 유지하고 좌우 회전만 변경한다.
+	FRotator NewRotation = ControlRotation;
+	NewRotation.Yaw = FRotator::NormalizeAxis(ControlRotation.Yaw + YawStep);
+	GetController()->SetControlRotation(NewRotation);
+}
+
+void AProject_MordenCharacter::StopMove()
+{
+	//[이동 기준 초기화] 다음 이동 입력에서 현재 카메라 방향을 새 기준으로 사용한다.
+	bHasMoveInput = false;
+	LastMoveInput = FVector2D::ZeroVector;
 }

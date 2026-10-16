@@ -80,6 +80,9 @@ protected:
 	/** Called for movement input */
 	void Move(const FInputActionValue& Value);
 
+	//[이동 입력 종료] 방향키를 놓거나 입력이 취소되면 저장된 이동 기준을 해제한다.
+	void StopMove();
+
 	/** Called for looking input */
 	void Look(const FInputActionValue& Value);
 
@@ -131,6 +134,32 @@ protected:
 
 	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
 	virtual void BeginPlay() override;
+
+	//[카메라 자동 회전] 매 프레임 입력 경과 시간과 자동 회전을 갱신한다.
+	virtual void Tick(float DeltaTime) override;
+
+	//[카메라 자동 회전] 입력 대기 시간과 이동 조건을 확인하고 회전을 갱신한다.
+	void UpdateAutoCamera(float DeltaTime);
+
+	//[카메라 자동 회전] 수동 시선 입력이 멈춘 뒤 기다릴 시간(초).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Auto Follow", meta=(ClampMin="0.0", UIMin="0.0"))
+	float AutoCameraDelay = 0.35f;
+
+	//[카메라 자동 회전] 이동 방향으로 따라붙는 보간 속도.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Auto Follow", meta=(ClampMin="0.0", UIMin="0.0"))
+	float AutoCameraYawSpeed = 3.f;
+
+	//[카메라 자동 회전] 마지막 수동 시선 입력 이후 경과한 시간(초).
+	float TimeSinceLookInput = 0.f;
+
+	//[이동 기준] 방향 입력이 이어지고 있는지 기록한다.
+	bool bHasMoveInput = false;
+
+	//[이동 기준] 입력을 시작할 때의 기준 좌우 각도. 자동 카메라 회전으로 이동방향이 튀지 않게 한다.
+	float MoveReferenceYaw = 0.f;
+
+	//[이동 기준] 마지막으로 받은 좌우.앞뒤 입력값.
+	FVector2D LastMoveInput = FVector2D::ZeroVector;
 
 public:
 
