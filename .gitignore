@@ -1,0 +1,18 @@
+# Local editor and IDE state
+/.vs/
+/.vscode/
+*.sln
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+
+# Generated Unreal files; plugin source and descriptors remain tracked
+/Binaries/
+/Intermediate/
+/DerivedDataCache/
+/Saved/
+/Plugins/**/Binaries/
+/Plugins/**/Intermediate/
+/Plugins/**/DerivedDataCache/
+/Plugins/**/Saved/
