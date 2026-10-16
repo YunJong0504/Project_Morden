@@ -41,6 +41,10 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* MoveAction;
 
+	//[앉기 입력] C 키에 연결할 입력 액션, 블루프린트에서 IA_Crouch를 지정한다.
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* CrouchAction;
+
 	/** Look Input Action */
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* LookAction;
@@ -66,6 +70,12 @@ protected:
 
 	/** Called for looking input */
 	void Look(const FInputActionValue& Value);
+
+	//[앉기 시작] C 키를 누르면 앉기를 요청한다.
+	void StartCrouch();
+
+	//[앉기 종료] C 키를 놓으면 일어서기를 요청한다.
+	void StopCrouch();
 
 public:
 

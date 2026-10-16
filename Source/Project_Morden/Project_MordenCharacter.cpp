@@ -36,6 +36,9 @@ AProject_MordenCharacter::AProject_MordenCharacter()
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
 
+	//[앉기 허용] 이동 컴포넌트가 앉기 상태를 사용할 수 있도록 설정한다.
+	GetCharacterMovement()->GetNavAgentPropertiesRef().bCanCrouch = true;
+
 	// Create a camera boom (pulls in towards the player if there is a collision)
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
@@ -59,6 +62,11 @@ void AProject_MordenCharacter::SetupPlayerInputComponent(UInputComponent* Player
 		// Jumping
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
+
+		//[앉기 입력] 누르면 앉고, 놓거나 입력이 취소되면 앉기를 해제한다.
+		EnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Started, this, &AProject_MordenCharacter::StartCrouch);
+		EnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Completed, this, &AProject_MordenCharacter::StopCrouch);
+		EnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Canceled, this, &AProject_MordenCharacter::StopCrouch);
 
 		// Moving
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AProject_MordenCharacter::Move);
@@ -152,4 +160,16 @@ void AProject_MordenCharacter::BeginPlay()
 
 	//[시작 처리] 체력 초기화 후 부모의 시작 처리를 실행한다.
 	Super::BeginPlay();
+}
+
+void AProject_MordenCharacter::StartCrouch()
+{
+	//[앉기 시작] 캐릭터 이동 컴포넌트에 앉기를 요청한다.
+	Crouch();
+}
+
+void AProject_MordenCharacter::StopCrouch()
+{
+	//[앉기 종료] 키를 놓으면 일어서기를 요청한다.
+	UnCrouch();
 }
