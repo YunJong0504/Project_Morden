@@ -12,6 +12,8 @@
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
 #include "Project_Morden.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 
 AProject_MordenCharacter::AProject_MordenCharacter()
 {
@@ -206,6 +208,25 @@ void AProject_MordenCharacter::BeginPlay()
 	//[체력 초기화] 검증된 최대 체력으로 현재 체력을 채운다.
 	CurrentHealth = MaxHealth;
 
+	//[카메라 페이드 초기화] 캐릭터의 각 머티리얼 슬롯에 전용 동적 인스턴스를 만든다.
+	CameraFadeMaterials.Reset();
+
+	if (USkeletalMeshComponent* CharacterMesh = GetMesh())
+	{
+		for (int32 SlotIndex = 0; SlotIndex < CharacterMesh->GetNumMaterials(); ++SlotIndex)
+		{
+			UMaterialInstanceDynamic* DynamicMaterial = CharacterMesh->CreateDynamicMaterialInstance(SlotIndex);
+
+			if (DynamicMaterial)
+			{
+				//[카메라 페이드 초기화] 시작 시 캐릭터가 완전히 보이도록 설정한다.
+				DynamicMaterial->SetScalarParameterValue(TEXT("CameraFadeOpacity"), 1.f);
+
+				CameraFadeMaterials.Add(DynamicMaterial);
+			}
+		}
+	}
+
 	//[시작 처리] 체력 초기화 후 부모의 시작 처리를 실행한다.
 	Super::BeginPlay();
 }
@@ -258,6 +279,9 @@ void AProject_MordenCharacter::Tick(float DeltaTime)
 
 	//[카메라 자동 회전] 대기 시간과 이동 조건에 따라 회전을 갱신한다.
 	UpdateAutoCamera(DeltaTime);
+
+	//[카메라 페이드] 카메라가 가까워지면 캐릭터의 화면 가림을 줄인다.
+	UpdateCameraFade();
 
 	//[개발용 측정] 활성화한 경우에만 점프 높이를 기록하고 출력한다.
 	if (bEnableJumpMeasurement)
@@ -372,5 +396,29 @@ void AProject_MordenCharacter::UpdateJumpMeasurement()
 	{
 		//[점프 높이 측정] 매 프레임 관측한 가장 높은 위치를 보존한다.
 		JumpPeakZ = FMath::Max(JumpPeakZ, CurrentZ);
+	}
+}
+
+void AProject_MordenCharacter::UpdateCameraFade()
+{
+	if (!CameraBoom || !FollowCamera)
+	{
+		return;
+	}
+
+	//[실제 카메라 거리] 높이 오프셋을 포함한 붐 기점과 카메라 사이 거리를 측정한다.
+	const FVector BoomOrigin = CameraBoom->GetComponentLocation() + CameraBoom->TargetOffset;
+	const float CameraDistance = FVector::Distance(BoomOrigin, FollowCamera->GetComponentLocation());
+
+	//[페이드 판정] 100cm 미만이면 흐리게, 충분히 멀면 완전히 표시한다.
+	const float FadeOpacity = CameraDistance < CameraFadeDistance ? CameraFadeMinOpacity : 1.f;
+
+	//[머티리얼 갱신] 캐릭터의 모든 동적 머티리얼에 같은 값을 적용한다.
+	for (UMaterialInstanceDynamic* DynamicMaterial : CameraFadeMaterials)
+	{
+		if (DynamicMaterial)
+		{
+			DynamicMaterial->SetScalarParameterValue(TEXT("CameraFadeOpacity"), FadeOpacity);
+		}
 	}
 }

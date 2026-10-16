@@ -9,6 +9,7 @@
 
 class USpringArmComponent;
 class UCameraComponent;
+class UMaterialInstanceDynamic;
 class UInputAction;
 struct FInputActionValue;
 
@@ -174,6 +175,21 @@ protected:
 
 	//[카메라 자동 회전] 마지막 수동 시선 입력 이후 경과한 시간(초).
 	float TimeSinceLookInput = 0.f;
+
+	//[카메라 페이드] 실행 중 캐릭터의 머티리얼 페이드값을 조절할 인스턴스들.
+	UPROPERTY(Transient)
+	TArray<UMaterialInstanceDynamic*> CameraFadeMaterials;
+
+	//[카메라 페이드] 실제 카메라 거리가이 값 미만이면 캐릭터를 흐리게 한다(cm).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Fade", meta=(ClampMin="1.0", UIMin="1.0"))
+	float CameraFadeDistance = 100.f;
+
+	//[카메라 페이드] 가까울 때 캐릭터를 남겨 보일 비율.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Fade", meta=(ClampMin="0.0", ClampMax="1.0", UIMin="0.0", UIMax="1.0"))
+	float CameraFadeMinOpacity = 0.35f;
+
+	//[카메라 페이드] 현재 카메라 거리를 기준으로 머티리얼 값을 갱신한다.
+	void UpdateCameraFade();
 
 	//[이동 기준] 방향 입력이 이어지고 있는지 기록한다.
 	bool bHasMoveInput = false;
