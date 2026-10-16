@@ -45,6 +45,18 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* CrouchAction;
 
+	//[구르기 입력] 왼쪽 Shift에 연결할 입력 액션. 블루프린트에서 IA_Roll을 지정한다.
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* RollAction;
+
+	//[공격 입력] 왼쪽 마우스 버튼에 연결할 입력 액션.
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* AttackAction;
+
+	//[패링 입력] 오른쪽 마우스 버튼에 연결할 입력 액션.
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* ParryAction;
+
 	/** Look Input Action */
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* LookAction;
@@ -76,6 +88,15 @@ protected:
 
 	//[앉기 종료] C 키를 놓으면 일어서기를 요청한다.
 	void StopCrouch();
+
+	//[구르기 입력 확인] 구르기 입력이 전달되는지 확인한다. 실제 구르기는 이후 구현한다.
+	void StartRoll();
+
+	//[공격 입력 확인] 실제 공격 구현 전에 입력 연결을 확인한다.
+	void StartAttack();
+
+	//[패링 입력 확인] 실제 패링 구현 전에 입력 연결을 확인한다.
+	void StartParry();
 
 public:
 

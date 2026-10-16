@@ -68,6 +68,15 @@ void AProject_MordenCharacter::SetupPlayerInputComponent(UInputComponent* Player
 		EnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Completed, this, &AProject_MordenCharacter::StopCrouch);
 		EnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Canceled, this, &AProject_MordenCharacter::StopCrouch);
 
+		//[구르기 입력] 왼쪽 Shift 입력이 시작될 때 한 번 호출한다.
+		EnhancedInputComponent->BindAction(RollAction, ETriggerEvent::Started, this, &AProject_MordenCharacter::StartRoll);
+
+		//[공격 입력] 왼쪽 마우스 버튼을 누르기 시작할 때 호출한다.
+		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Started, this, &AProject_MordenCharacter::StartAttack);
+
+		//[패링 입력] 오른쪽 마우스 버튼을 누르기 시작할 때 호출한다.
+		EnhancedInputComponent->BindAction(ParryAction, ETriggerEvent::Started, this, &AProject_MordenCharacter::StartParry);
+
 		// Moving
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AProject_MordenCharacter::Move);
 		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AProject_MordenCharacter::Look);
@@ -172,4 +181,31 @@ void AProject_MordenCharacter::StopCrouch()
 {
 	//[앉기 종료] 키를 놓으면 일어서기를 요청한다.
 	UnCrouch();
+}
+
+void AProject_MordenCharacter::StartRoll()
+{
+	//[구르기 입력 확인] 실제 구르기 구현 전에 입력 연결을 확인한다.
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Yellow, TEXT("Roll Input : OK"));
+	}
+}
+
+void AProject_MordenCharacter::StartAttack()
+{
+	//[공격 입력 확인] 실제 공격 동작과 판정은 이후에 구현한다.
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Red, TEXT("Attack Input : OK"));
+	}
+}
+
+void AProject_MordenCharacter::StartParry()
+{
+	//[패링 입력 확인] 실제 패링 동작과 판정은 이후에 구현한다.
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Cyan, TEXT("Parry Input : OK"));
+	}
 }
