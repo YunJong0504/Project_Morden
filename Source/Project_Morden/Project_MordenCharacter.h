@@ -89,6 +89,11 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Learning")
 	void ShowLearningMessage();
 
+protected:
+	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat")
+	float MaxHealth = 100.f;
+
 public:
 
 	/** Returns CameraBoom subobject **/
