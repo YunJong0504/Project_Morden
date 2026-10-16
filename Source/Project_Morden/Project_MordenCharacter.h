@@ -148,6 +148,10 @@ protected:
 	//[점프 높이 측정] 지면 위치와 공중 최고점을 기록하고 착지 시 상승 높이를 출력한다.
 	void UpdateJumpMeasurement();
 
+	//[개발용 측정] 필요할 때만 점프 높이 측정과 화면 출력을 활성화 한다.
+	UPROPERTY(EditDefaultsOnly, Category="Debug")
+	bool bEnableJumpMeasurement = false;
+
 	//[카메라 자동 회전] 수동 시선 입력이 멈춘 뒤 기다릴 시간(초).
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Auto Follow", meta=(ClampMin="0.0", UIMin="0.0"))
 	float AutoCameraDelay = 0.35f;

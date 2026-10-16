@@ -259,8 +259,11 @@ void AProject_MordenCharacter::Tick(float DeltaTime)
 	//[카메라 자동 회전] 대기 시간과 이동 조건에 따라 회전을 갱신한다.
 	UpdateAutoCamera(DeltaTime);
 
-	//[점프 높이 측정] 매 프레임 위치를 기록하고 착지 시 결과를 출력한다.
-	UpdateJumpMeasurement();
+	//[개발용 측정] 활성화한 경우에만 점프 높이를 기록하고 출력한다.
+	if (bEnableJumpMeasurement)
+	{
+		UpdateJumpMeasurement();
+	}
 }
 
 void AProject_MordenCharacter::UpdateAutoCamera(float DeltaTime)
