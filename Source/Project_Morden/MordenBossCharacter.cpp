@@ -4,6 +4,9 @@
 #include "MordenBossCharacter.h"
 #include "Engine/Engine.h"
 #include "Components/CapsuleComponent.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
+#include "Components/SkeletalMeshComponent.h"
 
 // Sets default values
 AMordenBossCharacter::AMordenBossCharacter()
@@ -56,6 +59,14 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
     if (CurrentHealth <= 0.f)
     {
         bIsDead = true;
+
+        //[보스 사망 공격 정리] 새 공격을 막고 재생 중인 공격도 중단한다.
+		bIsAttacking = false;
+
+        if (AttackMontage)
+        {
+			StopAnimMontage(AttackMontage);
+        }
     }
 
     //[피해 알림] 부모의 기본 피해 처리와 블루프린트 이벤트를 실행한다.
@@ -69,4 +80,48 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
 
     //[피해 결과] 실제로 차감한 피해량을 반환한다.
     return AppliedDamage;
+}
+
+void AMordenBossCharacter::StartAttack()
+{
+    //[공격 조건] 사망·공격 중이거나 몽타주가 없으면 시작하지 않는다.
+    if (bIsDead || bIsAttacking || !AttackMontage)
+    {
+        return;
+    }
+
+    //[애니메이션 확인] 메시의 애니메이션 인스턴스를 가져온다.
+    UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+
+    if (!AnimInstance)
+    {
+        return;
+    }
+
+    //[공격 재생] 재생에 실패하면 공격 상태를 복구한다.
+    bIsAttacking = true;
+
+    if (AnimInstance->Montage_Play(AttackMontage) <= 0.f)
+    {
+        bIsAttacking = false;
+        return;
+    }
+
+    //[공격 종료 연결] 정상 종료와 중단 모두 종료 함수에서 처리한다.
+    FOnMontageEnded EndDelegate;
+    EndDelegate.BindUObject(this, &AMordenBossCharacter::OnAttackMontageEnded);
+
+    AnimInstance->Montage_SetEndDelegate(EndDelegate, AttackMontage);
+}
+
+void AMordenBossCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted)
+{
+    //[공격 종료 확인] 지정한 공격 몽타주의 종료 신호만 처리한다.
+    if (Montage != AttackMontage)
+    {
+        return;
+    }
+
+    //[공격 상태 정리] 정상 종료·중단 모두 다음 공격을 위한 상태를 정리한다.
+    bIsAttacking = false;
 }

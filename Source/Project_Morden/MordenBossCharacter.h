@@ -6,6 +6,8 @@
 #include "GameFramework/Character.h"
 #include "MordenBossCharacter.generated.h"
 
+class UAnimMontage;
+
 UCLASS()
 class PROJECT_MORDEN_API AMordenBossCharacter : public ACharacter
 {
@@ -14,6 +16,10 @@ class PROJECT_MORDEN_API AMordenBossCharacter : public ACharacter
 public:
 	// Sets default values for this character's properties
 	AMordenBossCharacter();
+
+	//[보스 공격 시작] 사망·중복 공격을 검사한 뒤 평타 몽타주를 재생한다.
+	UFUNCTION(BlueprintCallable, Category="Combat")
+	void StartAttack();
 
 	//[보스 피해] 전달된 피해를 받아 현재 체력을 감소시킨다.
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
@@ -30,6 +36,17 @@ protected:
 	//[보스 사망 상태] 체력이 소진된 뒤 공격과 추가 피해 처리를 막는 기준.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
 	bool bIsDead = false;
+
+	//[임시 보스 공격] 제자리 평타 재생 시험에 사용할 몽타주.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
+	UAnimMontage* AttackMontage = nullptr;
+
+	//[보스 공격 상태] 공격 재생 중 중복 공격을 막는다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
+	bool bIsAttacking = false;
+
+	//[보스 공격 종료] 공격 몽타주가 끝나거나 중단되면 공격 상태를 정리한다.
+	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
