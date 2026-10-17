@@ -68,11 +68,11 @@ AProject_MordenCharacter::AProject_MordenCharacter()
 void AProject_MordenCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	// Set up action bindings
-	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent)) {
-		
-		// Jumping
-		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
-		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
+	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent)) 
+	{
+		//[점프 입력] 캐릭터의 점프 함수를 거쳐 상태에 따른 제한을 적용한다.
+		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &AProject_MordenCharacter::DoJumpStart);
+		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &AProject_MordenCharacter::DoJumpEnd);
 
 		//[앉기 입력] 누르면 앉고, 놓거나 입력이 취소되면 앉기를 해제한다.
 		EnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Started, this, &AProject_MordenCharacter::StartCrouch);
@@ -126,6 +126,13 @@ void AProject_MordenCharacter::Look(const FInputActionValue& Value)
 
 void AProject_MordenCharacter::DoMove(float Right, float Forward)
 {
+	//[피격·사망 이동 제한] 해당 상태에서는 이동 기준을 비우고 입력을 무시한다.
+	if (CurrentActionState == EMordenActionState::HitReact || CurrentActionState == EMordenActionState::Dead)
+	{
+		StopMove();
+		return;
+	}
+
 	//[이동 입력 종료] 방향 입력이 없으면 다음 입력에서 기주을 새로 잡는다.
 	const FVector2D MoveInput(Right, Forward);
 
@@ -187,6 +194,12 @@ void AProject_MordenCharacter::DoLook(float Yaw, float Pitch)
 
 void AProject_MordenCharacter::DoJumpStart()
 {
+	//[피격·사망 점프 제한] 해당 상태에서는 새로운 점프를 시작하지 않는다.
+	if (CurrentActionState == EMordenActionState::HitReact || CurrentActionState == EMordenActionState::Dead)
+	{
+		return;
+	}
+	
 	// signal the character to jump
 	Jump();
 }
@@ -648,6 +661,14 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 	{
 		//[피격 상태] 체력이 남아 있으면 피격 반응 상태로 전환한다.
 		SetActionState(EMordenActionState::HitReact);
+
+		//[피격 이동 정리] 이동 기준과 누적 입력을 비우고 현재 이동을 멈춘다.
+		StopMove();
+		ConsumeMovementInputVector();
+		GetCharacterMovement()->StopMovementImmediately();
+
+		//[피격 점프 정리] 누르고 있던 점프 요청을 해제한다.
+		StopJumping();
 
 		//[피격 행동 정리] 이전 행동의 종료 예약과 타격 기록을 제거한다.
 		GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
