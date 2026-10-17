@@ -674,6 +674,14 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 		{
 			StopAnimMontage(HitReactMontage);
 		}
+
+		//[사망 동작] 공격·피격 동작을 정리한 뒤 사망 몽타주를 재생한다.
+		UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+
+		if (AnimInstance && DeathMontage)
+		{
+			AnimInstance->Montage_Play(DeathMontage);
+		}
 	}
 	else
 	{

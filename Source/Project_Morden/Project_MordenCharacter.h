@@ -274,6 +274,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
 	UAnimMontage* HitReactMontage = nullptr;
 
+	//[임시 사망 동작] 사망 시 재생하고 마지막 자세를 유지할 몽타주.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
+	UAnimMontage* DeathMontage = nullptr;
+
 	//[카메라 페이드] 현재 카메라 거리를 기준으로 머티리얼 값을 갱신한다.
 	void UpdateCameraFade();
 
