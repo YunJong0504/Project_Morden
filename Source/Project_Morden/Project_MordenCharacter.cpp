@@ -467,3 +467,15 @@ bool AProject_MordenCharacter::CanStartAction() const
 	//[행동 시작 조건] 공격·구르기·패링·피격·사망 중에는 새 행동을 막는다.
 	return CurrentActionState == EMordenActionState::Idle;
 }
+
+void AProject_MordenCharacter::FinishAction(EMordenActionState FinishedState)
+{
+	//[종료 신호 검사] 다른 행동으로 바뀌었거나 사망 상태라면 종료 요청을 무시한다.
+	if (CurrentActionState != FinishedState || CurrentActionState == EMordenActionState::Dead)
+	{
+		return;
+	}
+
+	//[기본 상태 복귀] 행동을 마치고 자동 카메라도 다시 허용한다.
+	SetActionState(EMordenActionState::Idle);
+}

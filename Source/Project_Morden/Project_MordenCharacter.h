@@ -152,6 +152,10 @@ public:
 	UFUNCTION(BlueprintPure, Category="Combat|Action")
 	bool CanStartAction() const;
 
+	//[행동 종료] 현재 상태가 종료 대상과 일치할 때 기본 상태로 복귀한다.
+	UFUNCTION(BlueprintCallable, Category="Combat|Action")
+	void FinishAction(EMordenActionState FinishedState);
+
 protected:
 	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
