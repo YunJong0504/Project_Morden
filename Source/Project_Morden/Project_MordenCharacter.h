@@ -86,6 +86,9 @@ public:
 	/** Constructor */
 	AProject_MordenCharacter();	
 
+	//[플레이어 피해] 전달된 피해를 받아 현재 체력을 감소시킨다.
+	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
+
 protected:
 
 	/** Initialize input action bindings */

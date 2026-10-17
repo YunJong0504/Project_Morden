@@ -611,3 +611,28 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 		GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Yellow, UKismetSystemLibrary::GetDisplayName(HitActor));
 	}
 }
+
+float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
+{
+	//[피해 조건] 사망했거나 유효한 양수 피해가 아니면 무시한다.
+	if (CurrentActionState == EMordenActionState::Dead || CurrentHealth <= 0.f || !FMath::IsFinite(DamageAmount) || DamageAmount <= 0.f)
+	{
+		return 0.f;
+	}
+
+	//[체력 감소] 남은 체력을 초과하지 않는 만큼 피해를 적용한다.
+	const float AppliedDamage = FMath::Min(DamageAmount, CurrentHealth);
+	CurrentHealth -= AppliedDamage;
+
+	//[피해 알림] 부모의 기본 피해 처리와 블루프린트 이벤트를 실행한다.
+	Super::TakeDamage(AppliedDamage, DamageEvent, EventInstigator, DamageCauser);
+
+	//[체력 확인] 피해를 받은 뒤 남은 체력을 표시한다.
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Red, FString::Printf(TEXT("플레이어 체력: %.0f"), CurrentHealth));
+	}
+
+	//[피해 결과] 실제로 차감한 피해량을 반환한다.
+	return AppliedDamage;
+}
