@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
+#include "TimerManager.h"
 #include "Project_MordenCharacter.generated.h"
 
 class USpringArmComponent;
@@ -155,6 +156,12 @@ public:
 	//[행동 종료] 현재 상태가 종료 대상과 일치할 때 기본 상태로 복귀한다.
 	UFUNCTION(BlueprintCallable, Category="Combat|Action")
 	void FinishAction(EMordenActionState FinishedState);
+
+	//[임시 행동 테스트] 행동 종료 예약을 관리한다. 실제 애니메이션 연결 후 교체한다.
+	FTimerHandle ActionTestTimerHandle;
+
+	//[임시 행동 테스트] 지정한 행동의 종료를 일정 시간 뒤에 요청한다.
+	void ScheduleActionTestEnd(EMordenActionState ActionState, float Duration);
 
 protected:
 	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.

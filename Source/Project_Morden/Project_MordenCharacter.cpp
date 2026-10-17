@@ -251,6 +251,12 @@ void AProject_MordenCharacter::StartRoll()
 		return;
 	}
 
+	//[구르기 시작] 행동 상태를 구르기로 변경한다.
+	SetActionState(EMordenActionState::Rolling);
+
+	//[임시 행동 테스트] 1초 뒤 구르기 상태를 종료한다.
+	ScheduleActionTestEnd(EMordenActionState::Rolling, 1.f);
+
 	//[구르기 입력 확인] 실제 구르기 구현 전에 입력 연결을 확인한다.
 	if (GEngine)
 	{
@@ -266,6 +272,12 @@ void AProject_MordenCharacter::StartAttack()
 		return;
 	}
 
+	//[공격 시작] 행동 상태를 공격으로 변경한다.
+	SetActionState(EMordenActionState::Attacking);
+
+	//[임시 행동 테스트] 1초 뒤 공격 상태를 종료한다.
+	ScheduleActionTestEnd(EMordenActionState::Attacking, 1.f);
+
 	//[공격 입력 확인] 실제 공격 동작과 판정은 이후에 구현한다.
 	if (GEngine)
 	{
@@ -280,6 +292,12 @@ void AProject_MordenCharacter::StartParry()
 	{
 		return;
 	}
+
+	//[패링 시작] 행동 상태를 패링으로 변경한다.
+	SetActionState(EMordenActionState::Parrying);
+
+	//[임시 행동 테스트] 1초 뒤 패링 상태를 종료한다.
+	ScheduleActionTestEnd(EMordenActionState::Parrying, 1.f);
 
 	//[패링 입력 확인] 실제 패링 동작과 판정은 이후에 구현한다.
 	if (GEngine)
@@ -478,4 +496,19 @@ void AProject_MordenCharacter::FinishAction(EMordenActionState FinishedState)
 
 	//[기본 상태 복귀] 행동을 마치고 자동 카메라도 다시 허용한다.
 	SetActionState(EMordenActionState::Idle);
+}
+
+void AProject_MordenCharacter::ScheduleActionTestEnd(EMordenActionState ActionState, float Duration)
+{
+	//[임시 종료 예약] 이전 예약이 남아 있으면 취소한다.
+	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+
+	//[임시 종료 처리] 캐릭터가 유효할 때만 기억해둔 행동의 종료를 요청한다.
+	const FTimerDelegate EndDelegate = FTimerDelegate::CreateWeakLambda(this, [this, ActionState]()
+		{
+			FinishAction(ActionState);
+		});
+
+	//[임시 종료 예약] 지정한 시간 뒤 한 번만 실행한다.
+	GetWorldTimerManager().SetTimer(ActionTestTimerHandle, EndDelegate, Duration, false);
 }
