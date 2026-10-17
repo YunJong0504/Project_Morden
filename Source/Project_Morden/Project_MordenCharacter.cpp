@@ -13,9 +13,11 @@
 #include "InputActionValue.h"
 #include "Project_Morden.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/SceneComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
+#include "Kismet/KismetSystemLibrary.h"
 
 AProject_MordenCharacter::AProject_MordenCharacter()
 {
@@ -334,6 +336,9 @@ void AProject_MordenCharacter::Tick(float DeltaTime)
 	//[카메라 페이드] 카메라가 가까워지면 캐릭터의 화면 가림을 줄인다.
 	UpdateCameraFade();
 
+	//[검 충돌 검사] 매 프레임 공격 판정 구간인지 확인하고 검을 검사한다.
+	UpdateSwordTrace();
+
 	//[개발용 측정] 활성화한 경우에만 점프 높이를 기록하고 출력한다.
 	if (bEnableJumpMeasurement)
 	{
@@ -547,4 +552,37 @@ void AProject_MordenCharacter::SetAttackWindowActive(bool bActive)
 {
 	//[공격 판정] 공격 상태일 때만 판정 구간을 활성화한다.
 	bIsAttackWindowActive = bActive && CurrentActionState == EMordenActionState::Attacking;
+}
+
+void AProject_MordenCharacter::SetSwordTraceComponents(USceneComponent* StartComponent, USceneComponent* EndComponent)
+{
+	//[검 판정 연결] 전달받은 시작점과 끝점을 저장한다.
+	SwordTraceStartComponent = StartComponent;
+	SwordTraceEndComponent = EndComponent;
+}
+
+void AProject_MordenCharacter::UpdateSwordTrace()
+{
+	//[검사 조건] 공격 판정 구간이며 양 끝점이 유효할 때만 검사한다.
+	if (!bIsAttackWindowActive || !IsValid(SwordTraceStartComponent) || !IsValid(SwordTraceEndComponent))
+	{
+		return;
+	}
+
+	//[검 판정 위치] 손을 따라 움직이는 두 지점의 월드 위치를 가져온다.
+	const FVector Start = SwordTraceStartComponent->GetComponentLocation();
+	const FVector End = SwordTraceEndComponent->GetComponentLocation();
+
+	//[검 충돌 검사] 반경 5cm로 Visibility 채널을 검사하고 자신은 제외한다.
+	FHitResult Hit;
+	const TArray<AActor*> ActorsToIgnore;
+
+	const bool bHit = UKismetSystemLibrary::SphereTraceSingle(this, Start, End, 5.f, UEngineTypes::ConvertToTraceType(ECC_Visibility), false, ActorsToIgnore, EDrawDebugTrace::ForOneFrame, Hit, true);
+
+	//[충돌 확인] 맞은 대상의 이름을 화면에 출력한다.
+	if (bHit && IsValid(Hit.GetActor()) && GEngine)
+	{
+		//[충돌 확인] 내부 이름 대신 읽기 쉬운 대상 표시 이름을 출력한다.
+		GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Yellow, UKismetSystemLibrary::GetDisplayName(Hit.GetActor()));
+	}
 }

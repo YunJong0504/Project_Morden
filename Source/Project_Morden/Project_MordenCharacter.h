@@ -13,6 +13,7 @@ class UCameraComponent;
 class UMaterialInstanceDynamic;
 class UInputAction;
 class UAnimMontage;
+class USceneComponent;
 struct FInputActionValue;
 
 //[행동 상태] 캐릭터의 현재 행동을 구분한다.
@@ -171,6 +172,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Combat")
 	void SetAttackWindowActive(bool bActive);
 
+	//[검 판정 연결] 블루프린트의 검 시작점과 끝점을 전달받는다.
+	UFUNCTION(BlueprintCallable, Category="Combat")
+	void SetSwordTraceComponents(USceneComponent* StartComponent, USceneComponent* EndComponent);
+
 protected:
 	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
@@ -187,6 +192,14 @@ protected:
 	//[공격 판정] 몽타주의 공격 구간에서만 피해 판정을 허용한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
 	bool bIsAttackWindowActive = false;
+
+	//[검 판정 위치] 블루프린트에서 연결받을 검날 시작점.
+	UPROPERTY(Transient)
+	USceneComponent* SwordTraceStartComponent = nullptr;
+
+	//[검 판정 위치] 블루프린트에서 연결받을 검날 끝점.
+	UPROPERTY(Transient)
+	USceneComponent* SwordTraceEndComponent = nullptr;
 
 	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
 	virtual void BeginPlay() override;
@@ -245,6 +258,9 @@ protected:
 
 	//[카메라 페이드] 현재 카메라 거리를 기준으로 머티리얼 값을 갱신한다.
 	void UpdateCameraFade();
+
+	//[검 충돌 검사] 공격 판정 구간에 검 시작점과 끝점 사이를 검사한다.
+	void UpdateSwordTrace();
 
 	//[이동 기준] 방향 입력이 이어지고 있는지 기록한다.
 	bool bHasMoveInput = false;
