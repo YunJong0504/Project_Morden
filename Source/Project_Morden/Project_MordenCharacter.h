@@ -13,6 +13,18 @@ class UMaterialInstanceDynamic;
 class UInputAction;
 struct FInputActionValue;
 
+//[행동 상태] 캐릭터의 현재 행동을 구분한다.
+UENUM(BlueprintType)
+enum class EMordenActionState : uint8
+{
+	Idle,      // 행동 중이 아닌 기본 상태. 일반 이동도 포함한다.
+	Attacking, // 일반 공격 또는 강화 찌르기
+	Rolling,   // 구르기
+	Parrying,  // 패링
+	HitReact,  // 피격 반응
+	Dead       // 사망
+};
+
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
 
 /**
@@ -128,6 +140,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Camera|Auto Follow")
 	void SetAutoCameraBlocked(bool bBlocked);
 
+	//[행동 상태 조회] 현재 캐릭터의 행동 상태를 반환한다.
+	UFUNCTION(BlueprintPure, Category="Combat|Action")
+	EMordenActionState GetCurrentActionState() const;
+
+	//[행동 상태 변경] 현재 행동을 갱신하고 자동 카메라 차단 상태를 연결한다.
+	UFUNCTION(BlueprintCallable, Category="Combat|Action")
+	void SetActionState(EMordenActionState NewState);
+
 protected:
 	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
@@ -136,6 +156,10 @@ protected:
 	//[체력 기초] 플레이 중 남은 체력. 시작 시 최대 체력으로 초기화한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
 	float CurrentHealth = 0.f;
+
+	//[행동 상태] 현재 캐릭터 행동, 기본 상태에서는 일반 이동이 가능하다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Action")
+	EMordenActionState CurrentActionState = EMordenActionState::Idle;
 
 	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
 	virtual void BeginPlay() override;

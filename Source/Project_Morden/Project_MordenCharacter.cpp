@@ -422,3 +422,24 @@ void AProject_MordenCharacter::UpdateCameraFade()
 		}
 	}
 }
+
+EMordenActionState AProject_MordenCharacter::GetCurrentActionState() const
+{
+	//[행동 상태 조회] 저장된 현재 행동 상태를 호출한 쪽에 전달한다.
+	return CurrentActionState;
+}
+
+void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
+{
+	//[중복 전환 방지] 같은 상태를 다시 지정해도 카메라 대기 시간을 초기화하지 않는다.
+	if (CurrentActionState == NewState)
+	{
+		return;
+	}
+
+	//[행동 상태 변경]
+	CurrentActionState = NewState;
+
+	//[카메라 연결] 기본 상태가 아닐 때 자동 카메라를 차단한다.
+	SetAutoCameraBlocked(CurrentActionState != EMordenActionState::Idle);
+}
