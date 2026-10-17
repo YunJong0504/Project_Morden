@@ -120,6 +120,9 @@ protected:
 	//[공격 종료] 몽타주가 정상 종료되거나 중단되면 공격 상태 종료를 요청한다.
 	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
+	//[피격 종료] 피격 몽타주가 끝나면 피격 상태 종료를 요청한다.
+	void OnHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted);
+
 	//[패링 입력 확인] 실제 패링 구현 전에 입력 연결을 확인한다.
 	void StartParry();
 
@@ -266,6 +269,10 @@ protected:
 	//[임시 공격 동작] 몽타주 재생/종료 연결을 시험할 동작. 최종 대검 동작으로 교체한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
 	UAnimMontage* AttackMontage = nullptr;
+
+	//[임시 피격 동작] 피격 시 재생할 몽타주. 최종 대검 피격 동작으로 교체한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
+	UAnimMontage* HitReactMontage = nullptr;
 
 	//[카메라 페이드] 현재 카메라 거리를 기준으로 머티리얼 값을 갱신한다.
 	void UpdateCameraFade();

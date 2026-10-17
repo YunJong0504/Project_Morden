@@ -567,6 +567,18 @@ void AProject_MordenCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool 
 	FinishAction(EMordenActionState::Attacking);
 }
 
+void AProject_MordenCharacter::OnHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted)
+{
+	//[피격 종료 확인] 지정한 피격 몽타주의 종료 신호만 처리한다.
+	if (Montage != HitReactMontage)
+	{
+		return;
+	}
+
+	//[피격 상태 종료] 사망 등 다른 상태로 바뀌었다면 기존 종료 검사에서 무시한다.
+	FinishAction(EMordenActionState::HitReact);
+}
+
 void AProject_MordenCharacter::SetAttackWindowActive(bool bActive)
 {
 	//[공격 판정] 공격 상태일 때만 판정 구간을 활성화한다.
@@ -656,6 +668,12 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 		{
 			StopAnimMontage(AttackMontage);
 		}
+
+		//[사망 피격 정리] 재생 중인 피격 몽타주도 중단한다.
+		if (HitReactMontage)
+		{
+			StopAnimMontage(HitReactMontage);
+		}
 	}
 	else
 	{
@@ -680,8 +698,34 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 			StopAnimMontage(AttackMontage);
 		}
 
-		//[임시 피격 테스트] 1초 뒤 기본 상태로 복귀한다.
-		ScheduleActionTestEnd(EMordenActionState::HitReact, 1.f);
+		//[피격 재생 준비] 메시의 애니메이션 인스턴스를 가져온다.
+		UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+
+		if (AnimInstance && HitReactMontage)
+		{
+			//[연속 피격] 이전 피격의 종료 신호가 새 피격을 종료하지 않도록 해제한다.
+			FOnMontageEnded EmptyDelegate;
+			AnimInstance->Montage_SetEndDelegate(EmptyDelegate, HitReactMontage);
+
+			//[피격 재생] 재생에 성공하면 실제 종료 신호를 연결한다.
+			if (AnimInstance->Montage_Play(HitReactMontage) > 0.f)
+			{
+				FOnMontageEnded EndDelegate;
+				EndDelegate.BindUObject(this, &AProject_MordenCharacter::OnHitReactMontageEnded);
+
+				AnimInstance->Montage_SetEndDelegate(EndDelegate, HitReactMontage);
+			}
+			else
+			{
+				// [재생 실패 복구] 피격 상태에 갇히지 않도록 종료한다.
+				FinishAction(EMordenActionState::HitReact);
+			}
+		}
+		else
+		{
+			// [피격 동작 누락] 몽타주나 애니메이션 인스턴스가 없으면 상태를 복구한다.
+			FinishAction(EMordenActionState::HitReact);
+		}
 	}
 
 	//[피해 알림] 부모의 기본 피해 처리와 블루프린트 이벤트를 실행한다.
