@@ -148,6 +148,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Combat|Action")
 	void SetActionState(EMordenActionState NewState);
 
+	//[행동 시작 조건] 기본 상태일 때만 새로운 행동을 시작할 수 있다.
+	UFUNCTION(BlueprintPure, Category="Combat|Action")
+	bool CanStartAction() const;
+
 protected:
 	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))

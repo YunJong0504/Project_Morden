@@ -245,6 +245,12 @@ void AProject_MordenCharacter::StopCrouch()
 
 void AProject_MordenCharacter::StartRoll()
 {
+	//[행동 중복 방지] 다른 행동 중이면 이번 입력을 처리하지 않는다.
+	if (!CanStartAction())
+	{
+		return;
+	}
+
 	//[구르기 입력 확인] 실제 구르기 구현 전에 입력 연결을 확인한다.
 	if (GEngine)
 	{
@@ -254,6 +260,12 @@ void AProject_MordenCharacter::StartRoll()
 
 void AProject_MordenCharacter::StartAttack()
 {
+	//[행동 중복 방지] 다른 행동 중이면 이번 입력을 처리하지 않는다.
+	if (!CanStartAction())
+	{
+		return;
+	}
+
 	//[공격 입력 확인] 실제 공격 동작과 판정은 이후에 구현한다.
 	if (GEngine)
 	{
@@ -263,6 +275,12 @@ void AProject_MordenCharacter::StartAttack()
 
 void AProject_MordenCharacter::StartParry()
 {
+	//[행동 중복 방지] 다른 행동 중이면 이번 입력을 처리하지 않는다.
+	if (!CanStartAction())
+	{
+		return;
+	}
+
 	//[패링 입력 확인] 실제 패링 동작과 판정은 이후에 구현한다.
 	if (GEngine)
 	{
@@ -442,4 +460,10 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 
 	//[카메라 연결] 기본 상태가 아닐 때 자동 카메라를 차단한다.
 	SetAutoCameraBlocked(CurrentActionState != EMordenActionState::Idle);
+}
+
+bool AProject_MordenCharacter::CanStartAction() const
+{
+	//[행동 시작 조건] 공격·구르기·패링·피격·사망 중에는 새 행동을 막는다.
+	return CurrentActionState == EMordenActionState::Idle;
 }
