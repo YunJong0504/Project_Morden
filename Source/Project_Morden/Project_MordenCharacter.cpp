@@ -14,6 +14,8 @@
 #include "Project_Morden.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
 
 AProject_MordenCharacter::AProject_MordenCharacter()
 {
@@ -266,23 +268,36 @@ void AProject_MordenCharacter::StartRoll()
 
 void AProject_MordenCharacter::StartAttack()
 {
-	//[행동 중복 방지] 다른 행동 중이면 이번 입력을 처리하지 않는다.
-	if (!CanStartAction())
+	// [공격 시작 조건] 다른 행동 중이거나 몽타주가 없으면 시작하지 않는다.
+	if (!CanStartAction() || !AttackMontage)
 	{
 		return;
 	}
 
-	//[공격 시작] 행동 상태를 공격으로 변경한다.
+	// [애니메이션 확인] 캐릭터의 애니메이션 인스턴스를 가져온다.
+	UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+
+	if (!AnimInstance)
+	{
+		return;
+	}
+
+	// [공격 시작] 이전 임시 예약을 정리하고 공격 상태로 들어간다.
+	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
 	SetActionState(EMordenActionState::Attacking);
 
-	//[임시 행동 테스트] 1초 뒤 공격 상태를 종료한다.
-	ScheduleActionTestEnd(EMordenActionState::Attacking, 1.f);
-
-	//[공격 입력 확인] 실제 공격 동작과 판정은 이후에 구현한다.
-	if (GEngine)
+	// [공격 재생] 재생에 실패하면 공격 상태를 바로 종료한다.
+	if (AnimInstance->Montage_Play(AttackMontage) <= 0.f)
 	{
-		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Red, TEXT("Attack Input : OK"));
+		FinishAction(EMordenActionState::Attacking);
+		return;
 	}
+
+	// [종료 신호 연결] 정상 종료·중단 시 공격 종료 함수를 호출한다.
+	FOnMontageEnded EndDelegate;
+	EndDelegate.BindUObject(this, &AProject_MordenCharacter::OnAttackMontageEnded);
+
+	AnimInstance->Montage_SetEndDelegate(EndDelegate, AttackMontage);
 }
 
 void AProject_MordenCharacter::StartParry()
@@ -511,4 +526,16 @@ void AProject_MordenCharacter::ScheduleActionTestEnd(EMordenActionState ActionSt
 
 	//[임시 종료 예약] 지정한 시간 뒤 한 번만 실행한다.
 	GetWorldTimerManager().SetTimer(ActionTestTimerHandle, EndDelegate, Duration, false);
+}
+
+void AProject_MordenCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted)
+{
+	//[공격 종료 확인] 지정한 공격 몽타주의 종료 신호만 처리한다.
+	if (Montage != AttackMontage)
+	{
+		return;
+	}
+
+	//[공격 상태 종료] 정상 종료·중단 모두 처리하되 다른 행동이나 사망 상태는 유지한다.
+	FinishAction(EMordenActionState::Attacking);
 }

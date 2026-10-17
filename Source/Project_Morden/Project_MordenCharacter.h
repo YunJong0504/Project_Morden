@@ -12,6 +12,7 @@ class USpringArmComponent;
 class UCameraComponent;
 class UMaterialInstanceDynamic;
 class UInputAction;
+class UAnimMontage;
 struct FInputActionValue;
 
 //[행동 상태] 캐릭터의 현재 행동을 구분한다.
@@ -111,6 +112,9 @@ protected:
 
 	//[공격 입력 확인] 실제 공격 구현 전에 입력 연결을 확인한다.
 	void StartAttack();
+
+	//[공격 종료] 몽타주가 정상 종료되거나 중단되면 공격 상태 종료를 요청한다.
+	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
 	//[패링 입력 확인] 실제 패링 구현 전에 입력 연결을 확인한다.
 	void StartParry();
@@ -226,6 +230,10 @@ protected:
 	//[카메라 페이드] 가까울 때 캐릭터를 남겨 보일 비율.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Fade", meta=(ClampMin="0.0", ClampMax="1.0", UIMin="0.0", UIMax="1.0"))
 	float CameraFadeMinOpacity = 0.35f;
+
+	//[임시 공격 동작] 몽타주 재생/종료 연결을 시험할 동작. 최종 대검 동작으로 교체한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
+	UAnimMontage* AttackMontage = nullptr;
 
 	//[카메라 페이드] 현재 카메라 거리를 기준으로 머티리얼 값을 갱신한다.
 	void UpdateCameraFade();
