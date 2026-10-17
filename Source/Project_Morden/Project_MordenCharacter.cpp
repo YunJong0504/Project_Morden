@@ -18,6 +18,8 @@
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Kismet/GameplayStatics.h"
+#include "GameFramework/DamageType.h"
 
 AProject_MordenCharacter::AProject_MordenCharacter()
 {
@@ -599,6 +601,9 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 
 	// [공격 기록] 처음 맞힌 대상을 기록해 중복 처리를 막는다.
 	HitActorsThisAttack.Add(HitActorKey);
+
+	//[공격 피해 전달] 처음 맞힌 대상에 이번 공격의 피해를 전달한다.
+	UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass());
 
 	// [충돌 확인] 처음 맞힌 대상의 표시 이름만 출력한다.
 	if (GEngine)

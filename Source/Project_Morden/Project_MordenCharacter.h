@@ -205,6 +205,10 @@ protected:
 	UPROPERTY(Transient)
 	TSet<TWeakObjectPtr<AActor>> HitActorsThisAttack;
 
+	//[임시 공격 피해] 허수아비 체력 감소 시험에 사용할 피해량.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="0.0", UIMin="0.0"))
+	float AttackDamage = 20.f;
+
 	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
 	virtual void BeginPlay() override;
 
