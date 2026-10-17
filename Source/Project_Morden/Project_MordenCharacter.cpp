@@ -491,6 +491,9 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	//[행동 상태 변경]
 	CurrentActionState = NewState;
 
+	//[공격 판정 정리] 행동 상태가 바뀌면 이전 공격 판정을 끈다.
+	bIsAttackWindowActive = false;
+
 	//[카메라 연결] 기본 상태가 아닐 때 자동 카메라를 차단한다.
 	SetAutoCameraBlocked(CurrentActionState != EMordenActionState::Idle);
 }
@@ -538,4 +541,10 @@ void AProject_MordenCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool 
 
 	//[공격 상태 종료] 정상 종료·중단 모두 처리하되 다른 행동이나 사망 상태는 유지한다.
 	FinishAction(EMordenActionState::Attacking);
+}
+
+void AProject_MordenCharacter::SetAttackWindowActive(bool bActive)
+{
+	//[공격 판정] 공격 상태일 때만 판정 구간을 활성화한다.
+	bIsAttackWindowActive = bActive && CurrentActionState == EMordenActionState::Attacking;
 }

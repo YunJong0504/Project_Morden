@@ -167,6 +167,10 @@ public:
 	//[임시 행동 테스트] 지정한 행동의 종료를 일정 시간 뒤에 요청한다.
 	void ScheduleActionTestEnd(EMordenActionState ActionState, float Duration);
 
+	//[공격 판정] 공격 판정 구간의 활성 여부를 변경한다.
+	UFUNCTION(BlueprintCallable, Category="Combat")
+	void SetAttackWindowActive(bool bActive);
+
 protected:
 	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
@@ -179,6 +183,10 @@ protected:
 	//[행동 상태] 현재 캐릭터 행동, 기본 상태에서는 일반 이동이 가능하다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Action")
 	EMordenActionState CurrentActionState = EMordenActionState::Idle;
+
+	//[공격 판정] 몽타주의 공격 구간에서만 피해 판정을 허용한다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
+	bool bIsAttackWindowActive = false;
 
 	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
 	virtual void BeginPlay() override;
