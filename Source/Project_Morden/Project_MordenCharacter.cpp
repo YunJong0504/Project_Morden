@@ -624,6 +624,27 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 	const float AppliedDamage = FMath::Min(DamageAmount, CurrentHealth);
 	CurrentHealth -= AppliedDamage;
 
+	//[플레이어 사망] 체력이 소진되면 피해 이벤트를 알리기 전에 사망 상태로 전환한다.
+	if (CurrentHealth <= 0.f)
+	{
+		SetActionState(EMordenActionState::Dead);
+
+		//[사망 행동 정리] 예약된 행동 종료와 이전 타격 기록을 제거한다.
+		GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+		HitActorsThisAttack.Reset();
+
+		//[사망 이동 정리] 저장된 이동 입력을 비우고 캐릭터 이동을 중지한다.
+		StopMove();
+		GetCharacterMovement()->StopMovementImmediately();
+		GetCharacterMovement()->DisableMovement();
+
+		//[사망 공격 정리] 재생 중인 공격 몽타주를 중단한다.
+		if (AttackMontage)
+		{
+			StopAnimMontage(AttackMontage);
+		}
+	}
+
 	//[피해 알림] 부모의 기본 피해 처리와 블루프린트 이벤트를 실행한다.
 	Super::TakeDamage(AppliedDamage, DamageEvent, EventInstigator, DamageCauser);
 
