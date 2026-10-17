@@ -286,6 +286,10 @@ void AProject_MordenCharacter::StartAttack()
 
 	// [공격 시작] 이전 임시 예약을 정리하고 공격 상태로 들어간다.
 	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+
+	//[공격 기록 초기화] 새 공격을 시작할 때 이전에 맞힌 대상 기록을 비운다.
+	HitActorsThisAttack.Reset();
+
 	SetActionState(EMordenActionState::Attacking);
 
 	// [공격 재생] 재생에 실패하면 공격 상태를 바로 종료한다.
@@ -579,10 +583,26 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 
 	const bool bHit = UKismetSystemLibrary::SphereTraceSingle(this, Start, End, 5.f, UEngineTypes::ConvertToTraceType(ECC_Visibility), false, ActorsToIgnore, EDrawDebugTrace::ForOneFrame, Hit, true);
 
-	//[충돌 확인] 맞은 대상의 이름을 화면에 출력한다.
-	if (bHit && IsValid(Hit.GetActor()) && GEngine)
+	// [충돌 대상 확인] 유효한 액터에 맞았을 때만 처리한다.
+	AActor* HitActor = Hit.GetActor();
+	if (!bHit || !IsValid(HitActor))
 	{
-		//[충돌 확인] 내부 이름 대신 읽기 쉬운 대상 표시 이름을 출력한다.
-		GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Yellow, UKismetSystemLibrary::GetDisplayName(Hit.GetActor()));
+		return;
+	}
+
+	// [공격 중복 방지] 이번 공격에서 이미 맞힌 대상이면 건너뛴다.
+	const TWeakObjectPtr<AActor> HitActorKey(HitActor);
+	if (HitActorsThisAttack.Contains(HitActorKey))
+	{
+		return;
+	}
+
+	// [공격 기록] 처음 맞힌 대상을 기록해 중복 처리를 막는다.
+	HitActorsThisAttack.Add(HitActorKey);
+
+	// [충돌 확인] 처음 맞힌 대상의 표시 이름만 출력한다.
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Yellow, UKismetSystemLibrary::GetDisplayName(HitActor));
 	}
 }

@@ -201,6 +201,10 @@ protected:
 	UPROPERTY(Transient)
 	USceneComponent* SwordTraceEndComponent = nullptr;
 
+	//[공격 중복 방지] 이번 공격에서 이미 맞힌 대상을 기록한다.
+	UPROPERTY(Transient)
+	TSet<TWeakObjectPtr<AActor>> HitActorsThisAttack;
+
 	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
 	virtual void BeginPlay() override;
 
