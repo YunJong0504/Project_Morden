@@ -644,6 +644,24 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 			StopAnimMontage(AttackMontage);
 		}
 	}
+	else
+	{
+		//[피격 상태] 체력이 남아 있으면 피격 반응 상태로 전환한다.
+		SetActionState(EMordenActionState::HitReact);
+
+		//[피격 행동 정리] 이전 행동의 종료 예약과 타격 기록을 제거한다.
+		GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+		HitActorsThisAttack.Reset();
+
+		//[피격 공격 중단] 피격 상태를 먼저 지정한 뒤 공격 몽타주를 멈춘다.
+		if (AttackMontage)
+		{
+			StopAnimMontage(AttackMontage);
+		}
+
+		//[임시 피격 테스트] 1초 뒤 기본 상태로 복귀한다.
+		ScheduleActionTestEnd(EMordenActionState::HitReact, 1.f);
+	}
 
 	//[피해 알림] 부모의 기본 피해 처리와 블루프린트 이벤트를 실행한다.
 	Super::TakeDamage(AppliedDamage, DamageEvent, EventInstigator, DamageCauser);
