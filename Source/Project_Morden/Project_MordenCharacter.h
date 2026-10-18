@@ -182,6 +182,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Combat|Parry")
 	void SetParryWindowActive(bool bActive);
 
+	//[패링 시도] 성공 판정 구간인지 확인하고 성공하면 해당 구간을 소모한다.
+	bool TryParry();
+
 	//[패링 판정 종료] 성공 판정 구간만 닫고 패링 행동 상태는 유지한다.
 	void CloseParryWindow();
 

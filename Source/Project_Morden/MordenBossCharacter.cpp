@@ -200,6 +200,14 @@ void AMordenBossCharacter::UpdateAttackTrace()
         //[피해 전달] 먼저 기록한 뒤 한 번만 피해를 전달한다.
         HitActorsThisAttack.Add(HitActorKey);
 
+        //[평타 패링 확인] 패링에 성공한 플레이어에게는 피해를 전달하지 않는다.
+		AProject_MordenCharacter* Player = Cast<AProject_MordenCharacter>(HitActor);
+
+		if (Player && Player->TryParry())
+		{
+			continue;
+		}
+
         UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass());
     }
 

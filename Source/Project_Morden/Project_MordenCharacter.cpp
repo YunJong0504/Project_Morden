@@ -540,6 +540,27 @@ void AProject_MordenCharacter::CloseParryWindow()
 	SetParryWindowActive(false);
 }
 
+bool AProject_MordenCharacter::TryParry()
+{
+	//[패링 성공 조건] 살아 있는 패링 상태의 성공 판정 구간에서만 허용한다.
+	if (CurrentHealth <= 0.f || CurrentActionState != EMordenActionState::Parrying || !bIsParryWindowActive)
+	{
+		return false;
+	}
+
+	//[패링 구간 소모] 한 번 성공한 판정 구간은 즉시 닫는다.
+	CloseParryWindow();
+	GetWorldTimerManager().ClearTimer(ParryWindowTimerHandle);
+
+	//[패링 성공 확인] 보스 반응을 연결하기 전에 성공 여부를 표시한다.
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Cyan, TEXT("패링 성공"));
+	}
+
+	return true;
+}
+
 bool AProject_MordenCharacter::CanStartAction() const
 {
 	//[행동 시작 조건] 공격·구르기·패링·피격·사망 중에는 새 행동을 막는다.
