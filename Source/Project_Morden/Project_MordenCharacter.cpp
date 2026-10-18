@@ -332,6 +332,12 @@ void AProject_MordenCharacter::StartParry()
 	//[패링 시작] 행동 상태를 패링으로 변경한다.
 	SetActionState(EMordenActionState::Parrying);
 
+	//[패링 판정 시작] 입력 직후 성공 판정 구간을 연다.
+	SetParryWindowActive(true);
+
+	//[패링 판정 예약] 지정한 시간이 지나면 성공 판정 구간만 닫는다.
+	GetWorldTimerManager().SetTimer(ParryWindowTimerHandle, this, &AProject_MordenCharacter::CloseParryWindow, FMath::Max(ParryWindowDuration, 0.01f), false);
+
 	//[임시 행동 테스트] 1초 뒤 패링 상태를 종료한다.
 	ScheduleActionTestEnd(EMordenActionState::Parrying, 1.f);
 
@@ -521,8 +527,17 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	//[패링 판정 정리] 행동 상태가 바뀌면 이전 패링 판정을 끈다.
 	bIsParryWindowActive = false;
 
+	//[패링 예약 정리] 이전 판정 타이머가 다음 행동에 영향을 주지 않도록 취소한다.
+	GetWorldTimerManager().ClearTimer(ParryWindowTimerHandle);
+
 	//[카메라 연결] 기본 상태가 아닐 때 자동 카메라를 차단한다.
 	SetAutoCameraBlocked(CurrentActionState != EMordenActionState::Idle);
+}
+
+void AProject_MordenCharacter::CloseParryWindow()
+{
+	//[패링 판정 종료] 성공 판정만 끄고 행동 상태는 변경하지 않는다.
+	SetParryWindowActive(false);
 }
 
 bool AProject_MordenCharacter::CanStartAction() const

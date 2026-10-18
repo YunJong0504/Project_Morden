@@ -182,6 +182,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Combat|Parry")
 	void SetParryWindowActive(bool bActive);
 
+	//[패링 판정 종료] 성공 판정 구간만 닫고 패링 행동 상태는 유지한다.
+	void CloseParryWindow();
+
 	//[검 판정 연결] 블루프린트의 검 시작점과 끝점을 전달받는다.
 	UFUNCTION(BlueprintCallable, Category="Combat")
 	void SetSwordTraceComponents(USceneComponent* StartComponent, USceneComponent* EndComponent);
@@ -206,6 +209,13 @@ protected:
 	//[패링 판정] 패링 동작 중 실제로 공격을 받아낼 수 있는 구간인지 기록한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Parry")
 	bool bIsParryWindowActive = false;
+
+	//[임시 패링 판정 시간] 입력 직후 성공 판정을 허용할 테스트용 시간(초).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Parry", meta = (ClampMin = "0.01", UIMin = "0.01"))
+	float ParryWindowDuration = 0.2f;
+
+	//[패링 판정 타이머] 패링 행동 종료와 별도로 성공 판정 구간을 닫는다.
+	FTimerHandle ParryWindowTimerHandle;
 
 	//[검 판정 위치] 블루프린트에서 연결받을 검날 시작점.
 	UPROPERTY(Transient)
