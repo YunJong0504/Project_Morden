@@ -518,6 +518,9 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	//[공격 판정 정리] 행동 상태가 바뀌면 이전 공격 판정을 끈다.
 	bIsAttackWindowActive = false;
 
+	//[패링 판정 정리] 행동 상태가 바뀌면 이전 패링 판정을 끈다.
+	bIsParryWindowActive = false;
+
 	//[카메라 연결] 기본 상태가 아닐 때 자동 카메라를 차단한다.
 	SetAutoCameraBlocked(CurrentActionState != EMordenActionState::Idle);
 }
@@ -583,6 +586,12 @@ void AProject_MordenCharacter::SetAttackWindowActive(bool bActive)
 {
 	//[공격 판정] 공격 상태일 때만 판정 구간을 활성화한다.
 	bIsAttackWindowActive = bActive && CurrentActionState == EMordenActionState::Attacking;
+}
+
+void AProject_MordenCharacter::SetParryWindowActive(bool bActive)
+{
+	//[패링 판정 조건] 패링 상태이며 체력이 남아 있을 때만 활성화를 허용한다.
+	bIsParryWindowActive = bActive && CurrentActionState == EMordenActionState::Parrying && CurrentHealth > 0.f;
 }
 
 void AProject_MordenCharacter::SetSwordTraceComponents(USceneComponent* StartComponent, USceneComponent* EndComponent)

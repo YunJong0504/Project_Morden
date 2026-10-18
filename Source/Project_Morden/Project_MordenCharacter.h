@@ -178,6 +178,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Combat")
 	void SetAttackWindowActive(bool bActive);
 
+	//[패링 판정 제어] 패링 상태일 때만 성공 판정 구간을 활성화한다.
+	UFUNCTION(BlueprintCallable, Category="Combat|Parry")
+	void SetParryWindowActive(bool bActive);
+
 	//[검 판정 연결] 블루프린트의 검 시작점과 끝점을 전달받는다.
 	UFUNCTION(BlueprintCallable, Category="Combat")
 	void SetSwordTraceComponents(USceneComponent* StartComponent, USceneComponent* EndComponent);
@@ -198,6 +202,10 @@ protected:
 	//[공격 판정] 몽타주의 공격 구간에서만 피해 판정을 허용한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
 	bool bIsAttackWindowActive = false;
+
+	//[패링 판정] 패링 동작 중 실제로 공격을 받아낼 수 있는 구간인지 기록한다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Parry")
+	bool bIsParryWindowActive = false;
 
 	//[검 판정 위치] 블루프린트에서 연결받을 검날 시작점.
 	UPROPERTY(Transient)
