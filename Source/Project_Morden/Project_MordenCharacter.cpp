@@ -126,8 +126,8 @@ void AProject_MordenCharacter::Look(const FInputActionValue& Value)
 
 void AProject_MordenCharacter::DoMove(float Right, float Forward)
 {
-	//[피격·사망 이동 제한] 해당 상태에서는 이동 기준을 비우고 입력을 무시한다.
-	if (CurrentActionState == EMordenActionState::HitReact || CurrentActionState == EMordenActionState::Dead)
+	//[피격·사망 이동 제한] 기본 상태에서만 방향키 이동을 허용한다.
+	if (CurrentActionState != EMordenActionState::Idle)
 	{
 		StopMove();
 		return;
@@ -270,11 +270,32 @@ void AProject_MordenCharacter::StartRoll()
 		return;
 	}
 
+	//[구르기 방향 저장] 시작 순간의 이동 입력을 수평 월드 방향으로 저장한다.
+	RollDirection = GetLastMovementInputVector().GetSafeNormal2D();
+
+	//[제자리 구르기 방향] 이동 입력이 없으면 캐릭터가 바라보는 방향을 사용한다.
+	if (RollDirection.IsNearlyZero())
+	{
+		RollDirection = GetActorForwardVector().GetSafeNormal2D();
+	}
+
 	//[구르기 시작] 행동 상태를 구르기로 변경한다.
 	SetActionState(EMordenActionState::Rolling);
 
-	//[임시 행동 테스트] 1초 뒤 구르기 상태를 종료한다.
-	ScheduleActionTestEnd(EMordenActionState::Rolling, 1.f);
+	//[구르기 이동 준비] 기존 속도를 보관하고 구르기 속도를 적용한다.
+	SavedWalkSpeedBeforeRoll = GetCharacterMovement()->MaxWalkSpeed;
+	GetCharacterMovement()->MaxWalkSpeed = FMath::Max(RollSpeed, 1.f);
+
+	//[구르기 입력 정리] 시작 방향을 저장한 뒤 기존 이동 입력을 비운다.
+	StopMove();
+	ConsumeMovementInputVector();
+
+	//[구르기 방향 고정] 이전 수평 속도를 없애 저장한 방향으로만 출발한다.
+	GetCharacterMovement()->Velocity.X = 0.f;
+	GetCharacterMovement()->Velocity.Y = 0.f;
+
+	//[임시 구르기 종료] 설정한 시간이 지나면 구르기 상태를 끝낸다.
+	ScheduleActionTestEnd(EMordenActionState::Rolling, FMath::Max(RollDuration, 0.01f));
 
 	//[구르기 입력 확인] 실제 구르기 구현 전에 입력 연결을 확인한다.
 	if (GEngine)
@@ -286,7 +307,7 @@ void AProject_MordenCharacter::StartRoll()
 void AProject_MordenCharacter::StartAttack()
 {
 	// [공격 시작 조건] 다른 행동 중이거나 몽타주가 없으면 시작하지 않는다.
-	if (!CanStartAction() || !AttackMontage)
+	if (!CanStartAction() || GetCharacterMovement()->IsFalling() || !AttackMontage)
 	{
 		return;
 	}
@@ -351,6 +372,12 @@ void AProject_MordenCharacter::StartParry()
 void AProject_MordenCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	//[구르기 이동] 방향키 대신 시작 순간에 저장한 방향으로만 이동한다.
+	if (CurrentActionState == EMordenActionState::Rolling && !RollDirection.IsNearlyZero())
+	{
+		AddMovementInput(RollDirection, 1.f);
+	}
 
 	//[카메라 자동 회전] 프레임 수 대신 경과 시간을 누적한다.
 	TimeSinceLookInput += DeltaTime;
@@ -518,8 +545,30 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 		return;
 	}
 
+	//[구르기 종료 정리] 정상 종료·피격·사망 모두 이전 이동 속도로 복원한다.
+	if (CurrentActionState == EMordenActionState::Rolling)
+	{
+		GetCharacterMovement()->MaxWalkSpeed = SavedWalkSpeedBeforeRoll;
+		GetCharacterMovement()->Velocity.X = 0.f;
+		GetCharacterMovement()->Velocity.Y = 0.f;
+
+		StopMove();
+		ConsumeMovementInputVector();
+		RollDirection = FVector::ZeroVector;
+	}
+
 	//[행동 상태 변경]
 	CurrentActionState = NewState;
+
+	//[공격·패링 이동 정리] 남은 입력과 수평 이동 속도를 제거한다.
+	if (NewState == EMordenActionState::Attacking || NewState == EMordenActionState::Parrying)
+	{
+		StopMove();
+		ConsumeMovementInputVector();
+
+		GetCharacterMovement()->Velocity.X = 0.f;
+		GetCharacterMovement()->Velocity.Y = 0.f;
+	}
 
 	//[공격 판정 정리] 행동 상태가 바뀌면 이전 공격 판정을 끈다.
 	bIsAttackWindowActive = false;

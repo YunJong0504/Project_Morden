@@ -314,6 +314,20 @@ protected:
 	//[이동 기준] 마지막으로 받은 좌우.앞뒤 입력값.
 	FVector2D LastMoveInput = FVector2D::ZeroVector;
 
+	//[구르기 방향] 구르기 시작 순간의 월드 방향을 저장하고 종료까지 유지한다.
+	FVector RollDirection = FVector::ZeroVector;
+
+	//[임시 구르기 속도] 저장한 방향으로 이동할 때의 최대 속도(cm/s).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Roll", meta=(ClampMin="1.0", UIMin="1.0"))
+	float RollSpeed = 800.f;
+
+	//[임시 구르기 시간] 실제 구르기 애니메이션 연결 전 사용할 시간(초).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Roll", meta=(ClampMin="0.01", UIMin="0.01"))
+	float RollDuration = 0.5f;
+
+	//[이동 속도 복원] 구르기 직전의 일반 이동 속도를 보관한다.
+	float SavedWalkSpeedBeforeRoll = 0.f;
+
 	//[점프 높이 측정] 점프 전 지면에 있을 때의 캐릭터 Z 위치.
 	float JumpStartZ = 0.f;
 
