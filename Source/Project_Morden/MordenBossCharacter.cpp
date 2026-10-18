@@ -60,6 +60,9 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
     {
         bIsDead = true;
 
+        //[사망 판정 정리] 몽타주 종료 신호보다 먼저 공격 판정을 끈다.
+        bIsAttackWindowActive = false;
+
         //[보스 사망 공격 정리] 새 공격을 막고 재생 중인 공격도 중단한다.
 		bIsAttacking = false;
 
@@ -98,6 +101,9 @@ void AMordenBossCharacter::StartAttack()
         return;
     }
 
+    //[공격 판정 준비] 새 공격은 판정이 꺼진 상태로 시작한다.
+    bIsAttackWindowActive = false;
+
     //[공격 재생] 재생에 실패하면 공격 상태를 복구한다.
     bIsAttacking = true;
 
@@ -124,4 +130,13 @@ void AMordenBossCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInt
 
     //[공격 상태 정리] 정상 종료·중단 모두 다음 공격을 위한 상태를 정리한다.
     bIsAttacking = false;
+
+    //[보스 판정 종료] 정상 종료·중단 모두 남아 있는 공격 판정을 끈다.
+    bIsAttackWindowActive = false;
+}
+
+void AMordenBossCharacter::SetAttackWindowActive(bool bActive)
+{
+    //[보스 공격 판정] 공격 중이며 사망하지 않았을 대만 활성화를 허용한다.
+    bIsAttackWindowActive = bActive && bIsAttacking && !bIsDead;
 }

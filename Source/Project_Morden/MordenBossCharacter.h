@@ -21,6 +21,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Combat")
 	void StartAttack();
 
+	//[보스 공격 판정] 공격 중이며 살아 있을 때만 판정 구간을 활성화한다.
+	UFUNCTION(BlueprintCallable, Category="Combat")
+	void SetAttackWindowActive(bool bActive);
+
 	//[보스 피해] 전달된 피해를 받아 현재 체력을 감소시킨다.
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
@@ -44,6 +48,10 @@ protected:
 	//[보스 공격 상태] 공격 재생 중 중복 공격을 막는다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
 	bool bIsAttacking = false;
+
+	//[보스 공격 판정] 몽타주의 공격 구간에서만 피해 검사를 허용한다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
+	bool bIsAttackWindowActive = false;
 
 	//[보스 공격 종료] 공격 몽타주가 끝나거나 중단되면 공격 상태를 정리한다.
 	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
