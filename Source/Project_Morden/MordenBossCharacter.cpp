@@ -7,6 +7,10 @@
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "Kismet/GameplayStatics.h"
+#include "GameFramework/DamageType.h"
+#include "Project_MordenCharacter.h"
 
 // Sets default values
 AMordenBossCharacter::AMordenBossCharacter()
@@ -34,6 +38,8 @@ void AMordenBossCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+    //[보스 공격 검사] 매 프레임 활성 구간을 확인하고 주먹 충돌을 검사한다.
+    UpdateAttackTrace();
 }
 
 // Called to bind functionality to input
@@ -104,6 +110,9 @@ void AMordenBossCharacter::StartAttack()
     //[공격 판정 준비] 새 공격은 판정이 꺼진 상태로 시작한다.
     bIsAttackWindowActive = false;
 
+    //[보스 공격 기록 초기화] 새 공격마다 이전에 맞힌 대상 기록을 비운다.
+    HitActorsThisAttack.Reset();
+
     //[공격 재생] 재생에 실패하면 공격 상태를 복구한다.
     bIsAttacking = true;
 
@@ -139,4 +148,57 @@ void AMordenBossCharacter::SetAttackWindowActive(bool bActive)
 {
     //[보스 공격 판정] 공격 중이며 사망하지 않았을 대만 활성화를 허용한다.
     bIsAttackWindowActive = bActive && bIsAttacking && !bIsDead;
+}
+
+void AMordenBossCharacter::UpdateAttackTrace()
+{
+    //[검사 조건] 살아 있는 보스의 공격 판정 구간에서만 검사한다.
+    if (bIsDead || !bIsAttacking || !bIsAttackWindowActive || !GetMesh())
+    {
+        return;
+    }
+
+    //[주먹 위치 확인] 오른손 본이 없으면 잘못된 위치에서 검사하지 않는다.
+    const FName HandBoneName(TEXT("hand_r"));
+    if (!GetMesh()->DoesSocketExist(HandBoneName))
+    {
+        return;
+    }
+
+    //[임시 주먹 판정] 오른손 주변 반경 20cm를 검사한다.
+    const FVector HandLocation = GetMesh()->GetSocketLocation(HandBoneName);
+
+    TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes;
+    ObjectTypes.Add(UEngineTypes::ConvertToObjectType(ECC_Pawn));
+
+    TArray<AActor*> ActorsToIgnore;
+    ActorsToIgnore.Add(this);
+
+    TArray<AActor*> OverlappingActors;
+
+    UKismetSystemLibrary::SphereOverlapActors(this, HandLocation, 20.f, ObjectTypes, AProject_MordenCharacter::StaticClass(), ActorsToIgnore, OverlappingActors);
+
+    //[피해 대상 처리] 주먹 범위 안의 플레이어를 검사한다.
+    for (AActor* HitActor : OverlappingActors)
+    {
+        if (!IsValid(HitActor))
+        {
+            continue;
+        }
+
+        //[공격 중복 방지] 이번 공격에서 이미 맞힌 대상은 건너뛴다.
+        const TWeakObjectPtr<AActor> HitActorKey(HitActor);
+        if (HitActorsThisAttack.Contains(HitActorKey))
+        {
+            continue;
+        }
+
+        //[피해 전달] 먼저 기록한 뒤 한 번만 피해를 전달한다.
+        HitActorsThisAttack.Add(HitActorKey);
+
+        UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass());
+    }
+
+    //[판정 표시] 공격 구간 동안 주먹 검사 범위를 표시한다.
+    UKismetSystemLibrary::DrawDebugSphere(this, HandLocation, 20.f, 12, FLinearColor::Red, 0.f, 2.f);
 }

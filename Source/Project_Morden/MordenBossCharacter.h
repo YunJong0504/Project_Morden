@@ -53,8 +53,19 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
 	bool bIsAttackWindowActive = false;
 
+	//[임시 보스 피해] 공격이 맞았을 때 전달할 테스트용 피해량.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="0.0", UIMin="0.0"))
+	float AttackDamage = 20.f;
+
+	//[공격 중복 방지] 이번 공격에서 이미 맞힘 대상을 기록한다.
+	UPROPERTY(Transient)
+	TSet<TWeakObjectPtr<AActor>> HitActorsThisAttack;
+
 	//[보스 공격 종료] 공격 몽타주가 끝나거나 중단되면 공격 상태를 정리한다.
 	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
+
+	//[보스 공격 검사] 활성 구간에 임시 주먹의 충돌을 검사한다.
+	void UpdateAttackTrace();
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
