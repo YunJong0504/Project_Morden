@@ -20,6 +20,10 @@ AMordenBossCharacter::AMordenBossCharacter()
 
     //[보스 피격 충돌] 검의 Visibility 검사에 캡슐이 감지되도록 설정한다.
     GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+
+    //[보스 카메라 충돌] 몸과 공격 동작이 플레이어 카메라를 밀어 당기지 않도록 한다.
+    GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+    GetMesh()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 }
 
 // Called when the game starts or when spawned
