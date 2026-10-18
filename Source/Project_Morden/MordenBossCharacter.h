@@ -49,6 +49,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
 	UAnimMontage* AttackMontage = nullptr;
 
+	//[임시 패링 반응 동작] 패링당했을 때 재생할 몽타주.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Parry")
+	UAnimMontage* ParryReactMontage = nullptr;
+
 	//[보스 공격 상태] 공격 재생 중 중복 공격을 막는다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
 	bool bIsAttacking = false;
@@ -57,11 +61,11 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat|Parry")
 	bool bIsParryReacting = false;
 
-	//[임시 패링 반응] 실제 반응 몽타주 연결 전 종료 예약에 사용한다.
-	FTimerHandle ParryReactTimerHandle;
-
 	//[패링 반응 종료] 반응 상태를 정리한다.
 	void FinishParryReaction();
+
+	//[패링 반응 동작 종료] 몽타주가 끝나거나 중단되면 반응 상태를 정리한다.
+	void OnParryReactMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
 	//[보스 공격 판정] 몽타주의 공격 구간에서만 피해 검사를 허용한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")

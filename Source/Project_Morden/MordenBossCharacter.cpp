@@ -70,9 +70,14 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
     {
         bIsDead = true;
 
-        //[사망 반응 정리] 패링 반응 상태와 남은 종료 예약을 제거한다.
+        //[사망 반응 정리] 패링 반응 상태를 해제한다.
         bIsParryReacting = false;
-		GetWorldTimerManager().ClearTimer(ParryReactTimerHandle);
+		
+        //[사망 반응 중단] 재생 중인 패링 반응 몽타주를 멈춘다.
+        if (ParryReactMontage)
+        {
+            StopAnimMontage(ParryReactMontage);
+        }
 
         //[사망 판정 정리] 몽타주 종료 신호보다 먼저 공격 판정을 끈다.
         bIsAttackWindowActive = false;
@@ -241,12 +246,44 @@ void AMordenBossCharacter::ReactToParry()
 		StopAnimMontage(AttackMontage);
     }
 
-    //[임시 반응 종료] 1초 뒤 반응을 끝낸다. 실제 반응 몽타주 종료로 교체한다.
-    GetWorldTimerManager().SetTimer(ParryReactTimerHandle, this, &AMordenBossCharacter::FinishParryReaction, 1.f, false);
+    //[반응 재생 준비] 메시의 애니메이션 인스턴스를 가져온다.
+    UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+
+    //[반응 동작 누락] 재생할 수 없으면 반응 상태에 갇히지 않도록 정리한다.
+    if (!AnimInstance || !ParryReactMontage)
+    {
+        FinishParryReaction();
+        return;
+    }
+
+    //[반응 재생] 재생에 실패하면 상태를 복구한다.
+    if (AnimInstance->Montage_Play(ParryReactMontage) <= 0.f)
+    {
+        FinishParryReaction();
+        return;
+    }
+
+    //[반응 종료 연결] 고정 시간이 아닌 실제 몽타주 종료 시점에 반응을 끝낸다.
+    FOnMontageEnded EndDelegate;
+    EndDelegate.BindUObject(this, &AMordenBossCharacter::OnParryReactMontageEnded);
+
+    AnimInstance->Montage_SetEndDelegate(EndDelegate, ParryReactMontage);
 }
 
 void AMordenBossCharacter::FinishParryReaction()
 {
 	//[패링 반응 종료] 사망 상태는 유지하고 반응 여부만 정리한다.
 	bIsParryReacting = false;
+}
+
+void AMordenBossCharacter::OnParryReactMontageEnded(UAnimMontage* Montage, bool bInterrupted)
+{
+    //[반응 종료 확인] 지정한 패링 반응 몽타주의 종료 신호만 처리한다.
+    if (Montage != ParryReactMontage)
+    {
+        return;
+    }
+
+    //[반응 상태 정리] 사망 여부는 유지하고 패링 반응을 종료한다.
+    FinishParryReaction();
 }
