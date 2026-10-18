@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "TimerManager.h"
 #include "MordenBossCharacter.generated.h"
 
 class UAnimMontage;
@@ -24,6 +25,9 @@ public:
 	//[보스 공격 판정] 공격 중이며 살아 있을 때만 판정 구간을 활성화한다.
 	UFUNCTION(BlueprintCallable, Category="Combat")
 	void SetAttackWindowActive(bool bActive);
+
+	//[보스 패링 반응] 패링 성공 시 현재 공격을 중단하고 반응 상태로 전환한다.
+	void ReactToParry();
 
 	//[보스 피해] 전달된 피해를 받아 현재 체력을 감소시킨다.
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
@@ -48,6 +52,16 @@ protected:
 	//[보스 공격 상태] 공격 재생 중 중복 공격을 막는다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
 	bool bIsAttacking = false;
+
+	//[보스 패링 반응] 패링당한 뒤 반응 중인지 기록하고 새 공격을 막는다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat|Parry")
+	bool bIsParryReacting = false;
+
+	//[임시 패링 반응] 실제 반응 몽타주 연결 전 종료 예약에 사용한다.
+	FTimerHandle ParryReactTimerHandle;
+
+	//[패링 반응 종료] 반응 상태를 정리한다.
+	void FinishParryReaction();
 
 	//[보스 공격 판정] 몽타주의 공격 구간에서만 피해 검사를 허용한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")

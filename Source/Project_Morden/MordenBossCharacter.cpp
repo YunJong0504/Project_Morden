@@ -70,6 +70,10 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
     {
         bIsDead = true;
 
+        //[사망 반응 정리] 패링 반응 상태와 남은 종료 예약을 제거한다.
+        bIsParryReacting = false;
+		GetWorldTimerManager().ClearTimer(ParryReactTimerHandle);
+
         //[사망 판정 정리] 몽타주 종료 신호보다 먼저 공격 판정을 끈다.
         bIsAttackWindowActive = false;
 
@@ -97,8 +101,8 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
 
 void AMordenBossCharacter::StartAttack()
 {
-    //[공격 조건] 사망·공격 중이거나 몽타주가 없으면 시작하지 않는다.
-    if (bIsDead || bIsAttacking || !AttackMontage)
+    //[공격 조건] 사망·공격·패링 반응 중이거나 몽타주가 없으면 시작하지 않는다.
+    if (bIsDead || bIsAttacking || bIsParryReacting || !AttackMontage)
     {
         return;
     }
@@ -205,7 +209,9 @@ void AMordenBossCharacter::UpdateAttackTrace()
 
 		if (Player && Player->TryParry())
 		{
-			continue;
+			//[패링 성공 반응] 보스 공격을 중단하고 이번 검사를 끝낸다.
+            ReactToParry();
+            break;
 		}
 
         UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass());
@@ -213,4 +219,34 @@ void AMordenBossCharacter::UpdateAttackTrace()
 
     //[판정 표시] 공격 구간 동안 주먹 검사 범위를 표시한다.
     UKismetSystemLibrary::DrawDebugSphere(this, HandLocation, 20.f, 12, FLinearColor::Red, 0.f, 2.f);
+}
+
+void AMordenBossCharacter::ReactToParry()
+{
+    //[반응 조건] 사망했거나 이미 패링 반응 중이면 중복 처리하지 않는다.
+	if (bIsDead || bIsParryReacting)
+	{
+		return;
+	}
+
+    //[패링 반응 시작] 공격 종료 신호보다 먼저 반응 상태와 판정을 정리한다.
+    bIsParryReacting = true;
+    bIsAttackWindowActive = false;
+    bIsAttacking = false;
+    HitActorsThisAttack.Reset();
+
+    //[보스 공격 중단] 패링당한 평타 몽타주를 멈춘다.
+    if (AttackMontage)
+    {
+		StopAnimMontage(AttackMontage);
+    }
+
+    //[임시 반응 종료] 1초 뒤 반응을 끝낸다. 실제 반응 몽타주 종료로 교체한다.
+    GetWorldTimerManager().SetTimer(ParryReactTimerHandle, this, &AMordenBossCharacter::FinishParryReaction, 1.f, false);
+}
+
+void AMordenBossCharacter::FinishParryReaction()
+{
+	//[패링 반응 종료] 사망 상태는 유지하고 반응 여부만 정리한다.
+	bIsParryReacting = false;
 }
