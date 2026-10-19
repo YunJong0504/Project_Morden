@@ -70,8 +70,8 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
     {
         bIsDead = true;
 
-        //[사망 반응 정리] 패링 반응 상태를 해제한다.
-        bIsParryReacting = false;
+        //[사망 반응 정리] 반응 상태와 플레이어에게 부여한 강화 기회를 함께 정리한다.
+        FinishParryReaction();
 		
         //[사망 반응 중단] 재생 중인 패링 반응 몽타주를 멈춘다.
         if (ParryReactMontage)
@@ -215,7 +215,7 @@ void AMordenBossCharacter::UpdateAttackTrace()
 		if (Player && Player->TryParry())
 		{
 			//[패링 성공 반응] 보스 공격을 중단하고 이번 검사를 끝낸다.
-            ReactToParry();
+            ReactToParry(Player);
             break;
 		}
 
@@ -226,13 +226,16 @@ void AMordenBossCharacter::UpdateAttackTrace()
     UKismetSystemLibrary::DrawDebugSphere(this, HandLocation, 20.f, 12, FLinearColor::Red, 0.f, 2.f);
 }
 
-void AMordenBossCharacter::ReactToParry()
+void AMordenBossCharacter::ReactToParry(AProject_MordenCharacter* Player)
 {
     //[반응 조건] 사망했거나 이미 패링 반응 중이면 중복 처리하지 않는다.
 	if (bIsDead || bIsParryReacting)
 	{
 		return;
 	}
+
+    //[패링 성공 대상] 이번 반응에서 강화 기회를 받을 플레이어를 기록한다.
+    ParryingPlayer = Player;
 
     //[패링 반응 시작] 공격 종료 신호보다 먼저 반응 상태와 판정을 정리한다.
     bIsParryReacting = true;
@@ -268,10 +271,24 @@ void AMordenBossCharacter::ReactToParry()
     EndDelegate.BindUObject(this, &AMordenBossCharacter::OnParryReactMontageEnded);
 
     AnimInstance->Montage_SetEndDelegate(EndDelegate, ParryReactMontage);
+
+    //[강화 기회 부여] 반응 몽타주가 정상 재생된 뒤 플레이어에게 기회를 준다.
+	if (ParryingPlayer.IsValid())
+	{
+		ParryingPlayer->GrantEmpoweredThrustOpportunity(this);
+	}
 }
 
 void AMordenBossCharacter::FinishParryReaction()
 {
+    //[강화 기회 회수] 이번 보스 반응에서 부여한 기회를 만료시킨다.
+    if(ParryingPlayer.IsValid())
+    {
+        ParryingPlayer->ClearEmpoweredThrustOpportunity(this);
+    }
+
+    ParryingPlayer.Reset();
+
 	//[패링 반응 종료] 사망 상태는 유지하고 반응 여부만 정리한다.
 	bIsParryReacting = false;
 }

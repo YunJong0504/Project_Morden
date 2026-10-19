@@ -8,6 +8,7 @@
 #include "MordenBossCharacter.generated.h"
 
 class UAnimMontage;
+class AProject_MordenCharacter;
 
 UCLASS()
 class PROJECT_MORDEN_API AMordenBossCharacter : public ACharacter
@@ -27,7 +28,7 @@ public:
 	void SetAttackWindowActive(bool bActive);
 
 	//[보스 패링 반응] 패링 성공 시 현재 공격을 중단하고 반응 상태로 전환한다.
-	void ReactToParry();
+	void ReactToParry(AProject_MordenCharacter* Player);
 
 	//[보스 피해] 전달된 피해를 받아 현재 체력을 감소시킨다.
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
@@ -60,6 +61,10 @@ protected:
 	//[보스 패링 반응] 패링당한 뒤 반응 중인지 기록하고 새 공격을 막는다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat|Parry")
 	bool bIsParryReacting = false;
+
+	//[패링 성공 플레이어] 반응 종료 시 강화 기회를 회수할 대상을 기록한다.
+	UPROPERTY(Transient)
+	TWeakObjectPtr<AProject_MordenCharacter> ParryingPlayer;
 
 	//[패링 반응 종료] 반응 상태를 정리한다.
 	void FinishParryReaction();

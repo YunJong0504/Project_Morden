@@ -13,6 +13,7 @@ class UCameraComponent;
 class UMaterialInstanceDynamic;
 class UInputAction;
 class UAnimMontage;
+class AMordenBossCharacter;
 class USceneComponent;
 struct FInputActionValue;
 
@@ -185,6 +186,12 @@ public:
 	//[패링 시도] 성공 판정 구간인지 확인하고 성공하면 해당 구간을 소모한다.
 	bool TryParry();
 
+	//[강화 기회 부여] 패링 반응을 싲가한 보스에 대한 공격 기회를 한 번 부여한다.
+	void GrantEmpoweredThrustOpportunity(AMordenBossCharacter* Boss);
+
+	//[강화 기회 만료] 해당 보스가 준 기회라면 반응 종료 시 해제한다.
+	void ClearEmpoweredThrustOpportunity(AMordenBossCharacter* Boss);
+
 	//[패링 판정 종료] 성공 판정 구간만 닫고 패링 행동 상태는 유지한다.
 	void CloseParryWindow();
 
@@ -212,6 +219,14 @@ protected:
 	//[패링 판정] 패링 동작 중 실제로 공격을 받아낼 수 있는 구간인지 기록한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Parry")
 	bool bIsParryWindowActive = false;
+
+	//[강화 찌르기 기획] 보스 패링 반응 중 한 번 사용할 수 있는 공격 기회.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat|Parry")
+	bool bHasEmpoweredThrustOpportunity = false;
+
+	//[강화 기회 대상] 패링 반응 중인 보스를 기록하며 대상의 수명을 붙잡지 않는다.
+	UPROPERTY(Transient)
+	TWeakObjectPtr<AMordenBossCharacter> EmpoweredThrustTarget;
 
 	//[임시 패링 판정 시간] 입력 직후 성공 판정을 허용할 테스트용 시간(초).
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Parry", meta = (ClampMin = "0.01", UIMin = "0.01"))

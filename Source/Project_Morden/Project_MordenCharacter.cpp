@@ -20,6 +20,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/DamageType.h"
+#include "MordenBossCharacter.h"
 
 AProject_MordenCharacter::AProject_MordenCharacter()
 {
@@ -841,4 +842,34 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 
 	//[피해 결과] 실제로 차감한 피해량을 반환한다.
 	return AppliedDamage;
+}
+
+void AProject_MordenCharacter::ClearEmpoweredThrustOpportunity(AMordenBossCharacter* Boss)
+{
+	//[만료 대상 확인] 현재 기회를 부여한 보스의 종료 신호만 처리한다.
+	if (EmpoweredThrustTarget.Get() != Boss)
+	{
+		return;
+	}
+
+	//[강화 기회 만료] 사용하지 않은 기회와 대상 참조를 함께 정리한다.
+	bHasEmpoweredThrustOpportunity = false;
+	EmpoweredThrustTarget.Reset();
+}
+
+void AProject_MordenCharacter::GrantEmpoweredThrustOpportunity(AMordenBossCharacter* Boss)
+{
+	//[기회 부여 조건] 유효한 보스이며 살아 있는 패링 상태에서만 받는다.
+	if (!IsValid(Boss) || CurrentHealth <= 0.f || CurrentActionState != EMordenActionState::Parrying)
+	{
+		return;
+	}
+
+	//[강화 기회 부여] 횟수를 누적하지 않고 해당 보스에 대한 기회 하나만 기록한다.
+	EmpoweredThrustTarget = Boss;
+	bHasEmpoweredThrustOpportunity = true;
+
+	//[패링 성공 후 조작] 기존 패링 종료 예약을 취소하고 반격을 시작할 수 있게 한다.
+	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+	FinishAction(EMordenActionState::Parrying);
 }
