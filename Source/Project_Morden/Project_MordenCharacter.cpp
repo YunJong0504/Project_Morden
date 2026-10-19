@@ -308,7 +308,7 @@ void AProject_MordenCharacter::StartRoll()
 void AProject_MordenCharacter::StartAttack()
 {
 	// [공격 시작 조건] 다른 행동 중이거나 몽타주가 없으면 시작하지 않는다.
-	if (!CanStartAction() || GetCharacterMovement()->IsFalling() || !AttackMontage)
+	if (!CanStartAction() || GetCharacterMovement()->IsFalling())
 	{
 		return;
 	}
@@ -321,6 +321,22 @@ void AProject_MordenCharacter::StartAttack()
 		return;
 	}
 
+	//[공격 종류 선택] 재생 전에 유효한 강화 기회인지 확인한다.
+	AMordenBossCharacter* OpportunityBossForSelection = EmpoweredThrustTarget.Get();
+
+	const bool bUseEmpoweredMontage = bHasEmpoweredThrustOpportunity && IsValid(OpportunityBossForSelection)
+		&& OpportunityBossForSelection->IsParryReactionActive();
+
+	UAnimMontage* SelectedMontage = bUseEmpoweredMontage ? EmpoweredThrustMontage : AttackMontage;
+
+	//[공격 동작 누락] 선택한 몽타주가 없으면 기회를 소모하지 않고 시작을 보류한다.
+	if (!SelectedMontage)
+	{
+		return;
+	}
+
+	ActiveAttackMontage = SelectedMontage;
+
 	// [공격 시작] 이전 임시 예약을 정리하고 공격 상태로 들어간다.
 	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
 
@@ -330,16 +346,17 @@ void AProject_MordenCharacter::StartAttack()
 	SetActionState(EMordenActionState::Attacking);
 
 	// [공격 재생] 재생에 실패하면 공격 상태를 바로 종료한다.
-	if (AnimInstance->Montage_Play(AttackMontage) <= 0.f)
+	if (AnimInstance->Montage_Play(ActiveAttackMontage) <= 0.f)
 	{
+		ActiveAttackMontage = nullptr;
 		FinishAction(EMordenActionState::Attacking);
 		return;
 	}
 
 	//[이번 공격 강화 판정] 시작 시점에 유효한 보스 반응 기회인지 확인한다.
-	AMordenBossCharacter* OpportunityBoss = EmpoweredThrustTarget.Get();
+	AMordenBossCharacter* OpportunityBoss = OpportunityBossForSelection;
 
-	bIsCurrentAttackEmpowered = bHasEmpoweredThrustOpportunity && IsValid(OpportunityBoss) && OpportunityBoss->IsParryReactionActive();
+	bIsCurrentAttackEmpowered = bUseEmpoweredMontage;
 
 	CurrentEmpoweredAttackTarget.Reset();
 
@@ -356,7 +373,7 @@ void AProject_MordenCharacter::StartAttack()
 	FOnMontageEnded EndDelegate;
 	EndDelegate.BindUObject(this, &AProject_MordenCharacter::OnAttackMontageEnded);
 
-	AnimInstance->Montage_SetEndDelegate(EndDelegate, AttackMontage);
+	AnimInstance->Montage_SetEndDelegate(EndDelegate, ActiveAttackMontage);
 }
 
 void AProject_MordenCharacter::StartParry()
@@ -670,10 +687,13 @@ void AProject_MordenCharacter::ScheduleActionTestEnd(EMordenActionState ActionSt
 void AProject_MordenCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted)
 {
 	//[공격 종료 확인] 지정한 공격 몽타주의 종료 신호만 처리한다.
-	if (Montage != AttackMontage)
+	if (Montage != ActiveAttackMontage)
 	{
 		return;
 	}
+
+	//[공격 동작 정리] 종료된 일반·강화 몽타주 참조를 해제한다.
+	ActiveAttackMontage = nullptr;
 
 	//[공격 상태 종료] 정상 종료·중단 모두 처리하되 다른 행동이나 사망 상태는 유지한다.
 	FinishAction(EMordenActionState::Attacking);
@@ -788,10 +808,10 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 		GetCharacterMovement()->StopMovementImmediately();
 		GetCharacterMovement()->DisableMovement();
 
-		//[사망 공격 정리] 재생 중인 공격 몽타주를 중단한다.
-		if (AttackMontage)
+		//[현재 공격 중단] 일반·강화 중 실제로 재생 중인 공격을 멈춘다.
+		if (ActiveAttackMontage)
 		{
-			StopAnimMontage(AttackMontage);
+			StopAnimMontage(ActiveAttackMontage);
 		}
 
 		//[사망 피격 정리] 재생 중인 피격 몽타주도 중단한다.
@@ -825,10 +845,10 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 		GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
 		HitActorsThisAttack.Reset();
 
-		//[피격 공격 중단] 피격 상태를 먼저 지정한 뒤 공격 몽타주를 멈춘다.
-		if (AttackMontage)
+		//[피격 공격 중단] 현재 재생 중인 일반·강화 공격을 멈춘다.
+		if (ActiveAttackMontage)
 		{
-			StopAnimMontage(AttackMontage);
+			StopAnimMontage(ActiveAttackMontage);
 		}
 
 		//[피격 재생 준비] 메시의 애니메이션 인스턴스를 가져온다.

@@ -314,6 +314,14 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
 	UAnimMontage* AttackMontage = nullptr;
 
+	//[강화 공격 동작] 강화 기회가 있을 때 재생할 전용 몽타주.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Animation")
+	UAnimMontage* EmpoweredThrustMontage = nullptr;
+
+	//[현재 공격 동작] 일반·강화 중 이번 공격에 선택한 몽타주를 기록한다.
+	UPROPERTY(Transient)
+	UAnimMontage* ActiveAttackMontage = nullptr;
+
 	//[임시 피격 동작] 피격 시 재생할 몽타주. 최종 대검 피격 동작으로 교체한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
 	UAnimMontage* HitReactMontage = nullptr;
