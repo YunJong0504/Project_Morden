@@ -728,27 +728,34 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 
 	const bool bHit = UKismetSystemLibrary::SphereTraceSingle(this, Start, End, 5.f, UEngineTypes::ConvertToTraceType(ECC_Visibility), false, ActorsToIgnore, EDrawDebugTrace::ForOneFrame, Hit, true);
 
-	// [충돌 대상 확인] 유효한 액터에 맞았을 때만 처리한다.
+	//[충돌 대상 확인] 유효한 액터에 맞았을 때만 처리한다.
 	AActor* HitActor = Hit.GetActor();
 	if (!bHit || !IsValid(HitActor))
 	{
 		return;
 	}
 
-	// [공격 중복 방지] 이번 공격에서 이미 맞힌 대상이면 건너뛴다.
+	//[공격 중복 방지] 이번 공격에서 이미 맞힌 대상이면 건너뛴다.
 	const TWeakObjectPtr<AActor> HitActorKey(HitActor);
 	if (HitActorsThisAttack.Contains(HitActorKey))
 	{
 		return;
 	}
 
-	// [공격 기록] 처음 맞힌 대상을 기록해 중복 처리를 막는다.
+	//[공격 기록] 처음 맞힌 대상을 기록해 중복 처리를 막는다.
 	HitActorsThisAttack.Add(HitActorKey);
 
-	//[공격 피해 전달] 처음 맞힌 대상에 이번 공격의 피해를 전달한다.
-	UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass());
+	//[강화 대상 확인] 이번 공격이 강화 상태이며 기회를 준 보스에게 맞았는지 검사한다.
+	const bool bApplyEmpoweredDamage = bIsCurrentAttackEmpowered && CurrentEmpoweredAttackTarget.IsValid() &&
+		HitActor == CurrentEmpoweredAttackTarget.Get();
 
-	// [충돌 확인] 처음 맞힌 대상의 표시 이름만 출력한다.
+	//[공격 피해 계산] 해당 보스에게만 기본 피해의 3배를 적용한다.
+	const float DamageToApply = AttackDamage * (bApplyEmpoweredDamage ? 3.f : 1.f);
+
+	//[공격 피해 전달] 중복 검사를 통과한 대상에게 계산된 피해를 전달한다.
+	UGameplayStatics::ApplyDamage(HitActor,	DamageToApply, GetController(), this, UDamageType::StaticClass());
+
+	//[충돌 확인] 처음 맞힌 대상의 표시 이름만 출력한다.
 	if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Yellow, UKismetSystemLibrary::GetDisplayName(HitActor));
