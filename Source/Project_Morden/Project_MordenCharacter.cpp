@@ -336,6 +336,22 @@ void AProject_MordenCharacter::StartAttack()
 		return;
 	}
 
+	//[이번 공격 강화 판정] 시작 시점에 유효한 보스 반응 기회인지 확인한다.
+	AMordenBossCharacter* OpportunityBoss = EmpoweredThrustTarget.Get();
+
+	bIsCurrentAttackEmpowered = bHasEmpoweredThrustOpportunity && IsValid(OpportunityBoss) && OpportunityBoss->IsParryReactionActive();
+
+	CurrentEmpoweredAttackTarget.Reset();
+
+	if (bIsCurrentAttackEmpowered)
+	{
+		CurrentEmpoweredAttackTarget = OpportunityBoss;
+	}
+
+	//[공격 시작 소모] 타격 여부와 관계없이 사용 가능한 기회를 지운다.
+	bHasEmpoweredThrustOpportunity = false;
+	EmpoweredThrustTarget.Reset();
+
 	// [종료 신호 연결] 정상 종료·중단 시 공격 종료 함수를 호출한다.
 	FOnMontageEnded EndDelegate;
 	EndDelegate.BindUObject(this, &AProject_MordenCharacter::OnAttackMontageEnded);
@@ -560,6 +576,13 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 
 	//[행동 상태 변경]
 	CurrentActionState = NewState;
+
+	//[강화 공격 정리] 공격 상태를 벗어나면 이번 공격의 강화 정보를 지운다.
+	if (NewState != EMordenActionState::Attacking)
+	{
+		bIsCurrentAttackEmpowered = false;
+		CurrentEmpoweredAttackTarget.Reset();
+	}
 
 	//[공격·패링 이동 정리] 남은 입력과 수평 이동 속도를 제거한다.
 	if (NewState == EMordenActionState::Attacking || NewState == EMordenActionState::Parrying)

@@ -30,6 +30,10 @@ public:
 	//[보스 패링 반응] 패링 성공 시 현재 공격을 중단하고 반응 상태로 전환한다.
 	void ReactToParry(AProject_MordenCharacter* Player);
 
+	//[패링 반응 조회] 살아 있는 보스가 패링 반응 중인지 반환한다.
+	UFUNCTION(BlueprintPure, Category="Combat|Parry")
+	bool IsParryReactionActive() const;
+
 	//[보스 피해] 전달된 피해를 받아 현재 체력을 감소시킨다.
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 

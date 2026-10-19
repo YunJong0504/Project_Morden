@@ -228,6 +228,14 @@ protected:
 	UPROPERTY(Transient)
 	TWeakObjectPtr<AMordenBossCharacter> EmpoweredThrustTarget;
 
+	//[현재 공격 강화 여부] 공격 시작 시 결정한 강화 여부를 종료까지 기록한다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat|Parry")
+	bool bIsCurrentAttackEmpowered = false;
+
+	//[현재 강화 공격 대상] 기회를 소모한 뒤에도 이번 공격의 대상 보스를 기록한다.
+	UPROPERTY(Transient)
+	TWeakObjectPtr<AMordenBossCharacter> CurrentEmpoweredAttackTarget;
+
 	//[임시 패링 판정 시간] 입력 직후 성공 판정을 허용할 테스트용 시간(초).
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Parry", meta = (ClampMin = "0.01", UIMin = "0.01"))
 	float ParryWindowDuration = 0.2f;

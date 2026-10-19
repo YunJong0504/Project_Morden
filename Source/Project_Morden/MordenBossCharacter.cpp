@@ -304,3 +304,9 @@ void AMordenBossCharacter::OnParryReactMontageEnded(UAnimMontage* Montage, bool 
     //[반응 상태 정리] 사망 여부는 유지하고 패링 반응을 종료한다.
     FinishParryReaction();
 }
+
+bool AMordenBossCharacter::IsParryReactionActive() const
+{
+    //[반응 상태 확인] 사망한 보스는 강화 공격 기회의 유효 대상으로 보지 않는다.
+    return bIsParryReacting && !bIsDead;
+}
