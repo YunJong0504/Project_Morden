@@ -10,6 +10,17 @@
 class UAnimMontage;
 class AProject_MordenCharacter;
 
+//[보스 돌진 단계] 예고부터 회수까지의 진행 상태를 구분한다.
+UENUM(BlueprintType)
+enum class EMordenDashState : uint8
+{
+	None,      // 돌진을 진행하지 않는 상태
+	Telegraph, // 돌진 예고
+	Waiting,   // 예고 후 돌진 직전 대기
+	Dashing,   // 시작할 때 정한 방향으로 돌진
+	Recovery   // 돌진 종료 후 회수
+};
+
 UCLASS()
 class PROJECT_MORDEN_API AMordenBossCharacter : public ACharacter
 {
@@ -22,6 +33,10 @@ public:
 	//[보스 공격 시작] 사망·중복 공격을 검사한 뒤 평타 몽타주를 재생한다.
 	UFUNCTION(BlueprintCallable, Category="Combat")
 	void StartAttack();
+
+	//[보스 돌진 시작] 행동 가능 여부를 확인하고 돌진 예고를 시작한다.
+	UFUNCTION(BlueprintCallable, Category="Combat|Dash")
+	void StartDash();
 
 	//[보스 공격 판정] 공격 중이며 살아 있을 때만 판정 구간을 활성화한다.
 	UFUNCTION(BlueprintCallable, Category="Combat")
@@ -38,6 +53,42 @@ public:
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
 protected:
+	//[현재 돌진 단계] 평타·접근과 돌진이 동시에 실행되지 않도록 상태를 기록한다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Dash")
+	EMordenDashState CurrentDashState = EMordenDashState::None;
+
+	//[돌진 예고 시간] 예고 동작을 보여줄 임시 시간.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.0", UIMin="0.01"))
+	float DashTelegraphDuration = 1.f;
+
+	//[돌진 직전 대기] 예고가 끝난 뒤 실제 돌진 전까지 기다릴 임시 시간.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
+	float DashWaitDuration = 0.4f;
+
+	//[돌진 단계 남은 시간] 현재 단계가 끝날 때까지 남은 시간을 기록한다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Dash")
+	float DashStateTimeRemaining = 0.f;
+
+	//[돌진 방향] 실제 돌진 시작 시 방향을 저장하고 돌진 중에는 유지한다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Dash")
+	FVector DashDirection = FVector::ZeroVector;
+
+	//[돌진 속도] 실제 돌진 이동에 사용할 임시 속도.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="1.0", UIMin="1.0"))
+	float DashSpeed = 1200.f;
+
+	//[돌진 지속 시간] 정해진 방향으로 돌진을 유지할 임시 시간.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
+	float DashDuration = 0.6f;
+
+	//[돌진 회수 시간] 돌진 종료 후 움직이지 않고 회수하는 임시 시간.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
+	float DashRecoveryDuration = 0.8f;
+
+	//[돌진 전 보행 속도] 돌진 종료·중단 시 기존 이동 속도로 복원한다.
+	UPROPERTY(Transient)
+	float SavedWalkSpeedBeforeDash = 0.f;
+
 	//[보스 추적 대상] 접근과 공격 판단에 사용할 플레이어를 기록한다.
 	UPROPERTY(Transient)
 	TWeakObjectPtr<AProject_MordenCharacter> TargetPlayer;
@@ -119,6 +170,12 @@ protected:
 
 	//[보스 자동 평타] 대기 시간을 갱신하고 거리와 상태에 따라 공격을 시작한다.
 	void UpdateAutoAttack(float DeltaTime);
+
+	//[보스 돌진 갱신] 남은 시간에 따라 돌진 단계를 진행한다.
+	void UpdateDash(float DeltaTime);
+
+	//[보스 돌진 정리] 이동을 멈추고 기존 속도와 기본 돌진 상태를 복원한다.
+	void FinishDash();
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

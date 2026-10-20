@@ -48,6 +48,9 @@ void AMordenBossCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+    //[보스 돌진 진행] 돌진 단계와 이동을 갱신한다.
+    UpdateDash(DeltaTime);
+
     //[보스 자동 평타] 대기 시간과 거리를 확인해 공격을 시작한다.
     UpdateAutoAttack(DeltaTime);
     
@@ -80,6 +83,9 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
     if (CurrentHealth <= 0.f)
     {
         bIsDead = true;
+
+        //[사망 시 돌진 정리] 돌진 이동을 멈추고 기존 속도와 돌진 상태를 복원한다.
+        FinishDash();
 
         //[사망 반응 정리] 반응 상태와 플레이어에게 부여한 강화 기회를 함께 정리한다.
         FinishParryReaction();
@@ -118,7 +124,7 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
 void AMordenBossCharacter::StartAttack()
 {
     //[공격 조건] 사망·공격·패링 반응 중이거나 몽타주가 없으면 시작하지 않는다.
-    if (bIsDead || bIsAttacking || bIsParryReacting || !AttackMontage)
+    if (bIsDead || bIsAttacking || bIsParryReacting || CurrentDashState != EMordenDashState::None ||!AttackMontage)
     {
         return;
     }
@@ -335,6 +341,12 @@ void AMordenBossCharacter::UpdateApproach()
         return;
     }
 
+    //[돌진 이동 분리] 돌진 중 이동은 돌진 함수에서 처리한다.
+    if (CurrentDashState != EMordenDashState::None)
+    {
+        return;
+    }
+
     //[접근 방향 계산] 높이 차이를 제외하고 플레이어를 향하는 방향을 구한다.
     FVector ToPlayer = TargetPlayer->GetActorLocation() - GetActorLocation();
     ToPlayer.Z = 0.f;
@@ -358,7 +370,8 @@ void AMordenBossCharacter::UpdateApproach()
 void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
 {
     //[자동 공격 차단] 사망·공격·패링 반응 중이거나 대상이 없으면 처리하지 않는다.
-    if (bIsDead || bIsAttacking || bIsParryReacting || !TargetPlayer.IsValid() || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
+    if (bIsDead || bIsAttacking || bIsParryReacting || CurrentDashState != EMordenDashState::None
+        || !TargetPlayer.IsValid() || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
     {
         return;
     }
@@ -390,4 +403,134 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
 
     //[평타 시작] 기존 공격 함수로 몽타주를 재생한다.
     StartAttack();
+}
+
+void AMordenBossCharacter::StartDash()
+{
+    //[돌진 시작 차단] 사망·공격·패링 반응·돌진 진행 중에는 시작하지 않는다.
+    if (bIsDead || bIsAttacking || bIsParryReacting || CurrentDashState != EMordenDashState::None || !TargetPlayer.IsValid())
+    {
+        return;
+    }
+
+    //[대상 생존 확인] 사망한 플레이어에게는 돌진하지 않는다.
+    if (TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
+    {
+        return;
+    }
+
+    //[예고 시작] 이동을 멈추고 돌진 예고 단계로 전환한다.
+    GetCharacterMovement()->StopMovementImmediately();
+    ConsumeMovementInputVector();
+
+    //[기존 속도 보관] 돌진 종료·중단 후 돌아갈 보행 속도를 저장한다.
+    SavedWalkSpeedBeforeDash = GetCharacterMovement()->MaxWalkSpeed;
+
+    CurrentDashState = EMordenDashState::Telegraph;
+
+    //[예고 시간 시작] 설정한 예고 시간부터 단계 시간을 계산한다.
+    DashStateTimeRemaining = FMath::Max(DashTelegraphDuration, 0.01f);
+}
+
+void AMordenBossCharacter::UpdateDash(float DeltaTime)
+{
+    //[돌진 미진행] 돌진 중이 아니면 처리하지 않는다.
+    if (CurrentDashState == EMordenDashState::None)
+    {
+        return;
+    }
+
+    //[돌진 중단] 보스가 대상이 사망했거나 대상이 사라지면 돌진을 정리한다.
+    if (bIsDead || !TargetPlayer.IsValid() || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
+    {
+        FinishDash();
+        return;
+    }
+
+    //[돌진 이동 유지] 시작할 때 저장한 방향으로만 이동한다.
+    if (CurrentDashState == EMordenDashState::Dashing)
+    {
+        AddMovementInput(DashDirection, 1.f);
+    }
+
+    //[단계 시간 갱신] 현재 단계의 남은 시간을 줄인다.
+    DashStateTimeRemaining = FMath::Max(0.f, DashStateTimeRemaining - DeltaTime);
+
+    if (DashStateTimeRemaining > 0.f)
+    {
+        return;
+    }
+
+    //[예고 종료] 예고 시간이 지나면 돌진 직전 대기로 전환한다.
+    if (CurrentDashState == EMordenDashState::Telegraph)
+    {
+        CurrentDashState = EMordenDashState::Waiting;
+        DashStateTimeRemaining = FMath::Max(DashWaitDuration, 0.01f);
+        return;
+    }
+
+    //[돌진 시작] 대기가 끝난 순간의 플레이어의 방향을 저장한다.
+    if (CurrentDashState == EMordenDashState::Waiting)
+    {
+        FVector ToPlayer = TargetPlayer->GetActorLocation() - GetActorLocation();
+        ToPlayer.Z = 0.f;
+
+        DashDirection = ToPlayer.GetSafeNormal();
+        if (DashDirection.IsNearlyZero())
+        {
+            DashDirection = GetActorForwardVector().GetSafeNormal2D();
+        }
+
+        SetActorRotation(DashDirection.Rotation());
+
+        //[돌진 속도 적용] 수직 속도는 유지하고 수평 속도를 설정한다.
+        const float AppliedDashSpeed = FMath::Max(DashSpeed, 1.f);
+        GetCharacterMovement()->MaxWalkSpeed = AppliedDashSpeed;
+        GetCharacterMovement()->Velocity.X = DashDirection.X * AppliedDashSpeed;
+        GetCharacterMovement()->Velocity.Y = DashDirection.Y * AppliedDashSpeed;
+
+        CurrentDashState = EMordenDashState::Dashing;
+        DashStateTimeRemaining = FMath::Max(DashDuration, 0.01f);
+        return;
+    }
+
+    //[돌진 종료] 이동을 멈추고 기존 속도로 복원한 뒤 회수를 시작한다.
+    if (CurrentDashState == EMordenDashState::Dashing)
+    {
+        GetCharacterMovement()->StopMovementImmediately();
+        ConsumeMovementInputVector();
+        GetCharacterMovement()->MaxWalkSpeed = SavedWalkSpeedBeforeDash;
+
+        CurrentDashState = EMordenDashState::Recovery;
+        DashStateTimeRemaining = FMath::Max(DashRecoveryDuration, 0.01f);
+        return;
+    }
+
+    //[회수 종료] 돌진 상태를 정리하고 다음 공격 대기를 시작한다.
+    if (CurrentDashState == EMordenDashState::Recovery)
+    {
+        FinishDash();
+    }
+}
+
+void AMordenBossCharacter::FinishDash()
+{
+    //[중복 정리 방지] 돌진 중이 아니면 기존 속도를 변경하지 않는다.
+    if (CurrentDashState == EMordenDashState::None)
+    {
+        return;
+    }
+
+    //[돌진 이동 종료] 이동 속도와 남아 있는 입력을 정리한다.
+    GetCharacterMovement()->StopMovementImmediately();
+    ConsumeMovementInputVector();
+    GetCharacterMovement()->MaxWalkSpeed = SavedWalkSpeedBeforeDash;
+
+    //[돌진 상태 초기화] 단계와 시간·방향을 기본 값으로 돌린다.
+    CurrentDashState = EMordenDashState::None;
+    DashStateTimeRemaining = 0.f;
+    DashDirection = FVector::ZeroVector;
+
+    //[다음 공격 대기] 회수가 끝난 뒤에도 다음 공격까지 대기한다.
+    AttackWaitRemaining = FMath::Max(AttackWaitDuration, 0.01f);
 }
