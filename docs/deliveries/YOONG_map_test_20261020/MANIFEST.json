@@ -1,0 +1,1962 @@
+{
+ "manifest_version": 1,
+ "name": "YOONG_map_test_20261020",
+ "version": "0.0.0-test (WIP test delivery)",
+ "created": "2026-10-20 16:36",
+ "author": "Namyung (YOONG project)",
+ "engine": {
+  "version": "5.7.4",
+  "build": "5.7.4-51494982",
+  "changelist": 51494982,
+  "branch": "++UE5+Release-5.7"
+ },
+ "yoong_commit": "924480bd04bb91a9a732b677333a8e96d6288946",
+ "source_note": "Files taken from the committed HEAD (git worktree + git lfs checkout), not the live working tree. Uncommitted work-in-progress is NOT included.",
+ "install_root": "copy Content/YOONG into <project>/Content/ (game path /Game/YOONG/)",
+ "start_level": "/Game/YOONG/Maps/L_Main",
+ "levels": {
+  "/Game/YOONG/Maps/L_Main": "persistent, empty; streams the 4 sublevels below (always loaded, offset 0)",
+  "/Game/YOONG/Maps/L_Env_Sky": "sky HDRI sphere, lights, fog",
+  "/Game/YOONG/Maps/L_Arena_Art": "arena art + temporary character placeholders",
+  "/Game/YOONG/Maps/L_Arena_Blockout": "arena blockout / collision",
+  "/Game/YOONG/Maps/L_Tutorial_Blockout": "tutorial blockout",
+  "/Game/YOONG/Maps/L_MaterialBoard": "material swatch board (standalone test level, not streamed by L_Main)"
+ },
+ "required_plugins": {
+  "for_Content_YOONG": "none beyond engine defaults (modules used: /Script/Engine, InterchangeEngine, NavigationSystem, BlueprintGraph, CoreUObject, UnrealEd; Interchange is on by default)",
+  "for_OPTIONAL_Epic_Mannequins": [
+   "ControlRig (default on)",
+   "AnimationData (default on)"
+  ],
+  "yoong_uproject_plugins_not_needed": [
+   "ModelingToolsEditorMode",
+   "GameplayStateTree",
+   "CascadeToNiagaraConverter",
+   "MovieRenderPipeline"
+  ],
+  "script_modules_referenced": {
+   "/Script/AnimationData": [
+    "optional"
+   ],
+   "/Script/AnimationModifiers": [
+    "optional"
+   ],
+   "/Script/BlueprintGraph": [
+    "yoong"
+   ],
+   "/Script/ControlRig": [
+    "optional"
+   ],
+   "/Script/CoreUObject": [
+    "yoong"
+   ],
+   "/Script/Engine": [
+    "optional",
+    "yoong"
+   ],
+   "/Script/InterchangeEngine": [
+    "yoong"
+   ],
+   "/Script/MovieScene": [
+    "optional"
+   ],
+   "/Script/NavigationSystem": [
+    "yoong"
+   ],
+   "/Script/UnrealEd": [
+    "optional",
+    "yoong"
+   ]
+  }
+ },
+ "engine_content_refs": [
+  "/Engine/Animation/DefaultAnimBoneCompressionSettings",
+  "/Engine/Animation/DefaultAnimCurveCompressionSettings",
+  "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+  "/Engine/BasicShapes/Cube",
+  "/Engine/BasicShapes/Cylinder",
+  "/Engine/BasicShapes/Sphere",
+  "/Engine/EditorResources/LightIcons/S_LightError",
+  "/Engine/EngineMaterials/WorldGridMaterial",
+  "/Engine/EngineResources/GrayTextureCube",
+  "/Engine/EngineResources/WhiteSquareTexture",
+  "/Engine/Functions/Engine_MaterialFunctions01/Opacity/CameraDepthFade",
+  "/Engine/Functions/Engine_MaterialFunctions01/Texturing/ScaleUVsByCenter",
+  "/Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components"
+ ],
+ "external_refs": {
+  "outside_game_yoong_hard_or_soft": [
+   {
+    "from_package": "/Game/YOONG/Characters/Boss/BP_Morden_M1a",
+    "to": [
+     "/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle"
+    ]
+   },
+   {
+    "from_package": "/Game/YOONG/Characters/Player/BP_Player_M1a",
+    "to": [
+     "/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle"
+    ]
+   },
+   {
+    "from_package": "/Game/YOONG/Characters/Shared/SKM_M1a_Mannequin",
+    "to": [
+     "/Game/Characters/Mannequins/Materials/Manny/MI_Manny_01_New",
+     "/Game/Characters/Mannequins/Materials/Manny/MI_Manny_02_New",
+     "/Game/Characters/Mannequins/Meshes/SK_Mannequin",
+     "/Game/Characters/Mannequins/Rigs/CR_Mannequin_Body",
+     "/Game/Characters/Mannequins/Rigs/PA_Mannequin"
+    ]
+   }
+  ],
+  "handling": "/Game/Characters/Mannequins/* (Epic Third Person template, 24 packages) shipped separately under OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins; /Game/Developers/Jeremie/MetaHuman/* referenced by CR_Mannequin_Body (Epic template, not shipped)",
+  "stale_path_strings_not_real_refs": [
+   "/Game/Arena/Art/Statues",
+   "/Game/Arena/Art/Tomb",
+   "/Game/Env/Sky",
+   "/Game/Tutorial/L_Tutorial_Blockout",
+   "/Game/ThirdPerson/Lvl_ThirdPerson"
+  ]
+ },
+ "excluded_summary": {
+  "Arena": {
+   "packages": 6,
+   "bytes": 261373044
+  },
+  "Characters": {
+   "packages": 38,
+   "bytes": 18055943
+  },
+  "Cinematics": {
+   "packages": 26,
+   "bytes": 5769794
+  },
+  "Env": {
+   "packages": 4,
+   "bytes": 30679765
+  },
+  "Kit": {
+   "packages": 44,
+   "bytes": 699175445
+  },
+  "Props": {
+   "packages": 12,
+   "bytes": 1936941
+  },
+  "_Debug": {
+   "packages": 1,
+   "bytes": 8327
+  },
+  "_Test": {
+   "packages": 3,
+   "bytes": 47985
+  }
+ },
+ "excluded": [
+  {
+   "package": "/Game/YOONG/Arena/Statues/Mourner_2_Mats_Base_color",
+   "size": 34470733,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Arena/Statues/Mourner_2_Mats_Normal_OpenGL",
+   "size": 70680453,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Arena/Statues/Mourner_2_Mats_Roughness",
+   "size": 25989870,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Arena/Statues/Mourner_3_Mats_Base_color",
+   "size": 32860927,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Arena/Statues/Mourner_3_Mats_Normal_OpenGL",
+   "size": 71257655,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Arena/Statues/Mourner_3_Mats_Roughness",
+   "size": 26113406,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Characters/Morden_Pilot_v04/A_M04_S0Swing_v01",
+   "size": 682078,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/Morden_Pilot_v04/SK_Morden_v04_ArmNull",
+   "size": 1089595,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/Morden_Pilot_v04/SK_Morden_v04_ArmNull_Skeleton",
+   "size": 22814,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/A_P01_Idle",
+   "size": 821900,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/A_P12_Attack1_30",
+   "size": 465869,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/A_P12_Attack1_60",
+   "size": 479535,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/A_P26_CineWalk",
+   "size": 381895,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/Alt/A_P01_Idle_Rate30",
+   "size": 507953,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/Alt/A_T0_Test_Walk4_NullGameSkel",
+   "size": 210686,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/Alt/A_T0_Test_Walk4_ScaleAll",
+   "size": 207620,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/Alt/A_T0_Test_Walk4_ZUp",
+   "size": 207550,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/Alt_Unit1/SK_Unit1_S1",
+   "size": 1085419,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/Alt_Unit1/SK_Unit1_S100",
+   "size": 1087216,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/Alt_Unit1/SK_Unit1_S100_Skeleton",
+   "size": 21656,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/SK_ParkSC_Proxy",
+   "size": 1087033,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot/SK_ParkSC_Proxy_Skeleton",
+   "size": 21634,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v02/A_P01_Idle_v02",
+   "size": 531812,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v02/A_P12_Attack1_30_v02",
+   "size": 314074,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v02/A_P12_Attack1_60_v02",
+   "size": 462517,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v02/A_P26_CineWalk_v02",
+   "size": 282899,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v02/SK_ParkSC_v02_ArmNull",
+   "size": 1088847,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v02/SK_ParkSC_v02_ArmNull_Skeleton",
+   "size": 21500,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v02_ctrl/SK_ParkSC_v02_Main",
+   "size": 1088891,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v02_ctrl/SK_ParkSC_v02_Main_Skeleton",
+   "size": 21700,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v03/A_P01_Idle_v03",
+   "size": 494995,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v03/A_P12_Attack1_30_v03",
+   "size": 317246,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v03/A_P12_Attack1_60_v03",
+   "size": 457844,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v03/A_P26_CineWalk_v03",
+   "size": 280710,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v03/SK_ParkSC_v03_ArmNull",
+   "size": 1089792,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v03/SK_ParkSC_v03_ArmNull_Skeleton",
+   "size": 22413,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v04/A_P01_Idle_v04",
+   "size": 453014,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v04/A_P12_Attack1_30_v04",
+   "size": 314996,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v04/A_P12_Attack1_60_v04",
+   "size": 464411,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v04/A_P12_Attack1_78_v04",
+   "size": 540004,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v04/A_P26_CineWalk_v04",
+   "size": 280704,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull",
+   "size": 1088848,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton",
+   "size": 21509,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Characters/Weapons/SM_KingSword_Temp",
+   "size": 36764,
+   "reason": "policy: characters/animations not yet through evaluation; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/LS_Ending_Animatic",
+   "size": 479261,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/LS_Ending_E6_Animatic",
+   "size": 260819,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/LS_Entry_Animatic_A",
+   "size": 497742,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/LS_Entry_Animatic_B",
+   "size": 469010,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/LS_Entry_Animatic_C",
+   "size": 520368,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/LS_Entry_Animatic_C_B",
+   "size": 522666,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MI_Ending_ArmorFrag",
+   "size": 7889,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MI_Ending_AshDisc",
+   "size": 6103,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MI_Ending_AshDisc_2",
+   "size": 6106,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MI_Ending_AshDisc_3",
+   "size": 6114,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MI_Ending_AshPiece",
+   "size": 6389,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MI_Ending_Sword",
+   "size": 9162,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MI_Ending_SwordMetal",
+   "size": 8036,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MI_Ending_Tomb",
+   "size": 9167,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MI_Ending_Tower",
+   "size": 9172,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/MPC_Ending",
+   "size": 2112,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/M_Ending_ArmorFrag",
+   "size": 9420,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/M_Ending_Ash",
+   "size": 9183,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/M_Ending_Dot",
+   "size": 17184,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/M_Ending_Glow",
+   "size": 16536,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/M_Ending_Glow_Simple",
+   "size": 10816,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/M_Ending_SwordMetal",
+   "size": 9835,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Animatic/M_Ending_WindowHole",
+   "size": 8213,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Props/SM_Ending_ArmorFrag_01",
+   "size": 800563,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Props/SM_Ending_ArmorFrag_02",
+   "size": 882871,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Cinematics/Props/SM_Ending_ArmorFrag_03",
+   "size": 1185057,
+   "reason": "policy: animatic sequences excluded; not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/Env/Sky/T_Env_Sky_industrial_sunset",
+   "size": 7826219,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Env/Sky/T_Env_Sky_industrial_sunset_sat055",
+   "size": 7442436,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Env/Sky/T_Env_Sky_scythian_tombs",
+   "size": 7892969,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Env/Sky/T_Env_Sky_scythian_tombs_sat055",
+   "size": 7518141,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Materials/MI_Arena_StoneScan_1940128",
+   "size": 8363,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Materials/MI_Arena_StoneScan_195866",
+   "size": 8359,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Materials/MI_Decal_Rust_4",
+   "size": 12677,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Materials/MI_Decal_Rust_Probe",
+   "size": 10243,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Materials/MI_Kit_MausoleumStone",
+   "size": 11933,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Materials/MI_Kit_Tomb",
+   "size": 10143,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Materials/M_Arena_StoneScan",
+   "size": 18868,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Ashlar_D",
+   "size": 8625261,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Ashlar_N",
+   "size": 7579783,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Ashlar_ORM",
+   "size": 8612292,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Flagstone_D",
+   "size": 3035840,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Flagstone_N",
+   "size": 4237222,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Flagstone_ORM",
+   "size": 2344905,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Lichen_N",
+   "size": 2869604,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Lichen_ORM",
+   "size": 839909,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Moss_D",
+   "size": 27017966,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Moss_N",
+   "size": 49535615,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Moss_ORM",
+   "size": 28631587,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_Moss_R",
+   "size": 816694,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_StoneB_D",
+   "size": 25827020,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_StoneB_N",
+   "size": 39587162,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/T_Kit_StoneB_ORM",
+   "size": 22808664,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_RustStreak_1",
+   "size": 67430,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_RustStreak_2",
+   "size": 171827,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_RustStreak_3",
+   "size": 314280,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_RustStreak_4",
+   "size": 527823,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_StoneB_D",
+   "size": 24819282,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_StoneB_N",
+   "size": 41824517,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_StoneB_ORM",
+   "size": 23688784,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_StoneB_WeatherGain",
+   "size": 13410859,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v05/T_Kit_StoneB_Bed_D",
+   "size": 23928948,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v05/T_Kit_StoneB_Bed_N",
+   "size": 39443771,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v05/T_Kit_StoneB_Bed_ORM",
+   "size": 25054541,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v05/T_Kit_StoneB_D",
+   "size": 24269066,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v05/T_Kit_StoneB_N",
+   "size": 40284689,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v05/T_Kit_StoneB_ORM",
+   "size": 27125875,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_4",
+   "size": 105316,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v06b/T_Kit_StoneB_D",
+   "size": 23679130,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v06b/T_Kit_StoneB_N",
+   "size": 41146700,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v06b70/T_Kit_StoneB_D",
+   "size": 23114987,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v06b78/T_Kit_StoneB_D",
+   "size": 23296461,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v06b80/T_Kit_StoneB_D",
+   "size": 23353968,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v06b85/T_Kit_StoneB_D",
+   "size": 23517674,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Kit/Textures/kit_v06b87/T_Kit_StoneB_D",
+   "size": 23579407,
+   "reason": "unreferenced by any of the 6 levels (old version / unused variant)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/MI_PlayerSword_Blade",
+   "size": 8808,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/MI_Sword_Blade",
+   "size": 9108,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/MI_Sword_Blade_E6",
+   "size": 9463,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/MI_Sword_Blade_Lit",
+   "size": 11656,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/MI_Sword_Bronze",
+   "size": 9687,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/MI_Sword_Leather",
+   "size": 9097,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/M_Sword_V01",
+   "size": 22121,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/M_Sword_V02",
+   "size": 39016,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/SM_KingSword",
+   "size": 1130888,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/SM_PlayerGreatsword",
+   "size": 518843,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/T_KingSword_EngraveMask_v01",
+   "size": 26961,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/Props/Swords/T_KingSword_EngraveMask_v02",
+   "size": 141293,
+   "reason": "not referenced by any level (weapon WIP)"
+  },
+  {
+   "package": "/Game/YOONG/_Debug/MI_Debug_VC",
+   "size": 8327,
+   "reason": "debug asset, not referenced by any level"
+  },
+  {
+   "package": "/Game/YOONG/_Test/Lvl_Morden_Pilot",
+   "size": 19687,
+   "reason": "policy: _Test folder"
+  },
+  {
+   "package": "/Game/YOONG/_Test/Lvl_ParkSC_Pilot",
+   "size": 19465,
+   "reason": "policy: _Test folder"
+  },
+  {
+   "package": "/Game/YOONG/_Test/MI_Probe_Magenta",
+   "size": 8833,
+   "reason": "policy: _Test folder"
+  }
+ ],
+ "uncommitted_in_source_working_tree_not_included": [
+  "Content/YOONG/Maps/L_Tutorial_Blockout.umap (modified)",
+  "Content/YOONG/Env/Sky/T_Env_Sky_kloppenheim_01_sat040.uasset (new)",
+  "Content/YOONG/Kit/Textures/kit_v06b82/, kit_v06c/ (new)",
+  "Content/YOONG/Props/Swords/* materials (modified)",
+  "Content/YOONG/Cinematics/Animatic/LS_Entry_Animatic_C*.uasset (modified), LS_Test_Transfer (new)",
+  "Content/YOONG/_Test/* (new)"
+ ],
+ "known_issues": [
+  "First open compiles all shaders (no DDC shipped).",
+  "Without OPTIONAL_Epic_Mannequins, BP_Player_M1a / BP_Morden_M1a placeholders report missing assets.",
+  "Temporary lights (BO_TempLight) may remain in blockout levels."
+ ],
+ "counts": {
+  "total_files": 185,
+  "content_yoong_files": 155,
+  "optional_mannequin_files": 24,
+  "config_copies": 3,
+  "docs": 3,
+  "content_yoong_bytes": 728733815,
+  "optional_mannequin_bytes": 83345179,
+  "total_bytes": 812111638
+ },
+ "files": [
+  {
+   "path": "CONFIG_NOTES.md",
+   "size": 9520,
+   "sha256": "6407f692bddaaa258718f7eaa4960236c6387ca52e238e3e937dd5f2b7bbfc02",
+   "kind": "doc"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay.uasset",
+   "size": 9148634,
+   "sha256": "529e6a4768dd398b1c7423a83e1b248433cf03e16255a4ad36dbb30d8f714078",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_B.uasset",
+   "size": 8837650,
+   "sha256": "69f143209f92a6cc5b00324833a2501e2a0f6235602127228f22bdec3b93ced9",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenA.uasset",
+   "size": 6582554,
+   "sha256": "91034a9ddac8b719e436ad62d521abfeb8b021316b9e447d00e9e582a180733e",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenA_Rubble.uasset",
+   "size": 873187,
+   "sha256": "101f061157ce87770cdebf90ef546dd27752e75915c02bd19a04bc4ddd5d0e1f",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenB.uasset",
+   "size": 5770393,
+   "sha256": "81fd1eb411e2bc77286f5fa240c3a7dff20c228f6425329aff42e320a877788a",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenB_Rubble.uasset",
+   "size": 1016209,
+   "sha256": "f4d4220219e1371e08c352517876eefcae4fd5171b45890ee1fae9421f26147b",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_C.uasset",
+   "size": 8904920,
+   "sha256": "1688286d5dedd6d90ac9c759bccbe023f9f22e4168d9b75171bc328e7f33a049",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Niche.uasset",
+   "size": 9369439,
+   "sha256": "4a5f47c2e467ff5a46a4cab019b1d8d27c4b801dc4e42135ac92eab2a2fbb0a1",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheC.uasset",
+   "size": 8768137,
+   "sha256": "5a989d2cd0fb887178fe496a4f3ffc08ed56f23663642c6da0741c316fc6e798",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheW.uasset",
+   "size": 9096206,
+   "sha256": "90e399af502c86828e1cfbf3ea12f3bff98d7f7eb0666b3d9dfeff3f57467584",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheW_Rubble.uasset",
+   "size": 305776,
+   "sha256": "ad14033ae3ab96366c0c3525aa26a8c4cfd2273573145a3e254ea901658e8dd1",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Niche_Rubble.uasset",
+   "size": 318218,
+   "sha256": "50c41d2ecc3b3e4ddd3d3f3d9f9e3ae263a242eff7c118788ce55905dcfa8e8a",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Tall.uasset",
+   "size": 10176901,
+   "sha256": "b8a8730b43d5631fe95cde9131b36e63c4b2d874aec9b46d0ac9344b28903d5f",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_TallW.uasset",
+   "size": 9953199,
+   "sha256": "2407743389a723f7eb725ba6b91d47ebe165b0be40e5c2d7256ba4b506a65b37",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_TallW_Rubble.uasset",
+   "size": 331655,
+   "sha256": "08f7d0e7cc05b4c216be0e15e3f63e54bc41149b6b46e9e21b12cd778256e810",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Tall_Rubble.uasset",
+   "size": 374659,
+   "sha256": "29e367828ee6756aaaf4a74b4ec3a084b53132c05b6d45404fd93e6209f8388a",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_FloorSlab_NE.uasset",
+   "size": 282099,
+   "sha256": "f79a919d8492ea1729392f2996f8845fe21d33258c3f61a6b6bf88aba332b2ce",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_FloorSlab_NW.uasset",
+   "size": 289577,
+   "sha256": "9703df121e0c445b5cdbe90968c5ee33429547994d1f5e339442f7d71efb11b8",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_FloorSlab_SE.uasset",
+   "size": 321389,
+   "sha256": "cfbd156f9afedc0e3282f3cabf5cc74b26e3d811ae641066b135f82daaaa9378",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_FloorSlab_SW.uasset",
+   "size": 310506,
+   "sha256": "96f8b5de12420d150a0fbdf3b6c98ced03b1c86bd5d244838d00597b324eb7b0",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_GraveSlab_A.uasset",
+   "size": 140110,
+   "sha256": "8d341d998233f6bdbb622b8b9df4c666b457cdebf97b1f21d08bb6fcb086f4c6",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_GraveSlab_B.uasset",
+   "size": 137590,
+   "sha256": "5e2efacda0544656fcfa40facf7ebc0d48159a8ac9bb9302050f6fa54054228c",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_GraveSlab_C.uasset",
+   "size": 165651,
+   "sha256": "94380fd77fa4012c77626c3924814e7b391e128b22707bfc8b66de3f9733fc5a",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_MausoleumStairs.uasset",
+   "size": 2044915,
+   "sha256": "579d06d0d4571720f32490815864a6010ee7224fa6a01316f88eddf4851ebd63",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Bar_Broken.uasset",
+   "size": 223058,
+   "sha256": "054cbf926d36a4050e42a63a3f3a09f167e311e6e1bc8823316983f8f2ce1f1e",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body.uasset",
+   "size": 1413060,
+   "sha256": "727beb862f1ffcd232758a4d1ded94af9f42674819817a4527270954b769aed1",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body_Broken.uasset",
+   "size": 1406940,
+   "sha256": "b9cb29c1954d132d734ffa1dba8511c32eaa07fedf8513f61361cad547b0f67e",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body_Rubble.uasset",
+   "size": 494823,
+   "sha256": "502118ee6c269a5e4a9413e401253dcd7cafe24733cc5814e389fe59960e9d8f",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Buttress.uasset",
+   "size": 2206295,
+   "sha256": "1069998b5828aedb6283e37db6cb8520b203a1f5f4d3e1b11a42d9863bf4ccf6",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Buttress_Broken.uasset",
+   "size": 1309049,
+   "sha256": "9f8bfa2f1fe3f61154f2093bbf3e42785f70c66d8c3ebbd4df1a7898a63d933d",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber.uasset",
+   "size": 8887053,
+   "sha256": "e3a57523a6eae466eefba835d3265a6d19cdae7238a1fcd2903091d72a7d0315",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Back.uasset",
+   "size": 5155562,
+   "sha256": "36551741cabdf95609441901be65fdcc5141dd5fafb0dc42a7d8740dd5a1c84c",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Floor.uasset",
+   "size": 621007,
+   "sha256": "6631b61d2b8f196e569ab39a43e67a897666d932e30a628429b2b44f9d9191a1",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Side_E.uasset",
+   "size": 1932608,
+   "sha256": "89786fddac7fb10e63dc27f09df121584b482fd83b0b7620c2a5c8e09bccd3f7",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Side_W.uasset",
+   "size": 1903961,
+   "sha256": "4cf2674191edbe1fa43f006cc77ff3f0d6717d89d4b183a4c7e3c36b7682aac9",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Debris_Door.uasset",
+   "size": 374483,
+   "sha256": "c7268cbb7a57ae0c580e154f493f40a95f41b4dd2f9a12b81233069f85eee00c",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf.uasset",
+   "size": 1707203,
+   "sha256": "fa16e3b54f21305b6076b070d431c4443a893ef1e8bcc3dd563ef5a6109e97ee",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf_W.uasset",
+   "size": 1463276,
+   "sha256": "dd11efec1ef1d38cab8ef09b983bcaee628f9eedc7c779585b976b7e1f3c2bc5",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf_W_Top.uasset",
+   "size": 741932,
+   "sha256": "f2d58847d725f0dab8fccf3566736273aa3fec18c4d6e7822f41dc24eb1f693b",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Facade.uasset",
+   "size": 12618428,
+   "sha256": "b6be12516feee88f60d0f880bcee633a35533bf3342d394108a794aad2e07d29",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank.uasset",
+   "size": 2322671,
+   "sha256": "89f81aea1c56c31921054fdf2cc60e4cdbec85f653cf0029f840b2126870450e",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank_Broken.uasset",
+   "size": 1264890,
+   "sha256": "e89b0071c4474a651e64ed79cfc5c515128186e0369dda94ea69fedc8e0068ac",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank_Rubble.uasset",
+   "size": 331314,
+   "sha256": "a34f2a897d7d1cb0b1c5a58e0cc3d9b455580774a9d0ca6914ac024032e67828",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Portal.uasset",
+   "size": 5373531,
+   "sha256": "94ea218b23f0272a198c593848ca00ad95fde067e98b70dbcf67aad0381412da",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Portal_Rubble.uasset",
+   "size": 1252931,
+   "sha256": "e027e6ba01db4911d086466372c7573945861ccc8ecb94122b95799bd784cf0e",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_RoofCollapsed.uasset",
+   "size": 105208,
+   "sha256": "693ee3d34250ef15e0590b86811603eb0f36f8de392c992596b68de5e9d8d4ce",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Rubble_E.uasset",
+   "size": 1668658,
+   "sha256": "b288383a44bac37ef17e1b196797b9269d5c09a9b04d40905f51a5eff6a1e57c",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Rubble_In.uasset",
+   "size": 545144,
+   "sha256": "8a3bf070c2204435a11f2affbf80f99d058e86bef91599d34bbb19d5b5ff0292",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Spire.uasset",
+   "size": 1875283,
+   "sha256": "504bd6805b455058b37e7c16b7d783bc5d230a6060625292810fa15846dbcc7a",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Large.uasset",
+   "size": 6687126,
+   "sha256": "d6cdf7f2f1212ba95d734ea86cb6b0d746b77b9ce306344c2ef0777dbbd18223",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Large_M.uasset",
+   "size": 6691967,
+   "sha256": "c09efcf83b1d1c55286b8f949cdc8864bee4a2bd316964ef6ddb97825abbfae9",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_A.uasset",
+   "size": 3167787,
+   "sha256": "8f763ef4348c396569dd87b442b3ff1762f2fc546e98a66df7b8a05e8b8b12d9",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_B.uasset",
+   "size": 4163159,
+   "sha256": "96ef0d1b8bae395a3afe60a39a26ccc17b645293993df8bcb2091a5927b79c07",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_Fallen.uasset",
+   "size": 3992409,
+   "sha256": "3350eac1d43a26b3d96149550bd222809d069e0cc444dc7c8b03c2acfb7ba4d4",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_Headless.uasset",
+   "size": 3090686,
+   "sha256": "88808fa242d2bf380a844865acaa19d7b5ef4f32f8ad544511a7a0239eeeefc3",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_1940128_D.uasset",
+   "size": 15379303,
+   "sha256": "8600328a71a4976cb71ce537d3b2a23165caf834862e1d6aeb2ccd7a9180a60e",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_1940128_N.uasset",
+   "size": 21521393,
+   "sha256": "5898298b2de03d5122de210b31b394875dfca1c6ad367cc623e1296e0351eeb0",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_1940128_ORM.uasset",
+   "size": 10020744,
+   "sha256": "b452fb0fbab360b6706b3d40aad0ad37d83e27c63443c6ef073e9b65396b8a68",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_195866_D.uasset",
+   "size": 15911226,
+   "sha256": "f6038cb295eceda40770a3f18b8cd7d9364aeda7444c5a3ffeee0a00e9e24139",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_195866_N.uasset",
+   "size": 21161674,
+   "sha256": "6c6f9077e3a486075e77e532b5a86eea7028a17ee2f3b3e9148fbe0fa5c50ee7",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_195866_ORM.uasset",
+   "size": 10191764,
+   "sha256": "1ca77c7a7e8dea67f6f2d48549e8a3c443060049ed67b476168f7f15b5faa30c",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/SwordStand/SM_Arena_Chain_Broken.uasset",
+   "size": 424726,
+   "sha256": "971fd27961c48456b371fbff04a177122279a686b52336f611025aee761117b7",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/SwordStand/SM_Arena_SwordStand_Empty.uasset",
+   "size": 5013938,
+   "sha256": "4ce217af8173e3d4a03a0935bc43ec9a34fce1049b71d3a8d2f1fb836ba1eb40",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Tomb/SM_Arena_Tomb.uasset",
+   "size": 6994379,
+   "sha256": "f5e9306e3f243539c252e96d0a508063c1e77b6fc36707b89fb8880af2310efe",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Arena/Tomb/SM_Arena_TombLid_Coped.uasset",
+   "size": 3645675,
+   "sha256": "ac7694b9f2ac815523f6734b8372fb92fce86a1eeeac7da41c94f21b558fb585",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Characters/Boss/BP_Morden_M1a.uasset",
+   "size": 36822,
+   "sha256": "9ce1211117ad84916813487a9df18d7b07e789a6b54ab48c93c7cebb8b30e60c",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Characters/Player/BP_Player_M1a.uasset",
+   "size": 35305,
+   "sha256": "0a02c6cd9c19b4130923bf1517b5c383c7a3dfeaacf89a1ce3c36ca89eadabae",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Characters/Shared/SKM_M1a_Mannequin.uasset",
+   "size": 15826341,
+   "sha256": "eab85fcb8336aa45a3cd77f36b66afbb6101b38c029f6a30a8a8c4b4ae4c1647",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Characters/Weapons/SM_Sword_Temp_Player.uasset",
+   "size": 62114,
+   "sha256": "5f51d1f72e7ef7bc24d4e1ccdc943d6a0aee557a25fa2e3649e5d84e8d9eabc8",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Env/Sky/MI_Env_SkySphere.uasset",
+   "size": 10242,
+   "sha256": "c096f9ae46d19292a02b74aa6e30184096c889ecdbc4c504ccdd6c74f4af10ec",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Env/Sky/M_Env_SkySphere.uasset",
+   "size": 27900,
+   "sha256": "06a13498231e7b72679b7ee96faa9abfb3f1747a0c89c53f72e83f04ecdd7631",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Env/Sky/T_Env_Sky_kloppenheim_01.uasset",
+   "size": 22763313,
+   "sha256": "11cd56c96f57a9802493988b5cd2494389abfda423b71dbe1fe7dfe761803afc",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Env/Sky/T_Env_Sky_kloppenheim_01_sat055.uasset",
+   "size": 6124892,
+   "sha256": "9d9148c6aa35be5ef6763d3b34561503618f366545fafa8fa656c31f025b5225",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_A_012.uasset",
+   "size": 7270,
+   "sha256": "672df2d11e4166bd93a1c99f78eb092be67d6057d4a226f3b2f4f1b7b65f6273",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_A_015.uasset",
+   "size": 7348,
+   "sha256": "ebfc7a7bc2dab80c6ccfb3d1ea44304b153181c0728dc6df1b207dfef17cefeb",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_B_050.uasset",
+   "size": 6919,
+   "sha256": "a8eee8b81af06114bd6f7abb5bae8e6da6ed2420c7c8eb7a8f620f0a43fcfa3c",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_B_065.uasset",
+   "size": 7033,
+   "sha256": "a732521740b2269b69ac5b2521a2798f125a22c6a0dc91559e8f3b1f9506bc2e",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Black032.uasset",
+   "size": 6795,
+   "sha256": "938c7b4c06cb74c0081b60ca229693e9f0e38421740d8b00725848190828f897",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_C_080.uasset",
+   "size": 7102,
+   "sha256": "0a3f76514ec3860b1de21c5ff490fe1ad330a75ff2b0ad04947ccc597a27e6e8",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_C_095.uasset",
+   "size": 7175,
+   "sha256": "bf1d65ddc17da31344fed490e8fdb87d42acb5bbeef253d849bb95fca4782398",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Gray18.uasset",
+   "size": 7439,
+   "sha256": "2326d284bf70fae425be76c87d663f32db081bcb68a6e904054627ec87e5fd0d",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Moss005.uasset",
+   "size": 6927,
+   "sha256": "b2d00a1f88cb85f3a913bb0f7b71481a6e5eee99f24724f48b491dc376d458bd",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Moss008.uasset",
+   "size": 7132,
+   "sha256": "68873a85598e1ac150d7600599826c001d9fd5d59c26626a1b9b980288b1e74d",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Rust035.uasset",
+   "size": 6810,
+   "sha256": "39f8003a1ff42aef34013f8c25201f8ab02630028fb35e8270cf532c0ac7aca3",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Rust050.uasset",
+   "size": 6931,
+   "sha256": "8821e9127311811d43c47ce8d751a944402256b2674de5f9df9f73ce2da21450",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Slab068.uasset",
+   "size": 7060,
+   "sha256": "eed6f013793474a5e6e82fef5f956a4680488e4c43e0f43f06426224ec5eddf4",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Slab078.uasset",
+   "size": 7103,
+   "sha256": "67cc1024e8e2c2b9608c21bb771e3b5c25b17dab9f4fb7f2d9a53c1cb678b86f",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Teal.uasset",
+   "size": 7667,
+   "sha256": "304e75306b4d3343b41f64633b01ada56d6e5c399b66c25fd001b55c7848149d",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Wax025.uasset",
+   "size": 7521,
+   "sha256": "056380d3057a85b3f10b85c2ee11de55ded009a5071778d65f10b951bddca377",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Wax035.uasset",
+   "size": 7614,
+   "sha256": "c560013305685042f6147a31fa0efa412b06b1718b4d57168ed5527d5aebe35f",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_White80.uasset",
+   "size": 7722,
+   "sha256": "d6ad5f4fd02552a34b66a64e8b68bcc89bf30af8fbf5de610aa4d45905b5fae7",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Wood045.uasset",
+   "size": 6894,
+   "sha256": "5216381f98905d38f08cb088e325286aa84505867ad94247dd598e3b694fab93",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/MI_Board_Chip_Wood065.uasset",
+   "size": 7045,
+   "sha256": "2425333daecffa1dd0f39ca50d7db1fcb41b3688651aa6ec995c419e5450183a",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/Board/M_Board_Chip.uasset",
+   "size": 10228,
+   "sha256": "5b83b4b532ec5853c7231f4bc44ab1957697a75e0d7d36efe326acf1bf7f1b3b",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Decal_Rust_1.uasset",
+   "size": 13344,
+   "sha256": "07f303e561d12c8cd9f9e4fc0a4f9f56a0a118c3c0ea4390b71334e51db0051d",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Decal_Rust_2.uasset",
+   "size": 13638,
+   "sha256": "0c900304eab63fedaf933ef2d6b1f13ceb8ca94120fe074d00d5d448e5a49c85",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Decal_Rust_3.uasset",
+   "size": 12619,
+   "sha256": "b85d21c0f86179626e98f1280c75bce20e14a4a31925f52a8c574a694173106a",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Decal_Rust_5.uasset",
+   "size": 12298,
+   "sha256": "f879c1dac0b18f86f724ee594417f3c4651761d8b03fcf4fecfec3868f7e5696",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_IronTemp.uasset",
+   "size": 5699,
+   "sha256": "9881636d66397ee24e5d9ad497cb2b5417779b19679f849b5dec7aa1d9031f30",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_Iron_Wrought.uasset",
+   "size": 13597,
+   "sha256": "d1506fe74780a8ea2e5e32c66bba7b706b08ed41ea6e54c6f2e58798815d4153",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar.uasset",
+   "size": 23455,
+   "sha256": "f102fc5c9c42514a6cd361201aa0b920062372f8610de10e5b373941548da255",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_Arcade.uasset",
+   "size": 10985,
+   "sha256": "db26e9d39a7e75dc27d67577ca5afb10fca5acdf8372dba8b3b37fb55456623e",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_Chamber.uasset",
+   "size": 9806,
+   "sha256": "312b4814701e2a6a2a34b37366ee514a7e73cd54dd6653af3a84257b18bcce22",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeLowerE.uasset",
+   "size": 12566,
+   "sha256": "34f017a8a2f15be0cbeda02affd43310c53d0bfa6587d585d02d224172d51f74",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeLowerW.uasset",
+   "size": 14900,
+   "sha256": "078e870e00d4434df6245ee35eab02c0a184b4f0bd4c0f29bdb1d33f5050c8f7",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeUpper.uasset",
+   "size": 12560,
+   "sha256": "e8da53cc053bff82375255d187b300d0b3bb6941bdb26e6720b15896984249ff",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_PortalE.uasset",
+   "size": 12512,
+   "sha256": "e9e4d525200cea32ba901938eff5708da841d241ef92efab022778066faae616",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_PortalW.uasset",
+   "size": 12504,
+   "sha256": "59ca17f92b39fc9f4e184ea1d5ed45206f7be3e43e0a7e9dcbc0dbe6dab57768",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Curb.uasset",
+   "size": 22583,
+   "sha256": "652e50da253a5b848fc44962a7a33cd27b4a2094d78653fa02f1eac0225991a8",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Stairs.uasset",
+   "size": 43823,
+   "sha256": "ea09407e8dcc2851342c4fbf8a7cbfa79adcbf7f1c794e488ed25b650b307373",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1940.uasset",
+   "size": 23085,
+   "sha256": "b7b3b1f09504f2fbd6378ce068085efb730784ccffb3e3715cac98e6c7a8f61c",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1958.uasset",
+   "size": 23159,
+   "sha256": "8c191a54315606148d467fb5e362076e73c2302b393f0dc512be5042dca52253",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1958_Large.uasset",
+   "size": 15890,
+   "sha256": "2d2a3bfdb82b75db54988feca79f590579a30b0475acd29e291ac173c82a8fa0",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneB_GraveSlab.uasset",
+   "size": 26126,
+   "sha256": "40b0d94e0a3d185f9654e86cf9c5c388e08b07960288e21ed29507ab3cc040d9",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneB_Purbeck.uasset",
+   "size": 27388,
+   "sha256": "64b951184be240aca5fa341e41c952563fbf96966324260d8a5c381b73867e18",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneC_Floor.uasset",
+   "size": 38578,
+   "sha256": "0d92526eef879d292d50fbd6bd65a649d44ee82ad33f3864d3e27139af5024f6",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_Wax_Candle.uasset",
+   "size": 12273,
+   "sha256": "f97d02180bd05f933cfe377f09aa3418555082ce27df25803bf5b892609f9026",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_Wood_Door.uasset",
+   "size": 17822,
+   "sha256": "a0a597374216b5c30965e21c07646b6aa9ddcdfaf10524c275a92bad7ac1f947",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/M_Decal_RustStreak.uasset",
+   "size": 90274,
+   "sha256": "c4fd9c66729fe265f409b775779461bf115799977cd3ad83dfbb5b412b53f304",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/M_Kit_IronTemp.uasset",
+   "size": 9573,
+   "sha256": "952a3ffeb32983dd0e8d265a784c80060631118be7b5a3e9fec93c606f4f88df",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/M_Kit_Metal.uasset",
+   "size": 36799,
+   "sha256": "884bd4a18f43d26b43b98441c8edc63c3c8193f23f79daeeabf9785607d7f47f",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/M_Kit_Stone.uasset",
+   "size": 402165,
+   "sha256": "cf03bd829ecf7821a41141c6cc52020d11e9a295ba6a76c66a2020b3b7da421a",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/M_Kit_Wax.uasset",
+   "size": 27107,
+   "sha256": "93b55e4a53f86f3d5ff539e22470d80aed2adeaa5c5608b31523c9a8b335e903",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Arena_FloorMask.uasset",
+   "size": 484570,
+   "sha256": "8069da65c217241f2d24ad5df18c7e4748aa85128f6a023332899419ebdfa52d",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_DetailN_Stone.uasset",
+   "size": 925442,
+   "sha256": "1a74940b1ea484c2d2b39d88a1315756e63eb257f7a8cd7e608aa9a2faff8b50",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Iron_D.uasset",
+   "size": 5075112,
+   "sha256": "a999a077588831ec840b7375ca9fd4991df108c856fbd6d7fa3c3888f8169454",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Iron_N.uasset",
+   "size": 9946675,
+   "sha256": "df03dec2a9a3e68021c43be65ff6b2ea22b8362efbac7329c41e89936ea56e18",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Iron_ORM.uasset",
+   "size": 4409382,
+   "sha256": "8dfb224bf07c62d26e778a234fd8bbf6ca9a96c27e2b9ff499e3e750876f17df",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Lichen_D.uasset",
+   "size": 1224890,
+   "sha256": "df73309f62bb35e1ce58951b8994907e8680d503e06303215038621c4a8bb22f",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_MacroNoise.uasset",
+   "size": 1188354,
+   "sha256": "505f5a3fc3701fbe7f7ab5e578b2df806b607d89341fd2ce27f08e1b72a416a1",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_StoneA_D.uasset",
+   "size": 20167754,
+   "sha256": "0ae4daca23b495e765cd9577ef329bbf5cdf3457f2cad283bc5a525e611ba694",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_StoneA_N.uasset",
+   "size": 13042288,
+   "sha256": "0c35e68f30d4a3ad8b1feb781b10802495148eb38a99f51ac5c372944895106e",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_StoneA_ORM.uasset",
+   "size": 12682415,
+   "sha256": "2fb030f39898d69aa326869988dd6becfbdf906f3a27fb112f4a0e97746e237a",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Wood_D.uasset",
+   "size": 9172698,
+   "sha256": "9d9f8aa564e7cc545d86a0ef47d34badaf4ebbd3b22694089973cca5aa7dbd41",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Wood_N.uasset",
+   "size": 14768799,
+   "sha256": "5821923257fa248095b495cbc5e1e5aa4667b7f4c8bf9b28bfefb64c257a8fe3",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Wood_ORM.uasset",
+   "size": 10229892,
+   "sha256": "37e9b15bf8e37e2313851fc470cfec9615d688bd655d91a6bea76ab0a5674409",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_D.uasset",
+   "size": 28778903,
+   "sha256": "9d70c97dae08a95d1e2d963c8a296c5faaf9663e8307b8cba8c40d523487a4cd",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_N.uasset",
+   "size": 51471441,
+   "sha256": "35ca52b628b8734ade22d8c99522998e86be5ed29881d0164dd2081fe8ad4de6",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_ORM.uasset",
+   "size": 25876160,
+   "sha256": "034e6bbf503836eceac736adad1bd7dbb5721065dac994ec474cba8b62f43804",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_1.uasset",
+   "size": 28223,
+   "sha256": "ccb37fbe1e1960ddf3d978c493b6f791e4a95a86a0b89e0c8b5168f749315f49",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_2.uasset",
+   "size": 51221,
+   "sha256": "176267c2034f180d65b9fca2535525f4688d8763d3d77602de41a3c5ef835415",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_3.uasset",
+   "size": 79621,
+   "sha256": "628df165879c6309589a8ad933820bc4f2d8035fc4f0e8bb230f4f43316b9bbe",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_5.uasset",
+   "size": 31636,
+   "sha256": "293f687c1aaed457fb624c6a88c7288b9ae28d07c759a1fe41a9a81cd61ed541",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_D.uasset",
+   "size": 22136963,
+   "sha256": "4294366429974036d8f2295520aadfec765b716c60edccc42c4d1835e487a35f",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_N.uasset",
+   "size": 39471680,
+   "sha256": "1c13e78fa06fb04540a711c677a4a640609c020f92e9e8ea36349d9f779a4157",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_ORM.uasset",
+   "size": 25054789,
+   "sha256": "57eb986e3e9c16c335b759127a3b577d4bca2f3a13eeccac3768982070c1b0c0",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_D.uasset",
+   "size": 24691858,
+   "sha256": "3dd295603b71ecc0d6511a70beba8f17ef684eb8917496a9e1a0ec4386ce16eb",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_N.uasset",
+   "size": 41146686,
+   "sha256": "ec124895b6199f7bc065f6fbaf474380f641fe482fe3a7bb12daac00c417d0db",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_ORM.uasset",
+   "size": 27684245,
+   "sha256": "5f9d6bfb49534d9f5c6d6cfd27fcb6e8950a8a46b77e83fbc4b780385d959f35",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Arena_Art.umap",
+   "size": 677045,
+   "sha256": "721616ba533ae47cd05d669685246667339fc788958149d9f2b777ea639eaebe",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Arena_Blockout.umap",
+   "size": 18052,
+   "sha256": "314d4cb53ff7202a9329385b4a4869ad8350ed76b6405edf33d700815b6928a1",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Env_Sky.umap",
+   "size": 2603556,
+   "sha256": "e4bd72720b0953b9ef927dad1fe034ea21e9e7f9e17a7fb917216199921471de",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Main.umap",
+   "size": 24710,
+   "sha256": "32ae2a8c7b2620aa7316457360e155bf3f87164b6aa72da0b8f7eb29566f0cf5",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_MaterialBoard.umap",
+   "size": 261217,
+   "sha256": "a5e27230cef89e6aba566b1f04e94bc914acd06c100b32264cba85dfafc540cc",
+   "kind": "yoong"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Tutorial_Blockout.umap",
+   "size": 513848,
+   "sha256": "e29d7dc23c6582c392faca357a702fb987a6e6f42b9eb0df3a614c2d6315d649",
+   "kind": "yoong"
+  },
+  {
+   "path": "LICENSES.md",
+   "size": 3125,
+   "sha256": "4bca521b8fba8541a03c6dc98b6900951b92d1824d3c2627386f953a043e3620",
+   "kind": "doc"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset",
+   "size": 1436554,
+   "sha256": "11ee7fdeb84db89c1a66785b43b9bfc1415782122b8ac229517f4c5125d9cb0d",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Materials/M_Mannequin.uasset",
+   "size": 59292,
+   "sha256": "d7ffe412d906380bd5bd4462f464b2a1fe48fdb79b9077f29bd0f958a782035c",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Materials/Manny/MI_Manny_01_New.uasset",
+   "size": 17963,
+   "sha256": "9f1e4ed382304d020b750c81505140fc1de4d339b0909430adb5380a6bb89b65",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Materials/Manny/MI_Manny_02_New.uasset",
+   "size": 18706,
+   "sha256": "26389db06f0b7928b487494bef3320d6b0e6bccd58193bccedd67c2c89132a46",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Materials/Quinn/MI_Quinn_01.uasset",
+   "size": 11184,
+   "sha256": "62a3050ef24b823f9fe84ac5d9c477099494982d35dafcc3d8078f32b0d4a865",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Materials/Quinn/MI_Quinn_02.uasset",
+   "size": 10718,
+   "sha256": "6aec77489fdfab0e1ea299de60fbd4f332face4495bbbd20b97fb0308bb9c5b4",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Meshes/SKM_Manny_Simple.uasset",
+   "size": 15825101,
+   "sha256": "be9f011191ee1887b97cd13bce09886a6066c2fd62c619991070ec142184e1bf",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Meshes/SKM_Quinn_Simple.uasset",
+   "size": 16252577,
+   "sha256": "1ef45d92507a76d74a5e06737f94cad40eb7d5f5769dfbb63f7f74e784a178c6",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Meshes/SK_Mannequin.uasset",
+   "size": 191198,
+   "sha256": "22029d47455f24471195b26a0e04a1e1389f27d6a924e88c9f46a0f600c9a530",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Rigs/CR_Mannequin_Body.uasset",
+   "size": 17057558,
+   "sha256": "57f84458a160c35b77f0442d2af41054e41e021ebbb496c2c76dea76d1d89580",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Rigs/PA_Mannequin.uasset",
+   "size": 301538,
+   "sha256": "c0ceaf003947088ff076555b81a46e5ccb11149c94025eb2a9e74263fbaa0d67",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Manny/T_Manny_01_BN.uasset",
+   "size": 1422785,
+   "sha256": "2f623209571ecbd8185b5b463786be033c3284190b4fc7b249e8d1d2ed995fd8",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Manny/T_Manny_01_D.uasset",
+   "size": 699555,
+   "sha256": "6ae0f4f9908c30ecc9aedf1ebb442e4983e526a7832ec791542064c7853f9999",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Manny/T_Manny_01_MRA.uasset",
+   "size": 712594,
+   "sha256": "3e42e888aed8aefff68da7d7dda4f177c5647b19473e4e913f61375c1319abd8",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Manny/T_Manny_02_BN.uasset",
+   "size": 20999487,
+   "sha256": "c9575d21c9e2872b3358c0efb9e202535ce2efce94c338b9d3bd04cb9831e353",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Manny/T_Manny_02_D.uasset",
+   "size": 1036712,
+   "sha256": "474728713232c6833f55c041548f555bc62c5c49e74082a5d16e68a5ce488cfe",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Manny/T_Manny_02_MRA.uasset",
+   "size": 1059559,
+   "sha256": "6697972eaf2dfe201923dba6a302f024b0ef4c4e46b4ecf578178717098e8277",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Quinn/T_Quinn_01_D.uasset",
+   "size": 674768,
+   "sha256": "04e5ed207b7df0d2ad1bbc668916bcf170545fc2a72875e49ec99c6e2667002f",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Quinn/T_Quinn_01_MRA.uasset",
+   "size": 791597,
+   "sha256": "0988d4d9f25597224910e1043591cb2a089a8607a4fe4a63cbc68f3eb2ab473e",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Quinn/T_Quinn_01_N.uasset",
+   "size": 1263741,
+   "sha256": "10fbe9ac3e18e0a890d19756d3470ca372a1aeaffefbe9a22d6b0e6182293551",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_D.uasset",
+   "size": 943331,
+   "sha256": "f0ccb2f465894c6f9ff4dd142351ed33186c5f861283a75f3e08d1531a253c49",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_MRA.uasset",
+   "size": 974099,
+   "sha256": "9f7e495cbe0430aed7084b5508f87186f98346eb04f003734c9b378891da7887",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_N.uasset",
+   "size": 1524635,
+   "sha256": "0bc26466e9fdc954cc276bb6ac1350e22c3dabbe1b54b6bf78ed5ae2e339d9fc",
+   "kind": "optional_template"
+  },
+  {
+   "path": "OPTIONAL_Epic_Mannequins/Content/Characters/Mannequins/Textures/Shared/T_UE_Logo_M.uasset",
+   "size": 59927,
+   "sha256": "34e6fa3414c04a86b7a5287e5569ea9d6e53c319d6e7dbfc8b09dab5b70611a6",
+   "kind": "optional_template"
+  },
+  {
+   "path": "README.md",
+   "size": 6354,
+   "sha256": "610671afecfc369cc630617c9bdc4314b4d0cc38e185c6c5aa11a06a7f02eb0f",
+   "kind": "doc"
+  },
+  {
+   "path": "config_copies/DefaultEngine.ini",
+   "size": 4182,
+   "sha256": "bca71959a6c7b09a445876f714632ebf1520db9cc182b206f5bd6292522b7045",
+   "kind": "config"
+  },
+  {
+   "path": "config_copies/DefaultGame.ini",
+   "size": 356,
+   "sha256": "7c0db769e86e7cc0e1570fc546945e99220f56d5bd6c4ce31b47cef0983c708e",
+   "kind": "config"
+  },
+  {
+   "path": "config_copies/DefaultInput.ini",
+   "size": 9107,
+   "sha256": "0e3ff7f7a074e29869cdbe583d37e2ba3e7ca99d7811510bf5d028d4b0182afd",
+   "kind": "config"
+  }
+ ]
+}
