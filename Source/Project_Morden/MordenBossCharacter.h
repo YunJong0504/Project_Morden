@@ -46,6 +46,18 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.0", UIMin="0.0"))
 	float ApproachStopDistance = 150.f;
 
+	//[보스 평타 거리] 플레이어가 이 수평 거리 안에 있을 때 평타를 시작한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.0", UIMin="0.0"))
+	float AttackStartDistance = 150.f;
+
+	//[보스 공격 대기] 공격 동작 종료 후 다음 공격까지 기다릴 임시 시간.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.01", UIMin="0.01"))
+	float AttackWaitDuration = 0.6f;
+
+	//[보스 남은 대기] 공격 종료 후 남은 시간을 기록하며, 0이면 다음 공격을 허용한다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|AI")
+	float AttackWaitRemaining = 0.f;
+
 	//[보스 체력] 임시 전투 테스트에 사용할 최대 체력.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
 	float MaxHealth = 100.f;
@@ -104,6 +116,9 @@ protected:
 
 	//[보스 접근 갱신] 행동 상태와 거리를 확인해 플레이어에게 접근한다.
 	void UpdateApproach();
+
+	//[보스 자동 평타] 대기 시간을 갱신하고 거리와 상태에 따라 공격을 시작한다.
+	void UpdateAutoAttack(float DeltaTime);
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

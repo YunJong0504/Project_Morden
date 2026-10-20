@@ -47,6 +47,9 @@ void AMordenBossCharacter::BeginPlay()
 void AMordenBossCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+    //[보스 자동 평타] 대기 시간과 거리를 확인해 공격을 시작한다.
+    UpdateAutoAttack(DeltaTime);
     
     //[보스 접근] 현재 상태와 거리에 따라 플레이어에게 접근한다.
     UpdateApproach();
@@ -163,6 +166,9 @@ void AMordenBossCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInt
 
     //[보스 판정 종료] 정상 종료·중단 모두 남아 있는 공격 판정을 끈다.
     bIsAttackWindowActive = false;
+
+    //[다음 공격 대기] 공격 동작이 끝나거나 중단되면 대기 시간을 설정한다.
+    AttackWaitRemaining = FMath::Max(AttackWaitDuration, 0.01f);
 }
 
 void AMordenBossCharacter::SetAttackWindowActive(bool bActive)
@@ -322,7 +328,7 @@ bool AMordenBossCharacter::IsParryReactionActive() const
 void AMordenBossCharacter::UpdateApproach()
 {
     //[접근 차단] 사망·공격·패링 반응 중이거나 대상이 없으면 이동을 멈춘다.
-    if (bIsDead || bIsAttacking || bIsParryReacting || !TargetPlayer.IsValid())
+    if (bIsDead || bIsAttacking || bIsParryReacting || !TargetPlayer.IsValid() || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
     {
         GetCharacterMovement()->StopMovementImmediately();
         ConsumeMovementInputVector();
@@ -347,4 +353,41 @@ void AMordenBossCharacter::UpdateApproach()
 
     //[보스 접근] 플레이어를 향해 이동 입력을 전달한다.
     AddMovementInput(ApproachDirection, 1.f);
+}
+
+void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
+{
+    //[자동 공격 차단] 사망·공격·패링 반응 중이거나 대상이 없으면 처리하지 않는다.
+    if (bIsDead || bIsAttacking || bIsParryReacting || !TargetPlayer.IsValid() || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
+    {
+        return;
+    }
+
+    //[대기 시간 갱신] 행동 가능한 동안 남은 대기 시간을 줄인다.
+    AttackWaitRemaining = FMath::Max(0.f, AttackWaitRemaining - DeltaTime);
+
+    //[공격 대기] 대기 시간이 남아 있으면 새 공격을 시작하지 않는다.
+    if (AttackWaitRemaining > 0.f)
+    {
+        return;
+    }
+
+    //[공격 거리 계산] 높이 차이를 제외한 플레이어와의 거리를 구한다.
+    FVector ToPlayer = TargetPlayer->GetActorLocation() - GetActorLocation();
+    ToPlayer.Z = 0.f;
+
+    //[공격 거리 검사] 평타 거리 밖이면 접근을 계속한다.
+    if (ToPlayer.SizeSquared() > FMath::Square(AttackStartDistance))
+    {
+        return;
+    }
+
+    //[공격 방향 확정] 공격 시작 직전에 플레이 쪽을 바라본다.
+    if (!ToPlayer.IsNearlyZero())
+    {
+        SetActorRotation(ToPlayer.Rotation());
+    }
+
+    //[평타 시작] 기존 공격 함수로 몽타주를 재생한다.
+    StartAttack();
 }
