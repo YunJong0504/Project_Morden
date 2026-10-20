@@ -450,6 +450,7 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
     //[돌진 이동 유지] 시작할 때 저장한 방향으로만 이동한다.
     if (CurrentDashState == EMordenDashState::Dashing)
     {
+        UpdateDashTrace();
         AddMovementInput(DashDirection, 1.f);
     }
 
@@ -488,6 +489,10 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
         GetCharacterMovement()->MaxWalkSpeed = AppliedDashSpeed;
         GetCharacterMovement()->Velocity.X = DashDirection.X * AppliedDashSpeed;
         GetCharacterMovement()->Velocity.Y = DashDirection.Y * AppliedDashSpeed;
+
+        //[돌진 판정 준비] 이전 타격 기록을 비우고 검사 시작 위치를 저장한다.
+        HitActorsThisAttack.Reset();
+        PreviousDashTraceLocation = GetActorLocation();
 
         CurrentDashState = EMordenDashState::Dashing;
         DashStateTimeRemaining = FMath::Max(DashDuration, 0.01f);
@@ -533,4 +538,66 @@ void AMordenBossCharacter::FinishDash()
 
     //[다음 공격 대기] 회수가 끝난 뒤에도 다음 공격까지 대기한다.
     AttackWaitRemaining = FMath::Max(AttackWaitDuration, 0.01f);
+}
+
+void AMordenBossCharacter::UpdateDashTrace()
+{
+    //[돌진 판정 조건] 살아 있는 보스가 실제 돌진 중일 때만 검사한다.
+    if (bIsDead || CurrentDashState != EMordenDashState::Dashing)
+    {
+        return;
+    }
+
+    //[검사 구간] 이전 위치부터 현재 위치까지의 이동 경로를 사용한다.
+    const FVector TraceStart = PreviousDashTraceLocation;
+    const FVector TraceEnd = GetActorLocation();
+    PreviousDashTraceLocation = TraceEnd;
+
+    //[검사 대상 종료] 캐릭터 등 Pawn 객체를 검사한다.
+    TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes;
+    ObjectTypes.Add(UEngineTypes::ConvertToObjectType(ECC_Pawn));
+
+    //[자신 제외] 보스 자신은 돌진 검사 대상에서 제외한다.
+    TArray<AActor*> ActorsToIgnore;
+    ActorsToIgnore.Add(this);
+
+    //[검사 결과] 이동 경로에서 감지한 충돌 정보를 저장한다.
+    TArray<FHitResult> HitResults;
+
+    //[돌진 경로 검사] 이전 위치부터 현재 위치까지 구를 이동시키며 검사한다.
+    UKismetSystemLibrary::SphereTraceMultiForObjects(
+        this,
+        TraceStart,
+        TraceEnd,
+        FMath::Max(DashTraceRadius, 1.f),
+        ObjectTypes,
+        false,
+        ActorsToIgnore,
+        EDrawDebugTrace::ForOneFrame,
+        HitResults,
+        true
+    );
+
+    //[돌진 피해 전달] 감지한 플레이어에게 돌진당 한 번만 피해를 준다.
+    for (const FHitResult& Hit : HitResults)
+    {
+        AProject_MordenCharacter* Player = Cast<AProject_MordenCharacter>(Hit.GetActor());
+
+        if (!IsValid(Player) || Player->GetCurrentActionState() == EMordenActionState::Dead)
+        {
+            continue;
+        }
+
+        const TWeakObjectPtr<AActor> HitActorKey(Player);
+        if (HitActorsThisAttack.Contains(HitActorKey))
+        {
+            continue;
+        }
+
+        HitActorsThisAttack.Add(HitActorKey);
+
+        //[패링 불가] 평타의 패링 검사를 거치지 않고 피해를 전달한다.
+        UGameplayStatics::ApplyDamage(Player, DashDamage, GetController(), this, UDamageType::StaticClass()
+        );
+    }
 }

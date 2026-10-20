@@ -85,6 +85,18 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
 	float DashRecoveryDuration = 0.8f;
 
+	//[돌진 피해량] 돌진 판정에 맞은 플레이어에게 전달할 임시 피해량.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.0", UIMin="0.0"))
+	float DashDamage = 20.f;
+
+	//[돌진 판정 반경] 보스 몸 중심의 이동 경로에 사용할 임시 구 판정 반경.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="1.0", UIMin="1.0"))
+	float DashTraceRadius = 70.f;
+
+	//[이전 돌진 판정 위치] 빠른 이동 중 지나간 구간도 검사하도록 위치를 기록한다.
+	UPROPERTY(Transient)
+	FVector PreviousDashTraceLocation = FVector::ZeroVector;
+
 	//[돌진 전 보행 속도] 돌진 종료·중단 시 기존 이동 속도로 복원한다.
 	UPROPERTY(Transient)
 	float SavedWalkSpeedBeforeDash = 0.f;
@@ -173,6 +185,9 @@ protected:
 
 	//[보스 돌진 갱신] 남은 시간에 따라 돌진 단계를 진행한다.
 	void UpdateDash(float DeltaTime);
+
+	//[돌진 피해 검사] 이전 위치부터 현재 위치까지 검사하고 패링 없이 피해를 전달한다.
+	void UpdateDashTrace();
 
 	//[보스 돌진 정리] 이동을 멈추고 기존 속도와 기본 돌진 상태를 복원한다.
 	void FinishDash();
