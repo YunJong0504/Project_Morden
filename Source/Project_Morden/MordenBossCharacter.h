@@ -38,6 +38,14 @@ public:
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
 protected:
+	//[보스 추적 대상] 접근과 공격 판단에 사용할 플레이어를 기록한다.
+	UPROPERTY(Transient)
+	TWeakObjectPtr<AProject_MordenCharacter> TargetPlayer;
+
+	//[보스 접근 거리] 플레이어와의 수평 거리가 이 값 이하면 접근을 멈춘다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.0", UIMin="0.0"))
+	float ApproachStopDistance = 150.f;
+
 	//[보스 체력] 임시 전투 테스트에 사용할 최대 체력.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
 	float MaxHealth = 100.f;
@@ -93,6 +101,9 @@ protected:
 
 	//[보스 공격 검사] 활성 구간에 임시 주먹의 충돌을 검사한다.
 	void UpdateAttackTrace();
+
+	//[보스 접근 갱신] 행동 상태와 거리를 확인해 플레이어에게 접근한다.
+	void UpdateApproach();
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

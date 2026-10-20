@@ -11,12 +11,18 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/DamageType.h"
 #include "Project_MordenCharacter.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
-// Sets default values
 AMordenBossCharacter::AMordenBossCharacter()
 {
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+
+    //[보스 이동 제어] 배치되거나 생성된 보스에 AI 컨트롤러를 자동 연결한다.
+    AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
+
+    //[임시 접근 속도] 플레이어에게 접근할 때 사용할 이동 속도를 설정한다.
+    GetCharacterMovement()->MaxWalkSpeed = 250.f;
 
     //[보스 피격 충돌] 검의 Visibility 검사에 캡슐이 감지되도록 설정한다.
     GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
@@ -26,7 +32,6 @@ AMordenBossCharacter::AMordenBossCharacter()
     GetMesh()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 }
 
-// Called when the game starts or when spawned
 void AMordenBossCharacter::BeginPlay()
 {
 	//[보스 체력 초기화] 최대 체력을 보정하고 시작 체력으로 설정한다.
@@ -35,18 +40,21 @@ void AMordenBossCharacter::BeginPlay()
 
 	Super::BeginPlay();
 	
+    //[추적 대상 초기화] 첫 번째 플레이어 캐릭터를 보스의 추적 대상으로 기록한다.
+    TargetPlayer = Cast<AProject_MordenCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
 }
 
-// Called every frame
 void AMordenBossCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+    
+    //[보스 접근] 현재 상태와 거리에 따라 플레이어에게 접근한다.
+    UpdateApproach();
 
     //[보스 공격 검사] 매 프레임 활성 구간을 확인하고 주먹 충돌을 검사한다.
     UpdateAttackTrace();
 }
 
-// Called to bind functionality to input
 void AMordenBossCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -309,4 +317,34 @@ bool AMordenBossCharacter::IsParryReactionActive() const
 {
     //[반응 상태 확인] 사망한 보스는 강화 공격 기회의 유효 대상으로 보지 않는다.
     return bIsParryReacting && !bIsDead;
+}
+
+void AMordenBossCharacter::UpdateApproach()
+{
+    //[접근 차단] 사망·공격·패링 반응 중이거나 대상이 없으면 이동을 멈춘다.
+    if (bIsDead || bIsAttacking || bIsParryReacting || !TargetPlayer.IsValid())
+    {
+        GetCharacterMovement()->StopMovementImmediately();
+        ConsumeMovementInputVector();
+        return;
+    }
+
+    //[접근 방향 계산] 높이 차이를 제외하고 플레이어를 향하는 방향을 구한다.
+    FVector ToPlayer = TargetPlayer->GetActorLocation() - GetActorLocation();
+    ToPlayer.Z = 0.f;
+
+    //[접근 종료] 지정한 거리 안에서는 이동을 멈춘다.
+    if (ToPlayer.SizeSquared() <= FMath::Square(ApproachStopDistance))
+    {
+        GetCharacterMovement()->StopMovementImmediately();
+        ConsumeMovementInputVector();
+        return;
+    }
+
+    //[플레이어 방향 보기] 접근하는 동안 플레이어 쪽으로 몸을 돌린다.
+    const FVector ApproachDirection = ToPlayer.GetSafeNormal();
+    SetActorRotation(ApproachDirection.Rotation());
+
+    //[보스 접근] 플레이어를 향해 이동 입력을 전달한다.
+    AddMovementInput(ApproachDirection, 1.f);
 }
