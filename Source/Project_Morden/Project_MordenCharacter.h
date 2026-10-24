@@ -336,6 +336,9 @@ protected:
 	//[검 충돌 검사] 공격 판정 구간에 검 시작점과 끝점 사이를 검사한다.
 	void UpdateSwordTrace();
 
+	//[구르기 갱신] 이동 시간이 끝나면 멈추고 남은 회복 시간을 유지한다.
+	void UpdateRollMovement(float DeltaTime);
+
 	//[이동 기준] 방향 입력이 이어지고 있는지 기록한다.
 	bool bHasMoveInput = false;
 
@@ -348,13 +351,27 @@ protected:
 	//[구르기 방향] 구르기 시작 순간의 월드 방향을 저장하고 종료까지 유지한다.
 	FVector RollDirection = FVector::ZeroVector;
 
-	//[임시 구르기 속도] 저장한 방향으로 이동할 때의 최대 속도(cm/s).
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Roll", meta=(ClampMin="1.0", UIMin="1.0"))
-	float RollSpeed = 800.f;
-
 	//[임시 구르기 시간] 실제 구르기 애니메이션 연결 전 사용할 시간(초).
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Roll", meta=(ClampMin="0.01", UIMin="0.01"))
-	float RollDuration = 0.5f;
+	float RollDuration = 0.55f;
+
+	//[구르기 이동 거리] 장애물이 없을 때 이동할 목표 거리(cm).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Roll", meta=(ClampMin="0.0", UIMin="0.0"))
+	float RollDistance = 225.f;
+
+	//[구르기 이동 시간] 전체 동작 중 실제로 이동하는 시간(초).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Roll", meta=(ClampMin="0.01", UIMin="0.01"))
+	float RollMoveDuration = 0.4f;
+
+	//[구르기 경과 시간] 이동 구간과 회복 구간을 나누는 데 사용한다.
+	float RollElapsedTime = 0.f;
+
+	//[구르기 재사용 대기] 구르기가 끝난 뒤 기다려야 하는 시간(초).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Roll", meta=(ClampMin="0.0", UIMin="0.0"))
+	float RollCooldown = 5.f;
+
+	//[구르기 재사용 가능 시각] 이 시각부터 다음 구르기를 허용한다.
+	float NextRollAvailableTime = 0.f;
 
 	//[이동 속도 복원] 구르기 직전의 일반 이동 속도를 보관한다.
 	float SavedWalkSpeedBeforeRoll = 0.f;

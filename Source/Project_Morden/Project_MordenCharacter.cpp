@@ -21,6 +21,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/DamageType.h"
 #include "MordenBossCharacter.h"
+#include "GameFramework/RootMotionSource.h"
 
 AProject_MordenCharacter::AProject_MordenCharacter()
 {
@@ -265,8 +266,8 @@ void AProject_MordenCharacter::StopCrouch()
 
 void AProject_MordenCharacter::StartRoll()
 {
-	//[행동 중복 방지] 다른 행동 중이면 이번 입력을 처리하지 않는다.
-	if (!CanStartAction())
+	//[구르기 시작 조건] 다른 행동 중이거나 재사용 대기 중이면 막는다.
+	if (!CanStartAction() || GetWorld()->GetTimeSeconds() < NextRollAvailableTime)
 	{
 		return;
 	}
@@ -280,12 +281,14 @@ void AProject_MordenCharacter::StartRoll()
 		RollDirection = GetActorForwardVector().GetSafeNormal2D();
 	}
 
+	//[구르기 시작 방향] 저장한 구르기 방향을 바라본다.
+	SetActorRotation(RollDirection.Rotation());
+
 	//[구르기 시작] 행동 상태를 구르기로 변경한다.
 	SetActionState(EMordenActionState::Rolling);
 
-	//[구르기 이동 준비] 기존 속도를 보관하고 구르기 속도를 적용한다.
+	//[이동 속도 보관] 구르기가 끝나면 복원할 이동 속도를 저장한다.
 	SavedWalkSpeedBeforeRoll = GetCharacterMovement()->MaxWalkSpeed;
-	GetCharacterMovement()->MaxWalkSpeed = FMath::Max(RollSpeed, 1.f);
 
 	//[구르기 입력 정리] 시작 방향을 저장한 뒤 기존 이동 입력을 비운다.
 	StopMove();
@@ -294,6 +297,33 @@ void AProject_MordenCharacter::StartRoll()
 	//[구르기 방향 고정] 이전 수평 속도를 없애 저장한 방향으로만 출발한다.
 	GetCharacterMovement()->Velocity.X = 0.f;
 	GetCharacterMovement()->Velocity.Y = 0.f;
+
+	//[구르기 시간 초기화] 새 구르기의 이동·회복 시간을 처음부터 계산한다.
+	RollElapsedTime = 0.f;
+
+	//[구르기 이동 준비] 전체 시간보다 길지 않도록 이동 시간을 보정한다.
+	const float MoveDuration = FMath::Clamp(
+		RollMoveDuration, 0.01f, FMath::Max(RollDuration, 0.01f)
+	);
+
+	//[구르기 이동 등록] 저장한 방향으로 목표 거리를 이동한다.
+	TSharedPtr<FRootMotionSource_ConstantForce> RollMovement = MakeShared<FRootMotionSource_ConstantForce>();
+
+	RollMovement->InstanceName = FName(TEXT("MordenRoll"));
+	RollMovement->AccumulateMode = ERootMotionAccumulateMode::Override;
+	RollMovement->Priority = 500;
+	RollMovement->Duration = MoveDuration;
+
+	//[이동 종료 시간 보정] 마지막 프레임에도 남은 이동 시간만 적용한다.
+	RollMovement->Settings.UnSetFlag(ERootMotionSourceSettingsFlags::DisablePartialEndTick);
+
+	RollMovement->Force = RollDirection * FMath::Max(RollDistance, 0.f) / MoveDuration;
+
+	//[구르기 종료 속도] 이동 효과가 끝나면 남은 수평 속도를 제거한다.
+	RollMovement->FinishVelocityParams.Mode = ERootMotionFinishVelocityMode::ClampVelocity;
+	RollMovement->FinishVelocityParams.ClampVelocity = 0.f;
+
+	GetCharacterMovement()->ApplyRootMotionSource(RollMovement);
 
 	//[임시 구르기 종료] 설정한 시간이 지나면 구르기 상태를 끝낸다.
 	ScheduleActionTestEnd(EMordenActionState::Rolling, FMath::Max(RollDuration, 0.01f));
@@ -407,11 +437,8 @@ void AProject_MordenCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	//[구르기 이동] 방향키 대신 시작 순간에 저장한 방향으로만 이동한다.
-	if (CurrentActionState == EMordenActionState::Rolling && !RollDirection.IsNearlyZero())
-	{
-		AddMovementInput(RollDirection, 1.f);
-	}
+	//[구르기 갱신] 이동 구간과 회복 구간을 나누어 처리한다.
+	UpdateRollMovement(DeltaTime);
 
 	//[카메라 자동 회전] 프레임 수 대신 경과 시간을 누적한다.
 	TimeSinceLookInput += DeltaTime;
@@ -429,6 +456,31 @@ void AProject_MordenCharacter::Tick(float DeltaTime)
 	if (bEnableJumpMeasurement)
 	{
 		UpdateJumpMeasurement();
+	}
+}
+
+void AProject_MordenCharacter::UpdateRollMovement(float DeltaTime)
+{
+	//[구르기 상태 확인] 구르는 동안에만 시간을 갱신한다.
+	if (CurrentActionState != EMordenActionState::Rolling)
+	{
+		return;
+	}
+
+	RollElapsedTime += DeltaTime;
+
+	const float MoveDuration = FMath::Clamp(
+		RollMoveDuration, 0.01f, FMath::Max(RollDuration, 0.01f)
+	);
+
+	//[구르기 회복 구간] 이동 시간이 끝나면 수평 이동을 멈춘다.
+	if (RollElapsedTime >= MoveDuration && !GetCharacterMovement()->GetRootMotionSource(FName(TEXT("MordenRoll"))).IsValid())
+	{
+		GetCharacterMovement()->Velocity.X = 0.f;
+		GetCharacterMovement()->Velocity.Y = 0.f;
+
+		StopMove();
+		ConsumeMovementInputVector();
 	}
 }
 
@@ -582,6 +634,13 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	//[구르기 종료 정리] 정상 종료·피격·사망 모두 이전 이동 속도로 복원한다.
 	if (CurrentActionState == EMordenActionState::Rolling)
 	{
+		//[구르기 이동 해제] 상태가 끝나면 남아 있는 이동 효과를 제거한다.
+		GetCharacterMovement()->RemoveRootMotionSource(FName(TEXT("MordenRoll")));
+		RollElapsedTime = 0.f;
+
+		//[구르기 쿨타임 시작] 구르기를 끝낸 시점부터 재사용 시간을 계산한다.
+		NextRollAvailableTime = GetWorld()->GetTimeSeconds() + FMath::Max(RollCooldown, 0.f);
+
 		GetCharacterMovement()->MaxWalkSpeed = SavedWalkSpeedBeforeRoll;
 		GetCharacterMovement()->Velocity.X = 0.f;
 		GetCharacterMovement()->Velocity.Y = 0.f;
@@ -786,6 +845,12 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 {
 	//[피해 조건] 사망했거나 유효한 양수 피해가 아니면 무시한다.
 	if (CurrentActionState == EMordenActionState::Dead || CurrentHealth <= 0.f || !FMath::IsFinite(DamageAmount) || DamageAmount <= 0.f)
+	{
+		return 0.f;
+	}
+
+	//[구르기 무적] 이동·회복 구간 모두 피해와 피격 반응을 막는다.
+	if (CurrentActionState == EMordenActionState::Rolling)
 	{
 		return 0.f;
 	}
