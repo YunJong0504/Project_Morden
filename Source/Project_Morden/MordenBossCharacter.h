@@ -87,7 +87,7 @@ protected:
 
 	//[돌진 피해량] 돌진 판정에 맞은 플레이어에게 전달할 임시 피해량.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.0", UIMin="0.0"))
-	float DashDamage = 20.f;
+	float DashDamage = 30.f;
 
 	//[돌진 판정 반경] 보스 몸 중심의 이동 경로에 사용할 임시 구 판정 반경.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="1.0", UIMin="1.0"))
@@ -123,7 +123,7 @@ protected:
 
 	//[보스 체력] 임시 전투 테스트에 사용할 최대 체력.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
-	float MaxHealth = 100.f;
+	float MaxHealth = 300.f;
 
 	//[보스 체력] 피해를 받은 뒤 남아 있는 현재 체력
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
@@ -165,7 +165,7 @@ protected:
 
 	//[임시 보스 피해] 공격이 맞았을 때 전달할 테스트용 피해량.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="0.0", UIMin="0.0"))
-	float AttackDamage = 20.f;
+	float AttackDamage = 30.f;
 
 	//[공격 중복 방지] 이번 공격에서 이미 맞힘 대상을 기록한다.
 	UPROPERTY(Transient)

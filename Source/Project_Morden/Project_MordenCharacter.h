@@ -202,7 +202,7 @@ public:
 protected:
 	//[체력 기초] 캐릭터의 최대 체력. 블루프린트 클래스 디폴트에서 조정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
-	float MaxHealth = 100.f;
+	float MaxHealth = 90.f;
 
 	//[체력 기초] 플레이 중 남은 체력. 시작 시 최대 체력으로 초기화한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
@@ -257,7 +257,7 @@ protected:
 
 	//[임시 공격 피해] 허수아비 체력 감소 시험에 사용할 피해량.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="0.0", UIMin="0.0"))
-	float AttackDamage = 20.f;
+	float AttackDamage = 10.f;
 
 	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
 	virtual void BeginPlay() override;
