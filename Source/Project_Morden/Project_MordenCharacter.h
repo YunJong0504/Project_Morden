@@ -112,6 +112,27 @@ protected:
 	//[앉기 종료] C 키를 놓으면 일어서기를 요청한다.
 	void StopCrouch();
 
+	//[앉기 입력 유지] 행동이 끝난 뒤 다시 앉을지 판단한다.
+	bool bIsCrouchInputHeld = false;
+
+	//[기립 후 행동] 일어선 뒤 실행할 공격·패링·구르기를 저장한다.
+	EMordenActionState PendingActionAfterStand = EMordenActionState::Idle;
+
+	//[기립 후 구르기 방향] 일어서기 전 입력한 구르기 방향을 보관한다.
+	FVector PendingRollDirection = FVector::ZeroVector;
+
+	//[기립 대기] 일어서서 행동을 준비하는 중인지 기록한다.
+	bool bIsStandingForAction = false;
+
+	//[기립 대기 타이머] 일어서기 준비 시간 뒤 행동을 실행한다.
+	FTimerHandle StandForActionTimerHandle;
+
+	//[기립 후 행동 준비] 앉아 있으면 일어서기를 요청하고 행동을 예약한다.
+	bool TryStandBeforeAction(EMordenActionState RequestedAction);
+
+	//[기립 후 행동 실행] 일어섰는지 확인하고 예약한 행동을 실행한다.
+	void FinishStandBeforeAction();
+
 	//[구르기 입력 확인] 구르기 입력이 전달되는지 확인한다. 실제 구르기는 이후 구현한다.
 	void StartRoll();
 

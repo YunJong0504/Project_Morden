@@ -128,8 +128,8 @@ void AProject_MordenCharacter::Look(const FInputActionValue& Value)
 
 void AProject_MordenCharacter::DoMove(float Right, float Forward)
 {
-	//[피격·사망 이동 제한] 기본 상태에서만 방향키 이동을 허용한다.
-	if (CurrentActionState != EMordenActionState::Idle)
+	//[이동 제한] 다른 행동 중이거나 일어서기 준비 중이면 이동을 막는다.
+	if (CurrentActionState != EMordenActionState::Idle || bIsStandingForAction)
 	{
 		StopMove();
 		return;
@@ -196,8 +196,8 @@ void AProject_MordenCharacter::DoLook(float Yaw, float Pitch)
 
 void AProject_MordenCharacter::DoJumpStart()
 {
-	//[피격·사망 점프 제한] 해당 상태에서는 새로운 점프를 시작하지 않는다.
-	if (CurrentActionState == EMordenActionState::HitReact || CurrentActionState == EMordenActionState::Dead)
+	//[점프 제한] 피격·사망 또는 일어서기 준비 중이면 점프를 막는다.
+	if (CurrentActionState == EMordenActionState::HitReact || CurrentActionState == EMordenActionState::Dead || bIsStandingForAction)
 	{
 		return;
 	}
@@ -254,14 +254,131 @@ void AProject_MordenCharacter::BeginPlay()
 
 void AProject_MordenCharacter::StartCrouch()
 {
-	//[앉기 시작] 캐릭터 이동 컴포넌트에 앉기를 요청한다.
+	//[앉기 입력 기록] 행동 중에도 C키 유지 여부는 저장한다.
+	bIsCrouchInputHeld = true;
+
+	//[앉기 조건] 다른 행동 중이거나 일어서기 준비 중이면 앉기를 보류한다.
+	if (!CanStartAction())
+	{
+		return;
+	}
+
+	//[앉기 시작] 기본 상태일 때 앉기를 요청한다.
 	Crouch();
 }
 
 void AProject_MordenCharacter::StopCrouch()
 {
+	//[앉기 입력 해제] C키를 놓은 상태를 저장한다.
+	bIsCrouchInputHeld = false;
+
 	//[앉기 종료] 키를 놓으면 일어서기를 요청한다.
 	UnCrouch();
+}
+
+bool AProject_MordenCharacter::TryStandBeforeAction(EMordenActionState RequestedAction)
+{
+	//[중복 예약 방지] 이미 일어서는 중이면 추가 요청을 막는다.
+	if (bIsStandingForAction)
+	{
+		return true;
+	}
+
+	//[서 있는 상태] 앉기 요청도 없으면 기존 행동을 바로 진행한다.
+	if (!bIsCrouched && !GetCharacterMovement()->bWantsToCrouch)
+	{
+		return false;
+	}
+
+	//[행동 예약] 일어서기 준비 중에는 다른 행동을 시작하지 않는다.
+	PendingActionAfterStand = RequestedAction;
+	bIsStandingForAction = true;
+
+	//[구르기 방향 예약] 이동 입력을 비우기 전에 시작 방향을 저장한다.
+	PendingRollDirection = FVector::ZeroVector;
+
+	if (RequestedAction == EMordenActionState::Rolling)
+	{
+		PendingRollDirection = GetLastMovementInputVector().GetSafeNormal2D();
+
+		if (PendingRollDirection.IsNearlyZero())
+		{
+			PendingRollDirection = GetActorForwardVector().GetSafeNormal2D();
+		}
+	}
+
+	//[이동 정리] 일어서는 동안 수평 이동을 멈춘다.
+	StopMove();
+	ConsumeMovementInputVector();
+	GetCharacterMovement()->Velocity.X = 0.f;
+	GetCharacterMovement()->Velocity.Y = 0.f;
+
+	//[기립 요청] 실제로 일어설 수 있는지는 완료 시 다시 확인한다.
+	UnCrouch();
+
+	GetWorldTimerManager().SetTimer(StandForActionTimerHandle, this, &AProject_MordenCharacter::FinishStandBeforeAction, 0.3f, false);
+
+	return true;
+}
+
+void AProject_MordenCharacter::FinishStandBeforeAction()
+{
+	//[예약 확인] 취소된 기립 요청은 실행하지 않는다.
+	if (!bIsStandingForAction)
+	{
+		return;
+	}
+
+	const EMordenActionState RequestedAction = PendingActionAfterStand;
+
+	PendingActionAfterStand = EMordenActionState::Idle;
+	bIsStandingForAction = false;
+
+	//[행동 가능 확인] 준비 중 피격되거나 사망했다면 실행하지 않는다.
+	if (!CanStartAction())
+	{
+		PendingRollDirection = FVector::ZeroVector;
+		return;
+	}
+
+	//[천장 확인] 일어서지 못했다면 예약한 행동을 취소한다.
+	if (bIsCrouched)
+	{
+		PendingRollDirection = FVector::ZeroVector;
+		if (bIsCrouchInputHeld)
+		{
+			Crouch();
+		}
+		return;
+	}
+
+	//[예약 행동 실행] 실제 행동의 시작 조건도 다시 검사한다.
+	switch (RequestedAction)
+	{
+	case EMordenActionState::Attacking:
+		StartAttack();
+		break;
+
+	case EMordenActionState::Parrying:
+		StartParry();
+		break;
+
+	case EMordenActionState::Rolling:
+		StartRoll();
+		break;
+
+	default:
+		break;
+	}
+
+	//[예약 방향 정리] 행동 시작 여부와 관계없이 남은 예약 방향을 지운다.
+	PendingRollDirection = FVector::ZeroVector;
+
+	//[시작 실패 복귀] 행동이 시작되지 않았고 C키가 눌려 있으면 다시 앉는다.
+	if (CurrentActionState == EMordenActionState::Idle && bIsCrouchInputHeld)
+	{
+		Crouch();
+	}
 }
 
 void AProject_MordenCharacter::StartRoll()
@@ -272,8 +389,17 @@ void AProject_MordenCharacter::StartRoll()
 		return;
 	}
 
-	//[구르기 방향 저장] 시작 순간의 이동 입력을 수평 월드 방향으로 저장한다.
-	RollDirection = GetLastMovementInputVector().GetSafeNormal2D();
+	//[앉은 상태 구르기 준비] 먼저 일어선 뒤 구르기를 다시 요청한다.
+	if (TryStandBeforeAction(EMordenActionState::Rolling))
+	{
+		return;
+	}
+
+	//[구르기 방향 선택] 기립 전에 저장한 방향이 있으면 먼저 사용한다.
+	RollDirection = PendingRollDirection.IsNearlyZero()	? GetLastMovementInputVector().GetSafeNormal2D() : PendingRollDirection;
+
+	//[예약 방향 소모] 사용한 방향이 다음 구르기에 남지 않도록 지운다.
+	PendingRollDirection = FVector::ZeroVector;
 
 	//[제자리 구르기 방향] 이동 입력이 없으면 캐릭터가 바라보는 방향을 사용한다.
 	if (RollDirection.IsNearlyZero())
@@ -365,6 +491,12 @@ void AProject_MordenCharacter::StartAttack()
 		return;
 	}
 
+	//[앉은 상태 공격 준비] 먼저 일어선 뒤 공격을 다시 요청한다.
+	if (TryStandBeforeAction(EMordenActionState::Attacking))
+	{
+		return;
+	}
+
 	ActiveAttackMontage = SelectedMontage;
 
 	// [공격 시작] 이전 임시 예약을 정리하고 공격 상태로 들어간다.
@@ -410,6 +542,12 @@ void AProject_MordenCharacter::StartParry()
 {
 	//[행동 중복 방지] 다른 행동 중이면 이번 입력을 처리하지 않는다.
 	if (!CanStartAction())
+	{
+		return;
+	}
+
+	//[앉은 상태 패링 준비] 먼저 일어선 뒤 패링을 다시 요청한다.
+	if (TryStandBeforeAction(EMordenActionState::Parrying))
 	{
 		return;
 	}
@@ -653,6 +791,15 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	//[행동 상태 변경]
 	CurrentActionState = NewState;
 
+	//[기립 예약 취소] 피격·사망 등 다른 상태로 바뀌면 예약 행동을 지운다.
+	if (NewState != EMordenActionState::Idle)
+	{
+		GetWorldTimerManager().ClearTimer(StandForActionTimerHandle);
+		PendingActionAfterStand = EMordenActionState::Idle;
+		PendingRollDirection = FVector::ZeroVector;
+		bIsStandingForAction = false;
+	}
+
 	//[강화 공격 정리] 공격 상태를 벗어나면 이번 공격의 강화 정보를 지운다.
 	if (NewState != EMordenActionState::Attacking)
 	{
@@ -681,6 +828,12 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 
 	//[카메라 연결] 기본 상태가 아닐 때 자동 카메라를 차단한다.
 	SetAutoCameraBlocked(CurrentActionState != EMordenActionState::Idle);
+
+	//[앉기 복귀] 행동 종료 후에도 C키를 누르고 있으면 다시 앉는다.
+	if (CurrentActionState == EMordenActionState::Idle && bIsCrouchInputHeld && !bIsStandingForAction)
+	{
+		Crouch();
+	}
 }
 
 void AProject_MordenCharacter::CloseParryWindow()
@@ -712,8 +865,8 @@ bool AProject_MordenCharacter::TryParry()
 
 bool AProject_MordenCharacter::CanStartAction() const
 {
-	//[행동 시작 조건] 공격·구르기·패링·피격·사망 중에는 새 행동을 막는다.
-	return CurrentActionState == EMordenActionState::Idle;
+	//[행동 시작 조건] 기본 상태이며 일어서기 준비 중이 아닐 때만 허용한다.
+	return CurrentActionState == EMordenActionState::Idle && !bIsStandingForAction;
 }
 
 void AProject_MordenCharacter::FinishAction(EMordenActionState FinishedState)
