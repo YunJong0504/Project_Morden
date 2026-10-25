@@ -75,11 +75,11 @@ protected:
 
 	//[돌진 속도] 실제 돌진 이동에 사용할 임시 속도.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="1.0", UIMin="1.0"))
-	float DashSpeed = 1200.f;
+	float DashSpeed = 1000.f;
 
 	//[돌진 지속 시간] 정해진 방향으로 돌진을 유지할 임시 시간.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
-	float DashDuration = 0.6f;
+	float DashDuration = 0.8f;
 
 	//[돌진 회수 시간] 돌진 종료 후 움직이지 않고 회수하는 임시 시간.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
