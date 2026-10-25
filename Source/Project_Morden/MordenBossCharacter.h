@@ -109,9 +109,17 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.0", UIMin="0.0"))
 	float ApproachStopDistance = 150.f;
 
+	//[보스 회전 속도] 플레이어를 향해 초당 회전할 최대 각도.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.0", UIMin="0.0"))
+	float TurnSpeed = 90.f;
+
 	//[보스 평타 거리] 플레이어가 이 수평 거리 안에 있을 때 평타를 시작한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.0", UIMin="0.0"))
 	float AttackStartDistance = 150.f;
+
+	//[보스 평타 시작 각도] 정면에서 좌우 이 각도 안에 있을 때 공격한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.0", ClampMax="180.0", UIMin="0.0", UIMax="180.0"))
+	float AttackStartAngle = 30.f;
 
 	//[보스 공격 대기] 공격 동작 종료 후 다음 공격까지 기다릴 임시 시간.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.01", UIMin="0.01"))
@@ -178,7 +186,7 @@ protected:
 	void UpdateAttackTrace();
 
 	//[보스 접근 갱신] 행동 상태와 거리를 확인해 플레이어에게 접근한다.
-	void UpdateApproach();
+	void UpdateApproach(float DeltaTime);
 
 	//[보스 자동 평타] 대기 시간을 갱신하고 거리와 상태에 따라 공격을 시작한다.
 	void UpdateAutoAttack(float DeltaTime);

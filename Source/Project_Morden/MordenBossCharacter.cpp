@@ -21,8 +21,13 @@ AMordenBossCharacter::AMordenBossCharacter()
     //[보스 이동 제어] 배치되거나 생성된 보스에 AI 컨트롤러를 자동 연결한다.
     AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
 
-    //[임시 접근 속도] 플레이어에게 접근할 때 사용할 이동 속도를 설정한다.
-    GetCharacterMovement()->MaxWalkSpeed = 250.f;
+    //[보스 접근 속도] 초당 172cm로 접근한다.
+    GetCharacterMovement()->MaxWalkSpeed = 172.f;
+
+    //[보스 회전 제어] 컨트롤러·이동 방향에 의한 자동 회전을 끈다.
+    bUseControllerRotationYaw = false;
+    GetCharacterMovement()->bOrientRotationToMovement = false;
+    GetCharacterMovement()->bUseControllerDesiredRotation = false;
 
     //[보스 피격 충돌] 검의 Visibility 검사에 캡슐이 감지되도록 설정한다.
     GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
@@ -55,7 +60,7 @@ void AMordenBossCharacter::Tick(float DeltaTime)
     UpdateAutoAttack(DeltaTime);
     
     //[보스 접근] 현재 상태와 거리에 따라 플레이어에게 접근한다.
-    UpdateApproach();
+    UpdateApproach(DeltaTime);
 
     //[보스 공격 검사] 매 프레임 활성 구간을 확인하고 주먹 충돌을 검사한다.
     UpdateAttackTrace();
@@ -331,7 +336,7 @@ bool AMordenBossCharacter::IsParryReactionActive() const
     return bIsParryReacting && !bIsDead;
 }
 
-void AMordenBossCharacter::UpdateApproach()
+void AMordenBossCharacter::UpdateApproach(float DeltaTime)
 {
     //[접근 차단] 사망·공격·패링 반응 중이거나 대상이 없으면 이동을 멈춘다.
     if (bIsDead || bIsAttacking || bIsParryReacting || !TargetPlayer.IsValid() || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
@@ -351,6 +356,15 @@ void AMordenBossCharacter::UpdateApproach()
     FVector ToPlayer = TargetPlayer->GetActorLocation() - GetActorLocation();
     ToPlayer.Z = 0.f;
 
+    //[접근 방향 계산] 플레이어를 향하는 수평 방향을 구한다.
+    const FVector ApproachDirection = ToPlayer.GetSafeNormal();
+
+    //[회전 속도 제한] 플레이어 방향으로 초당 설정한 각도만큼 회전한다.
+    const FRotator TargetRotation = ApproachDirection.Rotation();
+    const FRotator NewRotation = FMath::RInterpConstantTo(GetActorRotation(), TargetRotation, DeltaTime, FMath::Max(TurnSpeed, 0.f));
+
+    SetActorRotation(NewRotation);
+
     //[접근 종료] 지정한 거리 안에서는 이동을 멈춘다.
     if (ToPlayer.SizeSquared() <= FMath::Square(ApproachStopDistance))
     {
@@ -358,10 +372,6 @@ void AMordenBossCharacter::UpdateApproach()
         ConsumeMovementInputVector();
         return;
     }
-
-    //[플레이어 방향 보기] 접근하는 동안 플레이어 쪽으로 몸을 돌린다.
-    const FVector ApproachDirection = ToPlayer.GetSafeNormal();
-    SetActorRotation(ApproachDirection.Rotation());
 
     //[보스 접근] 플레이어를 향해 이동 입력을 전달한다.
     AddMovementInput(ApproachDirection, 1.f);
@@ -395,10 +405,20 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
         return;
     }
 
-    //[공격 방향 확정] 공격 시작 직전에 플레이 쪽을 바라본다.
+    //[공격 시작 각도] 플레이어가 정면 범위 밖이면 회전을 더 기다린다.
     if (!ToPlayer.IsNearlyZero())
     {
-        SetActorRotation(ToPlayer.Rotation());
+        const FVector PlayerDirection = ToPlayer.GetSafeNormal();
+        const FVector ForwardDirection = GetActorForwardVector().GetSafeNormal2D();
+
+        const float DirectionDot = FMath::Clamp(FVector::DotProduct(ForwardDirection, PlayerDirection), -1.f, 1.f);
+
+        const float AngleToPlayer = FMath::RadiansToDegrees(FMath::Acos(DirectionDot));
+
+        if (AngleToPlayer > FMath::Clamp(AttackStartAngle, 0.f, 180.f))
+        {
+            return;
+        }
     }
 
     //[평타 시작] 기존 공격 함수로 몽타주를 재생한다.
