@@ -467,6 +467,21 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
         return;
     }
 
+    //[돌진 예고 추적] 제자리에서 플레이어를 향해 제한된 속도로 회전한다.
+    if (CurrentDashState == EMordenDashState::Telegraph)
+    {
+        GetCharacterMovement()->StopMovementImmediately();
+        ConsumeMovementInputVector();
+
+        FVector ToPlayer = TargetPlayer->GetActorLocation() - GetActorLocation();
+        ToPlayer.Z = 0.f;
+
+        if (!ToPlayer.IsNearlyZero())
+        {
+            SetActorRotation(FMath::RInterpConstantTo(GetActorRotation(), ToPlayer.Rotation(), DeltaTime, FMath::Max(TurnSpeed, 0.f)));
+        }
+    }
+
     //[돌진 이동 유지] 시작할 때 저장한 방향으로만 이동한다.
     if (CurrentDashState == EMordenDashState::Dashing)
     {
@@ -485,25 +500,17 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
     //[예고 종료] 예고 시간이 지나면 돌진 직전 대기로 전환한다.
     if (CurrentDashState == EMordenDashState::Telegraph)
     {
+        //[돌진 방향 확정] 예고가 끝난 순간 보스가 바라보는 방향을 저장한다.
+        DashDirection = GetActorForwardVector().GetSafeNormal2D();
+
         CurrentDashState = EMordenDashState::Waiting;
         DashStateTimeRemaining = FMath::Max(DashWaitDuration, 0.01f);
         return;
     }
 
-    //[돌진 시작] 대기가 끝난 순간의 플레이어의 방향을 저장한다.
+    //[돌진 시작] 대기가 끝나면 미리 확정한 방향으로 돌진한다.
     if (CurrentDashState == EMordenDashState::Waiting)
     {
-        FVector ToPlayer = TargetPlayer->GetActorLocation() - GetActorLocation();
-        ToPlayer.Z = 0.f;
-
-        DashDirection = ToPlayer.GetSafeNormal();
-        if (DashDirection.IsNearlyZero())
-        {
-            DashDirection = GetActorForwardVector().GetSafeNormal2D();
-        }
-
-        SetActorRotation(DashDirection.Rotation());
-
         //[돌진 속도 적용] 수직 속도는 유지하고 수평 속도를 설정한다.
         const float AppliedDashSpeed = FMath::Max(DashSpeed, 1.f);
         GetCharacterMovement()->MaxWalkSpeed = AppliedDashSpeed;

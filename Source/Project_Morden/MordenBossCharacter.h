@@ -63,7 +63,7 @@ protected:
 
 	//[돌진 직전 대기] 예고가 끝난 뒤 실제 돌진 전까지 기다릴 임시 시간.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
-	float DashWaitDuration = 0.4f;
+	float DashWaitDuration = 0.15f;
 
 	//[돌진 단계 남은 시간] 현재 단계가 끝날 때까지 남은 시간을 기록한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Dash")
@@ -111,7 +111,7 @@ protected:
 
 	//[보스 회전 속도] 플레이어를 향해 초당 회전할 최대 각도.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.0", UIMin="0.0"))
-	float TurnSpeed = 90.f;
+	float TurnSpeed = 160.f;
 
 	//[보스 평타 거리] 플레이어가 이 수평 거리 안에 있을 때 평타를 시작한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.0", UIMin="0.0"))
