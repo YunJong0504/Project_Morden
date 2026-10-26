@@ -1,0 +1,927 @@
+{
+  "errors": [],
+  "actor_count": 1863,
+  "levels": {
+    "/Game/YOONG/Maps/L_Main.L_Main:PersistentLevel": 8,
+    "/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel": 351,
+    "/Game/YOONG/Maps/L_Arena_Blockout.L_Arena_Blockout:PersistentLevel": 4,
+    "/Game/YOONG/Maps/L_Env_Sky.L_Env_Sky:PersistentLevel": 1153,
+    "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel": 347
+  },
+  "player_starts": [
+    {
+      "label": "PlayerStart_Tutorial",
+      "location": "<Struct 'Vector' (0x000002EF92CACD30) {x: -10150.000000, y: -6103.600000, z: 1301.000000}>"
+    },
+    {
+      "label": "PlayerStart_Arena",
+      "location": "<Struct 'Vector' (0x000002EF92CADDC0) {x: 750.000000, y: 0.000000, z: 100.000000}>"
+    }
+  ],
+  "collision_actors": [
+    {
+      "label": "Tut_CrouchLintel",
+      "origin": "<Struct 'Vector' (0x000002EF6EB5D2D0) {x: -6184.508365, y: -4538.960964, z: 790.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92C86C20) {x: 428.836202, y: 129.209605, z: 40.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Tut_CrouchPillar",
+      "origin": "<Struct 'Vector' (0x000002EF92CAC9C0) {x: -6582.065557, y: -4624.151791, z: 795.629520}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAC740) {x: 81.468057, y: 50.109057, z: 202.906429}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Tut_Trigger_jump",
+      "origin": "<Struct 'Vector' (0x000002EF6EB5D2D0) {x: -8605.820509, y: -984.303418, z: 750.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CACC40) {x: 82.199494, y: 205.498734, z: 150.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.NO_COLLISION: 0>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Tut_Trigger_jump_End",
+      "origin": "<Struct 'Vector' (0x000002EF92CACC90) {x: -6925.665979, y: -1542.127513, z: 750.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CACCE0) {x: 191.280548, y: 157.856656, z: 150.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.NO_COLLISION: 0>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Tut_Trigger_crouch",
+      "origin": "<Struct 'Vector' (0x000002EF92CACD30) {x: -6266.949440, y: -4045.882660, z: 750.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CACD80) {x: 403.080513, y: 104.171471, z: 150.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.NO_COLLISION: 0>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Tut_Trigger_crouch_End",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -6142.602547, y: -4734.521447, z: 750.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CACE20) {x: 401.597420, y: 132.701756, z: 150.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.NO_COLLISION: 0>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_00",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 0.000000, y: 2250.000000, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CACD30) {x: 150.207399, y: 15.000000, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_01",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 293.683932, y: 2230.750938, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CACF10) {x: 150.880247, y: 34.477673, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_02",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 582.342851, y: 2173.333109, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CACF60) {x: 148.971491, y: 53.365423, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_03",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 861.037723, y: 2078.728948, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CACFB0) {x: 144.513793, y: 71.340076, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_04",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 1125.000000, y: 1948.557159, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD000) {x: 137.583423, y: 88.094080, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_05",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 1369.713215, y: 1785.045016, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD050) {x: 128.298963, y: 103.340771, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_06",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 1590.990258, y: 1590.990258, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD0A0) {x: 116.819272, y: 116.819272, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_07",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 1785.045016, y: 1369.713215, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD0F0) {x: 103.340771, y: 128.298963, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_08",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 1948.557159, y: 1125.000000, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD140) {x: 88.094080, y: 137.583423, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_09",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 2078.728948, y: 861.037723, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD190) {x: 71.340076, y: 144.513793, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_10",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 2173.333109, y: 582.342851, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD1E0) {x: 53.365423, y: 148.971491, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_11",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 2230.750938, y: 293.683932, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD230) {x: 34.477673, y: 150.880247, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_12",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 2250.000000, y: 0.000000, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD280) {x: 15.000000, y: 150.207399, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_13",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 2230.750938, y: -293.683932, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD2D0) {x: 34.477673, y: 150.880247, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_14",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 2173.333109, y: -582.342851, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD320) {x: 53.365423, y: 148.971491, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_15",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 2078.728948, y: -861.037723, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD370) {x: 71.340076, y: 144.513793, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_16",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 1948.557159, y: -1125.000000, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD3C0) {x: 88.094080, y: 137.583423, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_17",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 1785.045016, y: -1369.713215, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD410) {x: 103.340771, y: 128.298963, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_18",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 1590.990258, y: -1590.990258, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD460) {x: 116.819272, y: 116.819272, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_19",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 1369.713215, y: -1785.045016, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD4B0) {x: 128.298963, y: 103.340771, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_20",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 1125.000000, y: -1948.557159, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD500) {x: 137.583423, y: 88.094080, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_21",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 861.037723, y: -2078.728948, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD550) {x: 144.513793, y: 71.340076, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_22",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 582.342851, y: -2173.333109, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD5A0) {x: 148.971491, y: 53.365423, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_23",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: 293.683932, y: -2230.750938, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD5F0) {x: 150.880247, y: 34.477673, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_24",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: 0.000000, y: -2250.000000, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD640) {x: 150.207399, y: 15.000000, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_25",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -293.683932, y: -2230.750938, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD690) {x: 150.880247, y: 34.477673, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_26",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -582.342851, y: -2173.333109, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD6E0) {x: 148.971491, y: 53.365423, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_27",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -861.037723, y: -2078.728948, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD730) {x: 144.513793, y: 71.340076, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_28",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -1125.000000, y: -1948.557159, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD780) {x: 137.583423, y: 88.094080, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_29",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -1369.713215, y: -1785.045016, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD7D0) {x: 128.298963, y: 103.340771, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_30",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -1590.990258, y: -1590.990258, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD820) {x: 116.819272, y: 116.819272, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_31",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -1785.045016, y: -1369.713215, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD870) {x: 103.340771, y: 128.298963, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_32",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -1948.557159, y: -1125.000000, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD8C0) {x: 88.094080, y: 137.583423, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_33",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -2078.728948, y: -861.037723, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD910) {x: 71.340076, y: 144.513793, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_34",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -2173.333109, y: -582.342851, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD960) {x: 53.365423, y: 148.971491, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_35",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -2230.750938, y: -293.683932, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CAD9B0) {x: 34.477673, y: 150.880247, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_36",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -2250.000000, y: -0.000000, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADA00) {x: 15.000000, y: 150.207399, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_37",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -2230.750938, y: 293.683932, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADA50) {x: 34.477673, y: 150.880247, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_38",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -2173.333109, y: 582.342851, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADAA0) {x: 53.365423, y: 148.971491, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_39",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -2078.728948, y: 861.037723, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADAF0) {x: 71.340076, y: 144.513793, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_40",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -1948.557159, y: 1125.000000, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADB40) {x: 88.094080, y: 137.583423, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_41",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -1785.045016, y: 1369.713215, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADB90) {x: 103.340771, y: 128.298963, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_42",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -1590.990258, y: 1590.990258, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADBE0) {x: 116.819272, y: 116.819272, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_43",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -1369.713215, y: 1785.045016, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADC30) {x: 128.298963, y: 103.340771, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_44",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -1125.000000, y: 1948.557159, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADC80) {x: 137.583423, y: 88.094080, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_45",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -861.037723, y: 2078.728948, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADCD0) {x: 144.513793, y: 71.340076, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_46",
+      "origin": "<Struct 'Vector' (0x000002EF92CACEC0) {x: -582.342851, y: 2173.333109, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADD20) {x: 148.971491, y: 53.365423, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Blocking_47",
+      "origin": "<Struct 'Vector' (0x000002EF92CACDD0) {x: -293.683932, y: 2230.750938, z: 300.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADD70) {x: 150.880247, y: 34.477673, z: 300.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Proxy_Player_1p8m",
+      "origin": "<Struct 'Vector' (0x000002EF92CADE10) {x: 1550.000000, y: 0.000000, z: 90.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADE60) {x: 25.000000, y: 25.000000, z: 90.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.NO_COLLISION: 0>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "Proxy_Morden_2p7m",
+      "origin": "<Struct 'Vector' (0x000002EF92CADEB0) {x: 1850.000000, y: 0.000000, z: 135.000000}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADF00) {x: 37.500000, y: 37.500000, z: 135.000000}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.NO_COLLISION: 0>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "ArtFloor_v03ib2",
+      "origin": "<Struct 'Vector' (0x000002EF92CADF50) {x: -4.633911, y: -1.361206, z: -10.000089}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADE10) {x: 3245.355347, y: 3248.525024, z: 10.000441}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.NO_COLLISION: 0>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    },
+    {
+      "label": "ArtFloor_v03ib3",
+      "origin": "<Struct 'Vector' (0x000002EF92CADEB0) {x: -4.633911, y: -1.361206, z: -10.000089}>",
+      "extent": "<Struct 'Vector' (0x000002EF92CADFA0) {x: 3245.355347, y: 3248.525024, z: 10.000441}>",
+      "components": [
+        {
+          "name": "StaticMeshComponent0",
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "pawn": "<CollisionResponseType.ECR_BLOCK: 2>"
+        }
+      ]
+    }
+  ],
+  "asset_count": 186,
+  "missing_references": [],
+  "floor_probes": [
+    {
+      "xy": [
+        750,
+        0
+      ],
+      "hit": true,
+      "details": "(FaceIndex=-1,Time=0.500000,Distance=500.000000,Location=(X=750.000000,Y=0.000000,Z=0.000000),ImpactPoint=(X=750.000000,Y=0.000000,Z=0.000000),Normal=(X=0.000000,Y=-0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=-0.000000,Z=1.000000),TraceStart=(X=750.000000,Y=0.000000,Z=500.000000),TraceEnd=(X=750.000000,Y=0.000000,Z=-500.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    },
+    {
+      "xy": [
+        0,
+        0
+      ],
+      "hit": true,
+      "details": "(FaceIndex=-1,Time=0.500000,Distance=500.000000,Location=(X=0.000000,Y=0.000000,Z=0.000000),ImpactPoint=(X=0.000000,Y=0.000000,Z=0.000000),Normal=(X=0.000000,Y=-0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=-0.000000,Z=1.000000),TraceStart=(X=0.000000,Y=0.000000,Z=500.000000),TraceEnd=(X=0.000000,Y=0.000000,Z=-500.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    },
+    {
+      "xy": [
+        0,
+        1000
+      ],
+      "hit": true,
+      "details": "(FaceIndex=-1,Time=0.500000,Distance=499.999847,Location=(X=0.000000,Y=1000.000000,Z=0.000149),ImpactPoint=(X=0.000000,Y=1000.000000,Z=0.000163),Normal=(X=0.000000,Y=-0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=-0.000000,Z=1.000000),TraceStart=(X=0.000000,Y=1000.000000,Z=500.000000),TraceEnd=(X=0.000000,Y=1000.000000,Z=-500.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_117.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_117.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    },
+    {
+      "xy": [
+        0,
+        -1000
+      ],
+      "hit": true,
+      "details": "(FaceIndex=-1,Time=0.500000,Distance=500.000153,Location=(X=0.000000,Y=-1000.000000,Z=-0.000179),ImpactPoint=(X=0.000000,Y=-1000.000000,Z=-0.000163),Normal=(X=-0.000000,Y=-0.000000,Z=1.000000),ImpactNormal=(X=-0.000000,Y=-0.000000,Z=1.000000),TraceStart=(X=0.000000,Y=-1000.000000,Z=500.000000),TraceEnd=(X=0.000000,Y=-1000.000000,Z=-500.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=2,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_117.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_117.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    },
+    {
+      "xy": [
+        1500,
+        0
+      ],
+      "hit": true,
+      "details": "(FaceIndex=-1,Time=0.500000,Distance=500.000000,Location=(X=1500.000000,Y=0.000000,Z=0.000000),ImpactPoint=(X=1500.000000,Y=0.000000,Z=0.000000),Normal=(X=0.000000,Y=-0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=-0.000000,Z=1.000000),TraceStart=(X=1500.000000,Y=0.000000,Z=500.000000),TraceEnd=(X=1500.000000,Y=0.000000,Z=-500.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    },
+    {
+      "xy": [
+        -1500,
+        0
+      ],
+      "hit": true,
+      "details": "(FaceIndex=-1,Time=0.500000,Distance=500.000000,Location=(X=-1500.000000,Y=0.000000,Z=0.000000),ImpactPoint=(X=-1500.000000,Y=0.000000,Z=0.000000),Normal=(X=-0.000000,Y=-0.000000,Z=1.000000),ImpactNormal=(X=-0.000000,Y=-0.000000,Z=1.000000),TraceStart=(X=-1500.000000,Y=0.000000,Z=500.000000),TraceEnd=(X=-1500.000000,Y=0.000000,Z=-500.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=3,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_117.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_117.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    }
+  ],
+  "boundary_probes": [
+    {
+      "angle": 0,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=2200.000000,Y=0.000000,Z=92.000000),ImpactPoint=(X=2235.000001,Y=-0.000001,Z=147.000000),Normal=(X=-1.000000,Y=0.000000,Z=0.000000),ImpactNormal=(X=-1.000000,Y=0.000000,Z=0.000000),TraceStart=(X=1800.000000,Y=0.000000,Z=92.000000),TraceEnd=(X=2600.000000,Y=0.000000,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_390.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_390.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 30,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=1905.255888,Y=1100.000000,Z=92.000000),ImpactPoint=(X=1935.566779,Y=1117.499999,Z=147.000000),Normal=(X=-0.866025,Y=-0.500000,Z=0.000000),ImpactNormal=(X=-0.866025,Y=-0.500000,Z=0.000000),TraceStart=(X=1558.845727,Y=900.000000,Z=92.000000),TraceEnd=(X=2251.666050,Y=1300.000000,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_386.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_386.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 60,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=1100.000000,Y=1905.255888,Z=92.000000),ImpactPoint=(X=1117.500016,Y=1935.566804,Z=147.000000),Normal=(X=-0.500000,Y=-0.866025,Z=0.000000),ImpactNormal=(X=-0.500000,Y=-0.866025,Z=0.000000),TraceStart=(X=900.000000,Y=1558.845727,Z=92.000000),TraceEnd=(X=1300.000000,Y=2251.666050,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_382.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_382.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 90,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=0.000000,Y=2200.000000,Z=92.000000),ImpactPoint=(X=0.000000,Y=2235.000000,Z=147.000000),Normal=(X=-0.000000,Y=-1.000000,Z=0.000000),ImpactNormal=(X=-0.000000,Y=-1.000000,Z=0.000000),TraceStart=(X=0.000000,Y=1800.000000,Z=92.000000),TraceEnd=(X=0.000000,Y=2600.000000,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_378.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_378.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 120,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=-1100.000000,Y=1905.255888,Z=92.000000),ImpactPoint=(X=-1117.500016,Y=1935.566804,Z=147.000000),Normal=(X=0.500000,Y=-0.866025,Z=0.000000),ImpactNormal=(X=0.500000,Y=-0.866025,Z=0.000000),TraceStart=(X=-900.000000,Y=1558.845727,Z=92.000000),TraceEnd=(X=-1300.000000,Y=2251.666050,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_422.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_422.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 150,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=-1905.255888,Y=1100.000000,Z=92.000000),ImpactPoint=(X=-1935.566805,Y=1117.500014,Z=147.000015),Normal=(X=0.866025,Y=-0.500000,Z=0.000000),ImpactNormal=(X=0.866025,Y=-0.500000,Z=0.000000),TraceStart=(X=-1558.845727,Y=900.000000,Z=92.000000),TraceEnd=(X=-2251.666050,Y=1300.000000,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_418.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_418.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 180,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=-2200.000000,Y=0.000000,Z=92.000000),ImpactPoint=(X=-2235.000031,Y=-0.000001,Z=147.000015),Normal=(X=1.000000,Y=0.000000,Z=0.000000),ImpactNormal=(X=1.000000,Y=0.000000,Z=0.000000),TraceStart=(X=-1800.000000,Y=0.000000,Z=92.000000),TraceEnd=(X=-2600.000000,Y=0.000000,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_414.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_414.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 210,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=-1905.255888,Y=-1100.000000,Z=92.000000),ImpactPoint=(X=-1935.566777,Y=-1117.500000,Z=147.000015),Normal=(X=0.866025,Y=0.500000,Z=0.000000),ImpactNormal=(X=0.866025,Y=0.500000,Z=0.000000),TraceStart=(X=-1558.845727,Y=-900.000000,Z=92.000000),TraceEnd=(X=-2251.666050,Y=-1300.000000,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_410.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_410.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 240,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=-1100.000000,Y=-1905.255888,Z=92.000000),ImpactPoint=(X=-1117.500000,Y=-1935.566778,Z=147.000015),Normal=(X=0.500000,Y=0.866025,Z=0.000000),ImpactNormal=(X=0.500000,Y=0.866025,Z=0.000000),TraceStart=(X=-900.000000,Y=-1558.845727,Z=92.000000),TraceEnd=(X=-1300.000000,Y=-2251.666050,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_406.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_406.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 270,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=-0.000000,Y=-2200.000000,Z=92.000000),ImpactPoint=(X=-0.000000,Y=-2235.000000,Z=147.000015),Normal=(X=0.000000,Y=1.000000,Z=0.000000),ImpactNormal=(X=0.000000,Y=1.000000,Z=0.000000),TraceStart=(X=-0.000000,Y=-1800.000000,Z=92.000000),TraceEnd=(X=-0.000000,Y=-2600.000000,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_402.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_402.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 300,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=1100.000000,Y=-1905.255888,Z=92.000000),ImpactPoint=(X=1117.500000,Y=-1935.566778,Z=147.000000),Normal=(X=-0.500000,Y=0.866025,Z=0.000000),ImpactNormal=(X=-0.500000,Y=0.866025,Z=0.000000),TraceStart=(X=900.000000,Y=-1558.845727,Z=92.000000),TraceEnd=(X=1300.000000,Y=-2251.666050,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_398.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_398.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "angle": 330,
+      "hit": {
+        "blocking": true,
+        "details": "(FaceIndex=-1,Time=0.500000,Distance=400.000000,Location=(X=1905.255888,Y=-1100.000000,Z=92.000000),ImpactPoint=(X=1935.566777,Y=-1117.500000,Z=147.000000),Normal=(X=-0.866025,Y=0.500000,Z=0.000000),ImpactNormal=(X=-0.866025,Y=0.500000,Z=0.000000),TraceStart=(X=1558.845727,Y=-900.000000,Z=92.000000),TraceEnd=(X=2251.666050,Y=-1300.000000,Z=92.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_394.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_394.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    }
+  ],
+  "interior_probes": [
+    {
+      "angle": 0,
+      "hit": {
+        "blocking": false
+      }
+    },
+    {
+      "angle": 45,
+      "hit": {
+        "blocking": false
+      }
+    },
+    {
+      "angle": 90,
+      "hit": {
+        "blocking": false
+      }
+    },
+    {
+      "angle": 135,
+      "hit": {
+        "blocking": false
+      }
+    },
+    {
+      "angle": 180,
+      "hit": {
+        "blocking": false
+      }
+    },
+    {
+      "angle": 225,
+      "hit": {
+        "blocking": false
+      }
+    },
+    {
+      "angle": 270,
+      "hit": {
+        "blocking": false
+      }
+    },
+    {
+      "angle": 315,
+      "hit": {
+        "blocking": false
+      }
+    }
+  ],
+  "crouch_passage": {
+    "standing": {
+      "blocking": true,
+      "details": "(FaceIndex=-1,Time=0.000000,Distance=0.000000,Location=(X=-6428.958968,Y=-4591.343236,Z=692.000000),ImpactPoint=(X=-6428.958970,Y=-4591.343237,Z=750.000000),Normal=(X=0.000000,Y=0.000000,Z=-1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=-1.000000),TraceStart=(X=-6428.958968,Y=-4591.343236,Z=692.000000),TraceEnd=(X=-5940.057761,Y=-4486.578692,Z=692.000000),PenetrationDepth=31.999992,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=True,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel.StaticMeshActor_621.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel.StaticMeshActor_621.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    },
+    "crouching": {
+      "blocking": false
+    }
+  },
+  "tutorial_obstacles": [
+    {
+      "label": "Tut_Trigger_jump",
+      "location": "<Struct 'Vector' (0x000002EF92CAE130) {x: -8605.820509, y: -984.303418, z: 750.000000}>"
+    },
+    {
+      "label": "Tut_Trigger_jump_End",
+      "location": "<Struct 'Vector' (0x000002EF92CAE130) {x: -6925.665979, y: -1542.127513, z: 750.000000}>"
+    }
+  ],
+  "asset_load_failures": []
+}

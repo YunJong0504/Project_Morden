@@ -1,0 +1,1258 @@
+{
+ "bundle": "bundle1_20261026",
+ "created": "2026-10-26T17:08:12+09:00",
+ "notes": "묶음 1 (10/26, 아레나 포함판 — 융님 10/26 10:0x 결정: L_Main persistent + L_Arena_Art + L_Arena_Blockout + L_Tutorial_Blockout + L_Env_Sky, L_Lookdev_Floor/L_MaterialBoard 는 제외, 아레나 바닥은 이 시점 디스크 판이고 바닥 v0.3 재질은 다음 묶음). 포함 에셋이 exclude 폴더(_Test/_Debug/_AnimProxy/Cinematics/Characters/Eval)를 참조하면 빌더가 멈춘다(fail_on_excluded_ref). 전달 조건(융님 09:5x): 왕의 검 v0.7(박성철 대검 v0.6 의 정확한 x1.5) 과 모르덴 소켓이 확정된 뒤에 보낸다. 빌더가 멈추는 조건: (1) docs/handoff/gameplay_numbers_v1.md 모르덴 소켓 행이 '확정' 아님, (2) 손 프리셋 morden_world_x1_5 값과 문서 값이 다름, (3) 검 uasset 이 FBX(왕 v07_king15, 박성철 v06_grip07)보다 오래됨 = UE 재반입 전, (4) 문서에 못 채운 {{자리표시}}. 실행 전: UE 끔, YOONG 에서 묶음 파일 커밋(MI_*Sword* 등), git lfs checkout. MPC_Ending(/Game/YOONG/Cinematics/Animatic/MPC_Ending) 한 개만 Cinematics 제외의 예외(M_Sword_V02 가 참조).",
+ "base_commits": {
+  "yoong_project": {
+   "repo": "C:/Users/ezen/Desktop/morden-battle-map/YOONG",
+   "commit": "478ffb4cea91773825251e4e6c7f7d5bdb0e29b8",
+   "dirty": false,
+   "branch": "master"
+  },
+  "work_repo": {
+   "repo": "C:\\Users\\ezen\\Desktop\\morden-battle-map\\morden-battle-map",
+   "commit": "fcf3b385499ee927e7ea17dccf97dda2fa3cf43a",
+   "dirty": true,
+   "branch": "main"
+  }
+ },
+ "uncommitted_in_bundle": {
+  "yoong_project": [],
+  "work_repo": []
+ },
+ "engine": {
+  "version": "5.7.4",
+  "changelist": 51494982,
+  "branch": "++UE5+Release-5.7",
+  "build_string": "5.7.4-51494982"
+ },
+ "plugins": {
+  "required_by_assets": {},
+  "uproject_declared": [
+   {
+    "name": "ModelingToolsEditorMode",
+    "enabled": true,
+    "target_allow": [
+     "Editor"
+    ]
+   },
+   {
+    "name": "GameplayStateTree",
+    "enabled": true,
+    "target_allow": null
+   },
+   {
+    "name": "CascadeToNiagaraConverter",
+    "enabled": true,
+    "target_allow": null
+   },
+   {
+    "name": "MovieRenderPipeline",
+    "enabled": true,
+    "target_allow": null
+   }
+  ],
+  "note": "required_by_assets 는 /Script 모듈 참조에서 역산(기본 꺼짐이면 받는 쪽 .uproject 에서 켜야 함). 비면 엔진 기본 모듈만 사용."
+ },
+ "engine_content_refs": [
+  "/Engine/BasicShapes/Cube",
+  "/Engine/BasicShapes/Cylinder",
+  "/Engine/BasicShapes/Sphere",
+  "/Engine/EditorResources/LightIcons/S_LightError",
+  "/Engine/EngineMaterials/WorldGridMaterial",
+  "/Engine/EngineResources/WhiteSquareTexture"
+ ],
+ "external_game_refs": {},
+ "requested_assets": [
+  "/Game/YOONG/Cinematics/Animatic/MPC_Ending",
+  "/Game/YOONG/Maps/L_Arena_Art",
+  "/Game/YOONG/Maps/L_Arena_Blockout",
+  "/Game/YOONG/Maps/L_Main",
+  "/Game/YOONG/Maps/L_Tutorial_Blockout",
+  "/Game/YOONG/Props/Swords/MI_PlayerSword_Blade",
+  "/Game/YOONG/Props/Swords/MI_Sword_Blade",
+  "/Game/YOONG/Props/Swords/MI_Sword_Bronze",
+  "/Game/YOONG/Props/Swords/MI_Sword_Leather",
+  "/Game/YOONG/Props/Swords/M_Sword_V02",
+  "/Game/YOONG/Props/Swords/SM_KingSword",
+  "/Game/YOONG/Props/Swords/SM_PlayerGreatsword",
+  "/Game/YOONG/Props/Swords/T_KingSword_EngraveMask_v02"
+ ],
+ "packages": [
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_B",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenA",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenA_Rubble",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenB",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenB_Rubble",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_C",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Niche",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheC",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheW",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheW_Rubble",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Niche_Rubble",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Tall",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_TallW",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_TallW_Rubble",
+  "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Tall_Rubble",
+  "/Game/YOONG/Arena/Floor/MI_Arena_Floor_v03ib2_V3c",
+  "/Game/YOONG/Arena/Floor/MI_Arena_Floor_v3d",
+  "/Game/YOONG/Arena/Floor/MI_Arena_Floor_v3f",
+  "/Game/YOONG/Arena/Floor/M_Arena_Floor_v03ib2_V3c",
+  "/Game/YOONG/Arena/Floor/M_Arena_Floor_v3d",
+  "/Game/YOONG/Arena/Floor/M_Arena_Floor_v3f",
+  "/Game/YOONG/Arena/Floor/SM_Arena_FloorSlab_NE",
+  "/Game/YOONG/Arena/Floor/SM_Arena_FloorSlab_NW",
+  "/Game/YOONG/Arena/Floor/SM_Arena_FloorSlab_SE",
+  "/Game/YOONG/Arena/Floor/SM_Arena_FloorSlab_SW",
+  "/Game/YOONG/Arena/Floor/SM_Arena_Floor_Irregular_v03ib2",
+  "/Game/YOONG/Arena/Floor/SM_Arena_Floor_Irregular_v03ib3",
+  "/Game/YOONG/Arena/Floor/SM_Arena_GraveSlab_A",
+  "/Game/YOONG/Arena/Floor/SM_Arena_GraveSlab_B",
+  "/Game/YOONG/Arena/Floor/SM_Arena_GraveSlab_C",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3_A_D",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3_A_N",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3b_C_D",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3b_C_N",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3c_B_D",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3c_B_N",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3d_A_D",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3d_B_D",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3d_C_D",
+  "/Game/YOONG/Arena/Floor/T_FloorFaceV3d_D_Array",
+  "/Game/YOONG/Arena/Floor/T_FloorSoilV3b_D",
+  "/Game/YOONG/Arena/Floor/T_FloorSoil_N",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_MausoleumStairs",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Bar_Broken",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body_Broken",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body_Rubble",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Buttress",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Buttress_Broken",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Back",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Floor",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Side_E",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Side_W",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Debris_Door",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf_W",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf_W_Top",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Facade",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank_Broken",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank_Rubble",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Portal",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Portal_Rubble",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_RoofCollapsed",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Rubble_E",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Rubble_In",
+  "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Spire",
+  "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Large",
+  "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Large_M",
+  "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_A",
+  "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_B",
+  "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_Fallen",
+  "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_Headless",
+  "/Game/YOONG/Arena/Statues/T_Statue_1940128_D",
+  "/Game/YOONG/Arena/Statues/T_Statue_1940128_N",
+  "/Game/YOONG/Arena/Statues/T_Statue_1940128_ORM",
+  "/Game/YOONG/Arena/Statues/T_Statue_195866_D",
+  "/Game/YOONG/Arena/Statues/T_Statue_195866_N",
+  "/Game/YOONG/Arena/Statues/T_Statue_195866_ORM",
+  "/Game/YOONG/Arena/SwordStand/SM_Arena_Chain_Broken",
+  "/Game/YOONG/Arena/SwordStand/SM_Arena_SwordStand_Empty",
+  "/Game/YOONG/Arena/Tomb/SM_Arena_Tomb",
+  "/Game/YOONG/Arena/Tomb/SM_Arena_TombLid_Coped",
+  "/Game/YOONG/Cinematics/Animatic/MPC_Ending",
+  "/Game/YOONG/Env/Sky/MI_Env_SkySphere",
+  "/Game/YOONG/Env/Sky/M_Env_SkySphere",
+  "/Game/YOONG/Env/Sky/T_Env_Sky_kloppenheim_01",
+  "/Game/YOONG/Env/Sky/v3/T_Env_Sky_kloppenheim_01_v3B_sky_zen05",
+  "/Game/YOONG/Env/Sky/v3/T_Env_Sky_kloppenheim_01_v3K7n_sphere",
+  "/Game/YOONG/Kit/Materials/MI_Decal_Rust_1",
+  "/Game/YOONG/Kit/Materials/MI_Decal_Rust_2",
+  "/Game/YOONG/Kit/Materials/MI_Decal_Rust_3",
+  "/Game/YOONG/Kit/Materials/MI_Decal_Rust_5",
+  "/Game/YOONG/Kit/Materials/MI_Kit_Iron_Wrought",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_Arcade",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_Chamber",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeLowerE",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeLowerW",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeUpper",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_PortalE",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_PortalW",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Curb",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Stairs",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1940",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1958",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1958_Large",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneB_GraveSlab",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneB_Purbeck",
+  "/Game/YOONG/Kit/Materials/MI_Kit_StoneC_Floor",
+  "/Game/YOONG/Kit/Materials/MI_Kit_Wax_Candle",
+  "/Game/YOONG/Kit/Materials/MI_Kit_Wood_Door",
+  "/Game/YOONG/Kit/Materials/M_Decal_RustStreak",
+  "/Game/YOONG/Kit/Materials/M_Kit_Metal",
+  "/Game/YOONG/Kit/Materials/M_Kit_Stone",
+  "/Game/YOONG/Kit/Materials/M_Kit_Wax",
+  "/Game/YOONG/Kit/Textures/T_Arena_FloorMask",
+  "/Game/YOONG/Kit/Textures/T_Kit_DetailN_Stone",
+  "/Game/YOONG/Kit/Textures/T_Kit_Iron_D",
+  "/Game/YOONG/Kit/Textures/T_Kit_Iron_N",
+  "/Game/YOONG/Kit/Textures/T_Kit_Iron_ORM",
+  "/Game/YOONG/Kit/Textures/T_Kit_Lichen_D",
+  "/Game/YOONG/Kit/Textures/T_Kit_MacroNoise",
+  "/Game/YOONG/Kit/Textures/T_Kit_StoneA_D",
+  "/Game/YOONG/Kit/Textures/T_Kit_StoneA_N",
+  "/Game/YOONG/Kit/Textures/T_Kit_StoneA_ORM",
+  "/Game/YOONG/Kit/Textures/T_Kit_Wood_D",
+  "/Game/YOONG/Kit/Textures/T_Kit_Wood_N",
+  "/Game/YOONG/Kit/Textures/T_Kit_Wood_ORM",
+  "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_D",
+  "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_N",
+  "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_ORM",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_1",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_2",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_3",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_5",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_D",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_N",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_ORM",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_D",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_N",
+  "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_ORM",
+  "/Game/YOONG/Maps/L_Arena_Art",
+  "/Game/YOONG/Maps/L_Arena_Blockout",
+  "/Game/YOONG/Maps/L_Env_Sky",
+  "/Game/YOONG/Maps/L_Main",
+  "/Game/YOONG/Maps/L_Tutorial_Blockout",
+  "/Game/YOONG/Props/Swords/MI_PlayerSword_Blade",
+  "/Game/YOONG/Props/Swords/MI_Sword_Blade",
+  "/Game/YOONG/Props/Swords/MI_Sword_Bronze",
+  "/Game/YOONG/Props/Swords/MI_Sword_Leather",
+  "/Game/YOONG/Props/Swords/M_Sword_V02",
+  "/Game/YOONG/Props/Swords/SM_KingSword",
+  "/Game/YOONG/Props/Swords/SM_PlayerGreatsword",
+  "/Game/YOONG/Props/Swords/T_KingSword_EngraveMask_v02"
+ ],
+ "excluded_by_rule": {},
+ "totals": {
+  "files": 167,
+  "bytes": 825681662
+ },
+ "files": [
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay.uasset",
+   "kind": "asset",
+   "size": 9148634,
+   "sha256": "529e6a4768dd398b1c7423a83e1b248433cf03e16255a4ad36dbb30d8f714078"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_B.uasset",
+   "kind": "asset",
+   "size": 8837650,
+   "sha256": "69f143209f92a6cc5b00324833a2501e2a0f6235602127228f22bdec3b93ced9"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenA.uasset",
+   "kind": "asset",
+   "size": 6582554,
+   "sha256": "91034a9ddac8b719e436ad62d521abfeb8b021316b9e447d00e9e582a180733e"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenA_Rubble.uasset",
+   "kind": "asset",
+   "size": 873187,
+   "sha256": "101f061157ce87770cdebf90ef546dd27752e75915c02bd19a04bc4ddd5d0e1f"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenB.uasset",
+   "kind": "asset",
+   "size": 5770393,
+   "sha256": "81fd1eb411e2bc77286f5fa240c3a7dff20c228f6425329aff42e320a877788a"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenB_Rubble.uasset",
+   "kind": "asset",
+   "size": 1016209,
+   "sha256": "f4d4220219e1371e08c352517876eefcae4fd5171b45890ee1fae9421f26147b"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_C.uasset",
+   "kind": "asset",
+   "size": 8904920,
+   "sha256": "1688286d5dedd6d90ac9c759bccbe023f9f22e4168d9b75171bc328e7f33a049"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Niche.uasset",
+   "kind": "asset",
+   "size": 9369439,
+   "sha256": "4a5f47c2e467ff5a46a4cab019b1d8d27c4b801dc4e42135ac92eab2a2fbb0a1"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheC.uasset",
+   "kind": "asset",
+   "size": 8768137,
+   "sha256": "5a989d2cd0fb887178fe496a4f3ffc08ed56f23663642c6da0741c316fc6e798"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheW.uasset",
+   "kind": "asset",
+   "size": 9096206,
+   "sha256": "90e399af502c86828e1cfbf3ea12f3bff98d7f7eb0666b3d9dfeff3f57467584"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheW_Rubble.uasset",
+   "kind": "asset",
+   "size": 305776,
+   "sha256": "ad14033ae3ab96366c0c3525aa26a8c4cfd2273573145a3e254ea901658e8dd1"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Niche_Rubble.uasset",
+   "kind": "asset",
+   "size": 318218,
+   "sha256": "50c41d2ecc3b3e4ddd3d3f3d9f9e3ae263a242eff7c118788ce55905dcfa8e8a"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Tall.uasset",
+   "kind": "asset",
+   "size": 10176901,
+   "sha256": "b8a8730b43d5631fe95cde9131b36e63c4b2d874aec9b46d0ac9344b28903d5f"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_TallW.uasset",
+   "kind": "asset",
+   "size": 9953199,
+   "sha256": "2407743389a723f7eb725ba6b91d47ebe165b0be40e5c2d7256ba4b506a65b37"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_TallW_Rubble.uasset",
+   "kind": "asset",
+   "size": 331655,
+   "sha256": "08f7d0e7cc05b4c216be0e15e3f63e54bc41149b6b46e9e21b12cd778256e810"
+  },
+  {
+   "path": "Content/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Tall_Rubble.uasset",
+   "kind": "asset",
+   "size": 374659,
+   "sha256": "29e367828ee6756aaaf4a74b4ec3a084b53132c05b6d45404fd93e6209f8388a"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/MI_Arena_Floor_v03ib2_V3c.uasset",
+   "kind": "asset",
+   "size": 16746,
+   "sha256": "b1447a9339ea7e762c7436b52cae28394839d484421427e3144955c0d3951254"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/MI_Arena_Floor_v3d.uasset",
+   "kind": "asset",
+   "size": 15422,
+   "sha256": "63b71d352c78a54f1c5c4ec774c4a400f7d5c5a8b54059aaca373525adc57ab6"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/MI_Arena_Floor_v3f.uasset",
+   "kind": "asset",
+   "size": 15027,
+   "sha256": "17383ee836d8c1482814ccdfd0fdd2875e29561bb0ef34a67dd0656d58ad84d1"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/M_Arena_Floor_v03ib2_V3c.uasset",
+   "kind": "asset",
+   "size": 75175,
+   "sha256": "a91c9c901674ec1444f5c112de7e3b8fedf12c2336ab74d6769c0bc88fbf48f9"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/M_Arena_Floor_v3d.uasset",
+   "kind": "asset",
+   "size": 79016,
+   "sha256": "63c97029cc7d3b02713f0c9916ff4117897e1338328794458e7927bd08b4b6d2"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/M_Arena_Floor_v3f.uasset",
+   "kind": "asset",
+   "size": 78996,
+   "sha256": "b5b03c8f101022d243d59476acdb5db3c7b26a7f38836e2029126b101d5c1b89"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_FloorSlab_NE.uasset",
+   "kind": "asset",
+   "size": 282099,
+   "sha256": "f79a919d8492ea1729392f2996f8845fe21d33258c3f61a6b6bf88aba332b2ce"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_FloorSlab_NW.uasset",
+   "kind": "asset",
+   "size": 289577,
+   "sha256": "9703df121e0c445b5cdbe90968c5ee33429547994d1f5e339442f7d71efb11b8"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_FloorSlab_SE.uasset",
+   "kind": "asset",
+   "size": 321389,
+   "sha256": "cfbd156f9afedc0e3282f3cabf5cc74b26e3d811ae641066b135f82daaaa9378"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_FloorSlab_SW.uasset",
+   "kind": "asset",
+   "size": 310506,
+   "sha256": "96f8b5de12420d150a0fbdf3b6c98ced03b1c86bd5d244838d00597b324eb7b0"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_Floor_Irregular_v03ib2.uasset",
+   "kind": "asset",
+   "size": 7529226,
+   "sha256": "f12bbd0253b7c6d44b3335b1e3004fdb0f9a1e8e00fa528f82d883be2608e9e7"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_Floor_Irregular_v03ib3.uasset",
+   "kind": "asset",
+   "size": 7601399,
+   "sha256": "e500efe442bcce7256243d8c5fe8b840aa7c638b6cc76c4ec1fd2bccc62c1185"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_GraveSlab_A.uasset",
+   "kind": "asset",
+   "size": 140110,
+   "sha256": "8d341d998233f6bdbb622b8b9df4c666b457cdebf97b1f21d08bb6fcb086f4c6"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_GraveSlab_B.uasset",
+   "kind": "asset",
+   "size": 137590,
+   "sha256": "5e2efacda0544656fcfa40facf7ebc0d48159a8ac9bb9302050f6fa54054228c"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/SM_Arena_GraveSlab_C.uasset",
+   "kind": "asset",
+   "size": 165651,
+   "sha256": "94380fd77fa4012c77626c3924814e7b391e128b22707bfc8b66de3f9733fc5a"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3_A_D.uasset",
+   "kind": "asset",
+   "size": 4123780,
+   "sha256": "05ddaa7c62894bf00e57fe0d545bb797e3ed55b8ad07945cc0f11a9bae2e7064"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3_A_N.uasset",
+   "kind": "asset",
+   "size": 1840706,
+   "sha256": "f1c84340a23d007bbd3e58fa839fa91971cb6b49c0a32e09e352be14df2deefc"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3b_C_D.uasset",
+   "kind": "asset",
+   "size": 8195047,
+   "sha256": "41e71013fa831eaf20e5b6b95b39dfd9ad57671bf9ff69a1976bdb4065c3f307"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3b_C_N.uasset",
+   "kind": "asset",
+   "size": 4887475,
+   "sha256": "58b34822071ec6032b06bbf96bbbb7b5de4fc06b33a271c7e9ea214a02137d85"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3c_B_D.uasset",
+   "kind": "asset",
+   "size": 8383806,
+   "sha256": "f7e905c2528e9a86d902acd7ffe5cab0e995f611f41c32da5fec331b06b932c6"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3c_B_N.uasset",
+   "kind": "asset",
+   "size": 5606890,
+   "sha256": "59786da24276bf1255fcfed16e2635d6cdab514b1076346f6a7639cfebc48c01"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3d_A_D.uasset",
+   "kind": "asset",
+   "size": 4123616,
+   "sha256": "2a4fd1918e5e52c3e2239839a96cc6bbd9eeb4f5376377f974896634d7706823"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3d_B_D.uasset",
+   "kind": "asset",
+   "size": 8319731,
+   "sha256": "043fea4e5ede8b2bf6f6f61e89e652f29effe0447f4b5fe71609fc1d474d3e08"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3d_C_D.uasset",
+   "kind": "asset",
+   "size": 8389247,
+   "sha256": "5b09082d1ab3e053c2f038ea93fe4f93668a9b6cefe5ba83aef6ab2190ac9d60"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorFaceV3d_D_Array.uasset",
+   "kind": "asset",
+   "size": 20780538,
+   "sha256": "f6f7d5b27b9d7933f46ec7b084f1b43b0406970c08f58682e2460950596e3932"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorSoilV3b_D.uasset",
+   "kind": "asset",
+   "size": 9187935,
+   "sha256": "a875b96af1ee0602dfb45f176e847736a4409ef2b3cffe70e363d398c062dbaf"
+  },
+  {
+   "path": "Content/YOONG/Arena/Floor/T_FloorSoil_N.uasset",
+   "kind": "asset",
+   "size": 4278695,
+   "sha256": "2e83772ca11e6abdbfd8f2119ec014ff76f6d86dcbc16019c01386975f66d99a"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_MausoleumStairs.uasset",
+   "kind": "asset",
+   "size": 2047730,
+   "sha256": "0b70ed1184662be86cdd8dcb3fc27fae249b0bfe7eb8168c9e7b08b5566a652f"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Bar_Broken.uasset",
+   "kind": "asset",
+   "size": 223058,
+   "sha256": "054cbf926d36a4050e42a63a3f3a09f167e311e6e1bc8823316983f8f2ce1f1e"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body.uasset",
+   "kind": "asset",
+   "size": 1413060,
+   "sha256": "727beb862f1ffcd232758a4d1ded94af9f42674819817a4527270954b769aed1"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body_Broken.uasset",
+   "kind": "asset",
+   "size": 1406940,
+   "sha256": "b9cb29c1954d132d734ffa1dba8511c32eaa07fedf8513f61361cad547b0f67e"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body_Rubble.uasset",
+   "kind": "asset",
+   "size": 494823,
+   "sha256": "502118ee6c269a5e4a9413e401253dcd7cafe24733cc5814e389fe59960e9d8f"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Buttress.uasset",
+   "kind": "asset",
+   "size": 2210147,
+   "sha256": "6e10b8a72b05cb1457c7d5862c6207c03b462aaf060c00b54010bd70387ee376"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Buttress_Broken.uasset",
+   "kind": "asset",
+   "size": 1309049,
+   "sha256": "9f8bfa2f1fe3f61154f2093bbf3e42785f70c66d8c3ebbd4df1a7898a63d933d"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber.uasset",
+   "kind": "asset",
+   "size": 8887053,
+   "sha256": "e3a57523a6eae466eefba835d3265a6d19cdae7238a1fcd2903091d72a7d0315"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Back.uasset",
+   "kind": "asset",
+   "size": 4871948,
+   "sha256": "830c9429694bf7de354daf779c3e0a66f20db82028e299c4a80f12692be4350c"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Floor.uasset",
+   "kind": "asset",
+   "size": 621007,
+   "sha256": "6631b61d2b8f196e569ab39a43e67a897666d932e30a628429b2b44f9d9191a1"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Side_E.uasset",
+   "kind": "asset",
+   "size": 1932608,
+   "sha256": "89786fddac7fb10e63dc27f09df121584b482fd83b0b7620c2a5c8e09bccd3f7"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Side_W.uasset",
+   "kind": "asset",
+   "size": 1906405,
+   "sha256": "de4d9e4c0c36b2bb6f275d8947c61fc3bfd7a2951a1ca8ddf53469c551447cc3"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Debris_Door.uasset",
+   "kind": "asset",
+   "size": 374483,
+   "sha256": "c7268cbb7a57ae0c580e154f493f40a95f41b4dd2f9a12b81233069f85eee00c"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf.uasset",
+   "kind": "asset",
+   "size": 1709796,
+   "sha256": "d6b88c14bc5c2ad385b0c87bcb061dde7b3610f075837381b7fea27b171319d7"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf_W.uasset",
+   "kind": "asset",
+   "size": 1465461,
+   "sha256": "bb9b59b72ef5383508737600d8210530bb68ce749abdf93f95a765afc643f1ba"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf_W_Top.uasset",
+   "kind": "asset",
+   "size": 741932,
+   "sha256": "f2d58847d725f0dab8fccf3566736273aa3fec18c4d6e7822f41dc24eb1f693b"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Facade.uasset",
+   "kind": "asset",
+   "size": 12640328,
+   "sha256": "bac63ad98972673eb52d4615afcef4939594f711608723d30bcab822e73ad7cb"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank.uasset",
+   "kind": "asset",
+   "size": 2322671,
+   "sha256": "89f81aea1c56c31921054fdf2cc60e4cdbec85f653cf0029f840b2126870450e"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank_Broken.uasset",
+   "kind": "asset",
+   "size": 1264890,
+   "sha256": "e89b0071c4474a651e64ed79cfc5c515128186e0369dda94ea69fedc8e0068ac"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank_Rubble.uasset",
+   "kind": "asset",
+   "size": 331314,
+   "sha256": "a34f2a897d7d1cb0b1c5a58e0cc3d9b455580774a9d0ca6914ac024032e67828"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Portal.uasset",
+   "kind": "asset",
+   "size": 5727833,
+   "sha256": "061547dffdc5fb9e69208b6c887f5d78bb57a94fc3e6cf0f19a469471945a3ba"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Portal_Rubble.uasset",
+   "kind": "asset",
+   "size": 1252931,
+   "sha256": "e027e6ba01db4911d086466372c7573945861ccc8ecb94122b95799bd784cf0e"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_RoofCollapsed.uasset",
+   "kind": "asset",
+   "size": 113434,
+   "sha256": "c4312d9b79c9cb91026953c9592773fe9f69f857548087890e5915a0ac38d2e4"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Rubble_E.uasset",
+   "kind": "asset",
+   "size": 1668658,
+   "sha256": "b288383a44bac37ef17e1b196797b9269d5c09a9b04d40905f51a5eff6a1e57c"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Rubble_In.uasset",
+   "kind": "asset",
+   "size": 545144,
+   "sha256": "8a3bf070c2204435a11f2affbf80f99d058e86bef91599d34bbb19d5b5ff0292"
+  },
+  {
+   "path": "Content/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Spire.uasset",
+   "kind": "asset",
+   "size": 3031229,
+   "sha256": "f39baefc22f617b3795f3409acfe29c99a5574dfccd66640511a5aef071e3fd6"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Large.uasset",
+   "kind": "asset",
+   "size": 6687126,
+   "sha256": "d6cdf7f2f1212ba95d734ea86cb6b0d746b77b9ce306344c2ef0777dbbd18223"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Large_M.uasset",
+   "kind": "asset",
+   "size": 6691967,
+   "sha256": "c09efcf83b1d1c55286b8f949cdc8864bee4a2bd316964ef6ddb97825abbfae9"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_A.uasset",
+   "kind": "asset",
+   "size": 3167787,
+   "sha256": "8f763ef4348c396569dd87b442b3ff1762f2fc546e98a66df7b8a05e8b8b12d9"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_B.uasset",
+   "kind": "asset",
+   "size": 4163159,
+   "sha256": "96ef0d1b8bae395a3afe60a39a26ccc17b645293993df8bcb2091a5927b79c07"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_Fallen.uasset",
+   "kind": "asset",
+   "size": 3992409,
+   "sha256": "3350eac1d43a26b3d96149550bd222809d069e0cc444dc7c8b03c2acfb7ba4d4"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_Headless.uasset",
+   "kind": "asset",
+   "size": 3090686,
+   "sha256": "88808fa242d2bf380a844865acaa19d7b5ef4f32f8ad544511a7a0239eeeefc3"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_1940128_D.uasset",
+   "kind": "asset",
+   "size": 15379303,
+   "sha256": "8600328a71a4976cb71ce537d3b2a23165caf834862e1d6aeb2ccd7a9180a60e"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_1940128_N.uasset",
+   "kind": "asset",
+   "size": 21521393,
+   "sha256": "5898298b2de03d5122de210b31b394875dfca1c6ad367cc623e1296e0351eeb0"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_1940128_ORM.uasset",
+   "kind": "asset",
+   "size": 10020744,
+   "sha256": "b452fb0fbab360b6706b3d40aad0ad37d83e27c63443c6ef073e9b65396b8a68"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_195866_D.uasset",
+   "kind": "asset",
+   "size": 15911226,
+   "sha256": "f6038cb295eceda40770a3f18b8cd7d9364aeda7444c5a3ffeee0a00e9e24139"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_195866_N.uasset",
+   "kind": "asset",
+   "size": 21161674,
+   "sha256": "6c6f9077e3a486075e77e532b5a86eea7028a17ee2f3b3e9148fbe0fa5c50ee7"
+  },
+  {
+   "path": "Content/YOONG/Arena/Statues/T_Statue_195866_ORM.uasset",
+   "kind": "asset",
+   "size": 10191764,
+   "sha256": "1ca77c7a7e8dea67f6f2d48549e8a3c443060049ed67b476168f7f15b5faa30c"
+  },
+  {
+   "path": "Content/YOONG/Arena/SwordStand/SM_Arena_Chain_Broken.uasset",
+   "kind": "asset",
+   "size": 424726,
+   "sha256": "971fd27961c48456b371fbff04a177122279a686b52336f611025aee761117b7"
+  },
+  {
+   "path": "Content/YOONG/Arena/SwordStand/SM_Arena_SwordStand_Empty.uasset",
+   "kind": "asset",
+   "size": 5013938,
+   "sha256": "4ce217af8173e3d4a03a0935bc43ec9a34fce1049b71d3a8d2f1fb836ba1eb40"
+  },
+  {
+   "path": "Content/YOONG/Arena/Tomb/SM_Arena_Tomb.uasset",
+   "kind": "asset",
+   "size": 6994379,
+   "sha256": "f5e9306e3f243539c252e96d0a508063c1e77b6fc36707b89fb8880af2310efe"
+  },
+  {
+   "path": "Content/YOONG/Arena/Tomb/SM_Arena_TombLid_Coped.uasset",
+   "kind": "asset",
+   "size": 3645675,
+   "sha256": "ac7694b9f2ac815523f6734b8372fb92fce86a1eeeac7da41c94f21b558fb585"
+  },
+  {
+   "path": "Content/YOONG/Cinematics/Animatic/MPC_Ending.uasset",
+   "kind": "asset",
+   "size": 2112,
+   "sha256": "b13f24ed612e24bc65a7ae6ed0a99c90b5bb3c41b3d245463cea991002125a0d"
+  },
+  {
+   "path": "Content/YOONG/Env/Sky/MI_Env_SkySphere.uasset",
+   "kind": "asset",
+   "size": 9844,
+   "sha256": "eb0b208fb5b6722bf078ae320f79136c305ea253007fd18224a63f755db5d4ef"
+  },
+  {
+   "path": "Content/YOONG/Env/Sky/M_Env_SkySphere.uasset",
+   "kind": "asset",
+   "size": 27900,
+   "sha256": "06a13498231e7b72679b7ee96faa9abfb3f1747a0c89c53f72e83f04ecdd7631"
+  },
+  {
+   "path": "Content/YOONG/Env/Sky/T_Env_Sky_kloppenheim_01.uasset",
+   "kind": "asset",
+   "size": 22763313,
+   "sha256": "11cd56c96f57a9802493988b5cd2494389abfda423b71dbe1fe7dfe761803afc"
+  },
+  {
+   "path": "Content/YOONG/Env/Sky/v3/T_Env_Sky_kloppenheim_01_v3B_sky_zen05.uasset",
+   "kind": "asset",
+   "size": 6220389,
+   "sha256": "11fd5296783884a06084ebccae36272ede215c570ae3da4c2eabba41140d593e"
+  },
+  {
+   "path": "Content/YOONG/Env/Sky/v3/T_Env_Sky_kloppenheim_01_v3K7n_sphere.uasset",
+   "kind": "asset",
+   "size": 6453229,
+   "sha256": "1879dc5422e0b99cbc90eccd81c2872d9a0d45a84d02831640edc118fa69cd87"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Decal_Rust_1.uasset",
+   "kind": "asset",
+   "size": 13344,
+   "sha256": "07f303e561d12c8cd9f9e4fc0a4f9f56a0a118c3c0ea4390b71334e51db0051d"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Decal_Rust_2.uasset",
+   "kind": "asset",
+   "size": 13638,
+   "sha256": "0c900304eab63fedaf933ef2d6b1f13ceb8ca94120fe074d00d5d448e5a49c85"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Decal_Rust_3.uasset",
+   "kind": "asset",
+   "size": 12619,
+   "sha256": "b85d21c0f86179626e98f1280c75bce20e14a4a31925f52a8c574a694173106a"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Decal_Rust_5.uasset",
+   "kind": "asset",
+   "size": 12298,
+   "sha256": "f879c1dac0b18f86f724ee594417f3c4651761d8b03fcf4fecfec3868f7e5696"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_Iron_Wrought.uasset",
+   "kind": "asset",
+   "size": 13597,
+   "sha256": "d1506fe74780a8ea2e5e32c66bba7b706b08ed41ea6e54c6f2e58798815d4153"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar.uasset",
+   "kind": "asset",
+   "size": 23455,
+   "sha256": "f102fc5c9c42514a6cd361201aa0b920062372f8610de10e5b373941548da255"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_Arcade.uasset",
+   "kind": "asset",
+   "size": 10985,
+   "sha256": "db26e9d39a7e75dc27d67577ca5afb10fca5acdf8372dba8b3b37fb55456623e"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_Chamber.uasset",
+   "kind": "asset",
+   "size": 9806,
+   "sha256": "312b4814701e2a6a2a34b37366ee514a7e73cd54dd6653af3a84257b18bcce22"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeLowerE.uasset",
+   "kind": "asset",
+   "size": 12566,
+   "sha256": "34f017a8a2f15be0cbeda02affd43310c53d0bfa6587d585d02d224172d51f74"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeLowerW.uasset",
+   "kind": "asset",
+   "size": 14900,
+   "sha256": "078e870e00d4434df6245ee35eab02c0a184b4f0bd4c0f29bdb1d33f5050c8f7"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeUpper.uasset",
+   "kind": "asset",
+   "size": 12560,
+   "sha256": "e8da53cc053bff82375255d187b300d0b3bb6941bdb26e6720b15896984249ff"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_PortalE.uasset",
+   "kind": "asset",
+   "size": 12512,
+   "sha256": "e9e4d525200cea32ba901938eff5708da841d241ef92efab022778066faae616"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_PortalW.uasset",
+   "kind": "asset",
+   "size": 12504,
+   "sha256": "59ca17f92b39fc9f4e184ea1d5ed45206f7be3e43e0a7e9dcbc0dbe6dab57768"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Curb.uasset",
+   "kind": "asset",
+   "size": 22583,
+   "sha256": "652e50da253a5b848fc44962a7a33cd27b4a2094d78653fa02f1eac0225991a8"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Stairs.uasset",
+   "kind": "asset",
+   "size": 47390,
+   "sha256": "5045db8414f909953de5fcc74e33e75482754f31ea35d81a04df29f272b244cf"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1940.uasset",
+   "kind": "asset",
+   "size": 23085,
+   "sha256": "b7b3b1f09504f2fbd6378ce068085efb730784ccffb3e3715cac98e6c7a8f61c"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1958.uasset",
+   "kind": "asset",
+   "size": 23159,
+   "sha256": "8c191a54315606148d467fb5e362076e73c2302b393f0dc512be5042dca52253"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1958_Large.uasset",
+   "kind": "asset",
+   "size": 15890,
+   "sha256": "2d2a3bfdb82b75db54988feca79f590579a30b0475acd29e291ac173c82a8fa0"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneB_GraveSlab.uasset",
+   "kind": "asset",
+   "size": 26126,
+   "sha256": "40b0d94e0a3d185f9654e86cf9c5c388e08b07960288e21ed29507ab3cc040d9"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneB_Purbeck.uasset",
+   "kind": "asset",
+   "size": 26881,
+   "sha256": "0ae20b06843d5833ee4bfb6f35320383e7b9e2654cc93d9c2859c0f6e1f1fd0a"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_StoneC_Floor.uasset",
+   "kind": "asset",
+   "size": 39993,
+   "sha256": "31b549dd1239fd6343c86a3173f1808acd4cf3a32c23f4a4ecf313b7727df2b9"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_Wax_Candle.uasset",
+   "kind": "asset",
+   "size": 12273,
+   "sha256": "f97d02180bd05f933cfe377f09aa3418555082ce27df25803bf5b892609f9026"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/MI_Kit_Wood_Door.uasset",
+   "kind": "asset",
+   "size": 17822,
+   "sha256": "a0a597374216b5c30965e21c07646b6aa9ddcdfaf10524c275a92bad7ac1f947"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/M_Decal_RustStreak.uasset",
+   "kind": "asset",
+   "size": 90274,
+   "sha256": "c4fd9c66729fe265f409b775779461bf115799977cd3ad83dfbb5b412b53f304"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/M_Kit_Metal.uasset",
+   "kind": "asset",
+   "size": 36799,
+   "sha256": "884bd4a18f43d26b43b98441c8edc63c3c8193f23f79daeeabf9785607d7f47f"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/M_Kit_Stone.uasset",
+   "kind": "asset",
+   "size": 441376,
+   "sha256": "4c010b8023cb285345fca36ddedd9c90c86edff77e90af9aba61de128d8bf08a"
+  },
+  {
+   "path": "Content/YOONG/Kit/Materials/M_Kit_Wax.uasset",
+   "kind": "asset",
+   "size": 27107,
+   "sha256": "93b55e4a53f86f3d5ff539e22470d80aed2adeaa5c5608b31523c9a8b335e903"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Arena_FloorMask.uasset",
+   "kind": "asset",
+   "size": 484570,
+   "sha256": "8069da65c217241f2d24ad5df18c7e4748aa85128f6a023332899419ebdfa52d"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_DetailN_Stone.uasset",
+   "kind": "asset",
+   "size": 925442,
+   "sha256": "1a74940b1ea484c2d2b39d88a1315756e63eb257f7a8cd7e608aa9a2faff8b50"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Iron_D.uasset",
+   "kind": "asset",
+   "size": 5075112,
+   "sha256": "a999a077588831ec840b7375ca9fd4991df108c856fbd6d7fa3c3888f8169454"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Iron_N.uasset",
+   "kind": "asset",
+   "size": 9946675,
+   "sha256": "df03dec2a9a3e68021c43be65ff6b2ea22b8362efbac7329c41e89936ea56e18"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Iron_ORM.uasset",
+   "kind": "asset",
+   "size": 4409382,
+   "sha256": "8dfb224bf07c62d26e778a234fd8bbf6ca9a96c27e2b9ff499e3e750876f17df"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Lichen_D.uasset",
+   "kind": "asset",
+   "size": 1224890,
+   "sha256": "df73309f62bb35e1ce58951b8994907e8680d503e06303215038621c4a8bb22f"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_MacroNoise.uasset",
+   "kind": "asset",
+   "size": 1188354,
+   "sha256": "505f5a3fc3701fbe7f7ab5e578b2df806b607d89341fd2ce27f08e1b72a416a1"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_StoneA_D.uasset",
+   "kind": "asset",
+   "size": 20167754,
+   "sha256": "0ae4daca23b495e765cd9577ef329bbf5cdf3457f2cad283bc5a525e611ba694"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_StoneA_N.uasset",
+   "kind": "asset",
+   "size": 13042288,
+   "sha256": "0c35e68f30d4a3ad8b1feb781b10802495148eb38a99f51ac5c372944895106e"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_StoneA_ORM.uasset",
+   "kind": "asset",
+   "size": 12682415,
+   "sha256": "2fb030f39898d69aa326869988dd6becfbdf906f3a27fb112f4a0e97746e237a"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Wood_D.uasset",
+   "kind": "asset",
+   "size": 9172698,
+   "sha256": "9d9f8aa564e7cc545d86a0ef47d34badaf4ebbd3b22694089973cca5aa7dbd41"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Wood_N.uasset",
+   "kind": "asset",
+   "size": 14768799,
+   "sha256": "5821923257fa248095b495cbc5e1e5aa4667b7f4c8bf9b28bfefb64c257a8fe3"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/T_Kit_Wood_ORM.uasset",
+   "kind": "asset",
+   "size": 10229892,
+   "sha256": "37e9b15bf8e37e2313851fc470cfec9615d688bd655d91a6bea76ab0a5674409"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_D.uasset",
+   "kind": "asset",
+   "size": 28778903,
+   "sha256": "9d70c97dae08a95d1e2d963c8a296c5faaf9663e8307b8cba8c40d523487a4cd"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_N.uasset",
+   "kind": "asset",
+   "size": 51471441,
+   "sha256": "35ca52b628b8734ade22d8c99522998e86be5ed29881d0164dd2081fe8ad4de6"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_ORM.uasset",
+   "kind": "asset",
+   "size": 25876160,
+   "sha256": "034e6bbf503836eceac736adad1bd7dbb5721065dac994ec474cba8b62f43804"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_1.uasset",
+   "kind": "asset",
+   "size": 28223,
+   "sha256": "ccb37fbe1e1960ddf3d978c493b6f791e4a95a86a0b89e0c8b5168f749315f49"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_2.uasset",
+   "kind": "asset",
+   "size": 51221,
+   "sha256": "176267c2034f180d65b9fca2535525f4688d8763d3d77602de41a3c5ef835415"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_3.uasset",
+   "kind": "asset",
+   "size": 79621,
+   "sha256": "628df165879c6309589a8ad933820bc4f2d8035fc4f0e8bb230f4f43316b9bbe"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_5.uasset",
+   "kind": "asset",
+   "size": 31636,
+   "sha256": "293f687c1aaed457fb624c6a88c7288b9ae28d07c759a1fe41a9a81cd61ed541"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_D.uasset",
+   "kind": "asset",
+   "size": 22136963,
+   "sha256": "4294366429974036d8f2295520aadfec765b716c60edccc42c4d1835e487a35f"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_N.uasset",
+   "kind": "asset",
+   "size": 39471680,
+   "sha256": "1c13e78fa06fb04540a711c677a4a640609c020f92e9e8ea36349d9f779a4157"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_ORM.uasset",
+   "kind": "asset",
+   "size": 25054789,
+   "sha256": "57eb986e3e9c16c335b759127a3b577d4bca2f3a13eeccac3768982070c1b0c0"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_D.uasset",
+   "kind": "asset",
+   "size": 24691858,
+   "sha256": "3dd295603b71ecc0d6511a70beba8f17ef684eb8917496a9e1a0ec4386ce16eb"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_N.uasset",
+   "kind": "asset",
+   "size": 41146686,
+   "sha256": "ec124895b6199f7bc065f6fbaf474380f641fe482fe3a7bb12daac00c417d0db"
+  },
+  {
+   "path": "Content/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_ORM.uasset",
+   "kind": "asset",
+   "size": 27684245,
+   "sha256": "5f9d6bfb49534d9f5c6d6cfd27fcb6e8950a8a46b77e83fbc4b780385d959f35"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Arena_Art.umap",
+   "kind": "asset",
+   "size": 678260,
+   "sha256": "4ab9fe0cca816c4475a9a56d87ec90df11f5080aaa13ed3e7a72ab245a864b9f"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Arena_Blockout.umap",
+   "kind": "asset",
+   "size": 18052,
+   "sha256": "314d4cb53ff7202a9329385b4a4869ad8350ed76b6405edf33d700815b6928a1"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Env_Sky.umap",
+   "kind": "asset",
+   "size": 2589136,
+   "sha256": "e9354f6377b3cc8a057c8a14116508613a1ee1f89543ef16d8b50e7b22b95c49"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Main.umap",
+   "kind": "asset",
+   "size": 24710,
+   "sha256": "273c2351f8529cb91b1e7d277e646d8cc42a715ffac74a840db9b4a86ffffcea"
+  },
+  {
+   "path": "Content/YOONG/Maps/L_Tutorial_Blockout.umap",
+   "kind": "asset",
+   "size": 629308,
+   "sha256": "769b3a8d3d8c701d9880cb66f3cac9b5579bacd0fae513ff32abc5071a4d148f"
+  },
+  {
+   "path": "Content/YOONG/Props/Swords/MI_PlayerSword_Blade.uasset",
+   "kind": "asset",
+   "size": 10076,
+   "sha256": "18edf2385714a000c0dd9d4058ad1391a263407600e759234b89a064f0f4fd5b"
+  },
+  {
+   "path": "Content/YOONG/Props/Swords/MI_Sword_Blade.uasset",
+   "kind": "asset",
+   "size": 10371,
+   "sha256": "7fd0516b9fe62d5c9c5136f1a42e809282ac6b300a0cb0b430f56eabf646fddd"
+  },
+  {
+   "path": "Content/YOONG/Props/Swords/MI_Sword_Bronze.uasset",
+   "kind": "asset",
+   "size": 10041,
+   "sha256": "7f494d51150272cd818e722da6c464a76d5341eab3584baddf1aab38eed81a13"
+  },
+  {
+   "path": "Content/YOONG/Props/Swords/MI_Sword_Leather.uasset",
+   "kind": "asset",
+   "size": 10052,
+   "sha256": "342ad6b6473bf521402712ac29c1c2fbae83a42f3332d438ecd129cde366ab6e"
+  },
+  {
+   "path": "Content/YOONG/Props/Swords/M_Sword_V02.uasset",
+   "kind": "asset",
+   "size": 54298,
+   "sha256": "daaeadbfea6ff77676c208cf6c1d7bcffa383056fdf4b9617a70b6a766147752"
+  },
+  {
+   "path": "Content/YOONG/Props/Swords/SM_KingSword.uasset",
+   "kind": "asset",
+   "size": 952971,
+   "sha256": "88cb0140cc3748023d16a14fbc5a609de30d7df85d4046c09134ca8f5afa3979"
+  },
+  {
+   "path": "Content/YOONG/Props/Swords/SM_PlayerGreatsword.uasset",
+   "kind": "asset",
+   "size": 594637,
+   "sha256": "fd7b7e786a86d378d8f7c9451b79a01a2b482e294b54efec15cedfa5b8104891"
+  },
+  {
+   "path": "Content/YOONG/Props/Swords/T_KingSword_EngraveMask_v02.uasset",
+   "kind": "asset",
+   "size": 141293,
+   "sha256": "5793b4102924dc3e2690ca00abf7c9a28fac042611b281ef7597c0e0ca00854c"
+  },
+  {
+   "path": "docs/CHANGELOG.md",
+   "kind": "doc",
+   "size": 7587,
+   "sha256": "40613a9324762429069b4e45f512997dc0ebd2f80b4415305371b6d7cbad5b85"
+  },
+  {
+   "path": "docs/CONFIG_NOTES.md",
+   "kind": "doc",
+   "size": 6928,
+   "sha256": "cb5ab2f3e029112178ccbb19c8f644f3d3c4f023192e601f7ea8bafb6555994d"
+  },
+  {
+   "path": "docs/README.md",
+   "kind": "doc",
+   "size": 11166,
+   "sha256": "19a9e2d0feca807e86df82dee1f5817d53fce38ca6bb619a99e54cd9be100c0b"
+  },
+  {
+   "path": "docs/anim_table.md",
+   "kind": "doc",
+   "size": 3058,
+   "sha256": "29dc32b112fc705e90195a17ed31a30d95bc5d5acc94a8e658b5e8a03e1bb17b"
+  },
+  {
+   "path": "docs/licenses.md",
+   "kind": "doc",
+   "size": 3249,
+   "sha256": "52e40182dcddcca131400ecf66a663c55af624e23ecdd8b3bd86d5ba25f1ac6a"
+  },
+  {
+   "path": "docs/notify_table.md",
+   "kind": "doc",
+   "size": 1958,
+   "sha256": "f4e9634cf7d95bb78dbaa83eae6793aed8a6df681cab27d5c69fc0e2dd6aceee"
+  },
+  {
+   "path": "docs/root_motion_curves_v01.json",
+   "kind": "extra",
+   "size": 5244,
+   "sha256": "85075ef5fbb3dab0e36d28ed54eb692d4068c82778571887ba9031a9dd4f9c73"
+  },
+  {
+   "path": "docs/root_motion_curves_v01.md",
+   "kind": "extra",
+   "size": 13944,
+   "sha256": "9a6b2d7619bc707c918a26c5b2534bf618e4477f3f359fb48dac674f897108fa"
+  },
+  {
+   "path": "docs/sockets_table.md",
+   "kind": "doc",
+   "size": 3478,
+   "sha256": "e46449051d22de6234213aa6b0056afef8e908be14d1bc2b888a764175fd7011"
+  },
+  {
+   "path": "docs/weapon_rig.md",
+   "kind": "doc",
+   "size": 2799,
+   "sha256": "97a444a652e294a5395bff500e91653c81979715f60daec80876f27958594faf"
+  }
+ ],
+ "resolved_values": {
+  "KING_GRIP_R": "-0.0852",
+  "KING_GRIP_L": "-0.28627",
+  "KING_GRIP_R_CM": "-8.52",
+  "KING_GRIP_L_CM": "-28.627"
+ },
+ "explicit_exclude_exceptions": [
+  "/Game/YOONG/Cinematics/Animatic/MPC_Ending"
+ ]
+}
