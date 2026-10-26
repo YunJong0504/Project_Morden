@@ -80,6 +80,12 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
         return 0.f;
     }
 
+    //[돌진 중 무적] 실제 돌진 이동 구간에서는 피해를 무시한다.
+    if (CurrentDashState == EMordenDashState::Dashing)
+    {
+        return 0.f;
+    }
+
     //[보스 체력 감소] 남은 체력을 초과하지 않는 만큼 차감한다.
     const float AppliedDamage = FMath::Min(DamageAmount, CurrentHealth);
     CurrentHealth -= AppliedDamage;
