@@ -9,6 +9,7 @@
 
 class UAnimMontage;
 class AProject_MordenCharacter;
+class USceneComponent;
 
 //[보스 돌진 단계] 예고부터 회수까지의 진행 상태를 구분한다.
 UENUM(BlueprintType)
@@ -42,6 +43,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Combat")
 	void SetAttackWindowActive(bool bActive);
 
+	//[보스 검 판정 위치 연결] 블루프린트에서 검의 시작점과 끝점을 전달받는다.
+	UFUNCTION(BlueprintCallable, Category="Combat|Trace")
+	void SetSwordTraceComponents(USceneComponent* StartComponent, USceneComponent* EndComponent);
+
 	//[보스 패링 반응] 패링 성공 시 현재 공격을 중단하고 반응 상태로 전환한다.
 	void ReactToParry(AProject_MordenCharacter* Player);
 
@@ -53,6 +58,14 @@ public:
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
 protected:
+	//[보스 검 판정 시작점] 블루프린트에서 연결받을 칼날 시작 위치.
+	UPROPERTY(Transient)
+	USceneComponent* SwordTraceStartComponent = nullptr;
+
+	//[보스 검 판정 끝점] 블루프린트에서 연결받을 칼날 끝 위치.
+	UPROPERTY(Transient)
+	USceneComponent* SwordTraceEndComponent = nullptr;
+
 	//[현재 돌진 단계] 평타·접근과 돌진이 동시에 실행되지 않도록 상태를 기록한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Dash")
 	EMordenDashState CurrentDashState = EMordenDashState::None;
@@ -182,7 +195,7 @@ protected:
 	//[보스 공격 종료] 공격 몽타주가 끝나거나 중단되면 공격 상태를 정리한다.
 	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
-	//[보스 공격 검사] 활성 구간에 임시 주먹의 충돌을 검사한다.
+	//[보스 공격 검사] 활성 구간에 칼날 시작점부터 끝점까지 검사한다.
 	void UpdateAttackTrace();
 
 	//[보스 접근 갱신] 행동 상태와 거리를 확인해 플레이어에게 접근한다.

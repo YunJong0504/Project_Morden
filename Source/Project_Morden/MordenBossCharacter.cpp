@@ -12,6 +12,7 @@
 #include "GameFramework/DamageType.h"
 #include "Project_MordenCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Components/SceneComponent.h"
 
 AMordenBossCharacter::AMordenBossCharacter()
 {
@@ -35,6 +36,13 @@ AMordenBossCharacter::AMordenBossCharacter()
     //[보스 카메라 충돌] 몸과 공격 동작이 플레이어 카메라를 밀어 당기지 않도록 한다.
     GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
     GetMesh()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+}
+
+void AMordenBossCharacter::SetSwordTraceComponents(USceneComponent* StartComponent, USceneComponent* EndComponent)
+{
+    //[검 판정 위치 저장] 블루프린트에서 전달받은 컴포넌트 보관한다.
+    SwordTraceStartComponent = StartComponent;
+    SwordTraceEndComponent = EndComponent;
 }
 
 void AMordenBossCharacter::BeginPlay()
@@ -197,20 +205,14 @@ void AMordenBossCharacter::SetAttackWindowActive(bool bActive)
 void AMordenBossCharacter::UpdateAttackTrace()
 {
     //[검사 조건] 살아 있는 보스의 공격 판정 구간에서만 검사한다.
-    if (bIsDead || !bIsAttacking || !bIsAttackWindowActive || !GetMesh())
+    if (bIsDead || !bIsAttacking || !bIsAttackWindowActive || !IsValid(SwordTraceStartComponent) || !IsValid(SwordTraceEndComponent))
     {
         return;
     }
 
-    //[주먹 위치 확인] 오른손 본이 없으면 잘못된 위치에서 검사하지 않는다.
-    const FName HandBoneName(TEXT("hand_r"));
-    if (!GetMesh()->DoesSocketExist(HandBoneName))
-    {
-        return;
-    }
-
-    //[임시 주먹 판정] 오른손 주변 반경 20cm를 검사한다.
-    const FVector HandLocation = GetMesh()->GetSocketLocation(HandBoneName);
+    //[검 판정 위치] 칼날 시작점과 끝점의 월드 위치를 가져온다.
+    const FVector TraceStart = SwordTraceStartComponent->GetComponentLocation();
+    const FVector TraceEnd = SwordTraceEndComponent->GetComponentLocation();
 
     TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes;
     ObjectTypes.Add(UEngineTypes::ConvertToObjectType(ECC_Pawn));
@@ -218,14 +220,19 @@ void AMordenBossCharacter::UpdateAttackTrace()
     TArray<AActor*> ActorsToIgnore;
     ActorsToIgnore.Add(this);
 
-    TArray<AActor*> OverlappingActors;
+    //[칼날 범위 검사] 시작점부터 끝점까지 반경 5cm의 구를 이동시켜 검사한다.
+    TArray<FHitResult> HitResults;
 
-    UKismetSystemLibrary::SphereOverlapActors(this, HandLocation, 20.f, ObjectTypes, AProject_MordenCharacter::StaticClass(), ActorsToIgnore, OverlappingActors);
+    UKismetSystemLibrary::SphereTraceMultiForObjects(this, TraceStart, TraceEnd, 5.f, ObjectTypes, false,
+        ActorsToIgnore, EDrawDebugTrace::ForOneFrame, HitResults, true);
 
-    //[피해 대상 처리] 주먹 범위 안의 플레이어를 검사한다.
-    for (AActor* HitActor : OverlappingActors)
+    //[피해 대상 처리] 칼날에 감지된 대상 중 플레이어만 처리한다.
+    for (const FHitResult& Hit : HitResults)
     {
-        if (!IsValid(HitActor))
+        AActor* HitActor = Hit.GetActor();
+
+        if (!IsValid(HitActor)
+            || !HitActor->IsA<AProject_MordenCharacter>())
         {
             continue;
         }
@@ -252,9 +259,6 @@ void AMordenBossCharacter::UpdateAttackTrace()
 
         UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass());
     }
-
-    //[판정 표시] 공격 구간 동안 주먹 검사 범위를 표시한다.
-    UKismetSystemLibrary::DrawDebugSphere(this, HandLocation, 20.f, 12, FLinearColor::Red, 0.f, 2.f);
 }
 
 void AMordenBossCharacter::ReactToParry(AProject_MordenCharacter* Player)
