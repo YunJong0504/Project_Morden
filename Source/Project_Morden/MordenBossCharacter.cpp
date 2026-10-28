@@ -61,6 +61,14 @@ void AMordenBossCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+    //[히트스톱 유지] 정지 중에는 이동과 전투 판단을 갱신하지 않는다.
+    if (bIsParryHitStopActive)
+    {
+        GetCharacterMovement()->StopMovementImmediately();
+        ConsumeMovementInputVector();
+        return;
+    }
+
     //[보스 돌진 진행] 돌진 단계와 이동을 갱신한다.
     UpdateDash(DeltaTime);
 
@@ -314,8 +322,50 @@ void AMordenBossCharacter::ReactToParry(AProject_MordenCharacter* Player)
 	}
 }
 
+void AMordenBossCharacter::StartParryHitStop()
+{
+    //[시작 조건] 살아 있는 패링 반응 상태에서 한 번만 시작한다.
+    if (bIsDead || !bIsParryReacting || bIsParryHitStopActive)
+    {
+        return;
+    }
+
+    bIsParryHitStopActive = true;
+
+    //[이동 정지] 남은 이동 속도와 입력을 제거한다.
+    GetCharacterMovement()->StopMovementImmediately();
+    ConsumeMovementInputVector();
+
+    //[애니메이션 정지] 기존 상태를 보관하고 잠시 멈춘다.
+    if (GetMesh())
+    {
+        bSavedPauseAnimsBeforeHitStop = GetMesh()->bPauseAnims;
+        GetMesh()->bPauseAnims = true;
+    }
+}
+
+void AMordenBossCharacter::FinishParryHitStop()
+{
+    //[중복 종료 방지] 정지 중일 때만 원래 상태로 복원한다.
+    if (!bIsParryHitStopActive)
+    {
+        return;
+    }
+
+    bIsParryHitStopActive = false;
+
+    //[애니메이션 복원] 히트스톱 전의 정지 상태로 돌려놓는다.
+    if (GetMesh())
+    {
+        GetMesh()->bPauseAnims = bSavedPauseAnimsBeforeHitStop;
+    }
+}
+
 void AMordenBossCharacter::FinishParryReaction()
 {
+    //[히트스톱 정리] 반응 종료나 사망 시 애니메이션 정지가 남지 않게 한다.
+    FinishParryHitStop();
+
     //[강화 기회 회수] 이번 보스 반응에서 부여한 기회를 만료시킨다.
     if(ParryingPlayer.IsValid())
     {

@@ -54,10 +54,22 @@ public:
 	UFUNCTION(BlueprintPure, Category="Combat|Parry")
 	bool IsParryReactionActive() const;
 
+	//[패링 히트스톱 시작] 패링 반응 중 이동·행동·애니메이션을 잠시 멈춘다.
+	void StartParryHitStop();
+
+	//[패링 히트스톱 종료] 정지 전 애니메이션 상태를 복원한다.
+	void FinishParryHitStop();
+
 	//[보스 피해] 전달된 피해를 받아 현재 체력을 감소시킨다.
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
 protected:
+	//[보스 히트스톱 상태] 패링 성공 후 잠시 멈춰 있는지 기록한다.
+	bool bIsParryHitStopActive = false;
+
+	//[보스 애니메이션 상태 보관] 히트스톱 종료 시 기존 정지 여부를 복원한다.
+	bool bSavedPauseAnimsBeforeHitStop = false;
+
 	//[보스 검 판정 시작점] 블루프린트에서 연결받을 칼날 시작 위치.
 	UPROPERTY(Transient)
 	USceneComponent* SwordTraceStartComponent = nullptr;

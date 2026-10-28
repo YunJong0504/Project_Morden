@@ -128,8 +128,26 @@ void AProject_MordenCharacter::Look(const FInputActionValue& Value)
 
 void AProject_MordenCharacter::DoMove(float Right, float Forward)
 {
+	//[히트스톱 방향 기록] 이동하지 않고 구르기에 사용할 방향만 저장한다.
+	if (bIsParryHitStopActive)
+	{
+		StopMove();
+
+		const FRotator ReferenceRotation =
+			GetController() ? GetController()->GetControlRotation() : GetActorRotation();
+		const FRotator YawRotation(0.f, ReferenceRotation.Yaw, 0.f);
+
+		HitStopMoveDirection = (
+			FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X) * Forward
+			+ FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y) * Right
+			).GetSafeNormal2D();
+
+		ConsumeMovementInputVector();
+		return;
+	}
+
 	//[이동 제한] 다른 행동 중이거나 일어서기 준비 중이면 이동을 막는다.
-	if (CurrentActionState != EMordenActionState::Idle || bIsStandingForAction)
+	if (CurrentActionState != EMordenActionState::Idle || bIsStandingForAction || bIsParryHitStopActive)
 	{
 		StopMove();
 		return;
@@ -197,7 +215,8 @@ void AProject_MordenCharacter::DoLook(float Yaw, float Pitch)
 void AProject_MordenCharacter::DoJumpStart()
 {
 	//[점프 제한] 피격·사망 또는 일어서기 준비 중이면 점프를 막는다.
-	if (CurrentActionState == EMordenActionState::HitReact || CurrentActionState == EMordenActionState::Dead || bIsStandingForAction)
+	if (CurrentActionState == EMordenActionState::HitReact || CurrentActionState == EMordenActionState::Dead || bIsStandingForAction
+		|| bIsParryHitStopActive)
 	{
 		return;
 	}
@@ -250,6 +269,18 @@ void AProject_MordenCharacter::BeginPlay()
 
 	//[시작 처리] 체력 초기화 후 부모의 시작 처리를 실행한다.
 	Super::BeginPlay();
+}
+
+void AProject_MordenCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	//[예약 취소] 플레이 종료 중에는 저장한 행동을 실행하지 않는다.
+	PendingActionAfterHitStop = EMordenActionState::Idle;
+	GetWorldTimerManager().ClearTimer(ParryHitStopTimerHandle);
+
+	//[정지 해제] 함께 멈춘 보스와 플레이어의 상태를 복원한다.
+	FinishParryHitStop();
+
+	Super::EndPlay(EndPlayReason);
 }
 
 void AProject_MordenCharacter::StartCrouch()
@@ -383,6 +414,12 @@ void AProject_MordenCharacter::FinishStandBeforeAction()
 
 void AProject_MordenCharacter::StartRoll()
 {
+	//[히트스톱 구르기 예약] 정지 중에는 입력만 저장하고 실행은 미룬다.
+	if (TryQueueActionDuringHitStop(EMordenActionState::Rolling))
+	{
+		return;
+	}
+
 	//[구르기 시작 조건] 다른 행동 중이거나 재사용 대기 중이면 막는다.
 	if (!CanStartAction() || GetWorld()->GetTimeSeconds() < NextRollAvailableTime)
 	{
@@ -463,6 +500,12 @@ void AProject_MordenCharacter::StartRoll()
 
 void AProject_MordenCharacter::StartAttack()
 {
+	//[히트스톱 공격 예약] 정지 중에는 입력만 저장하고 실행은 미룬다.
+	if (TryQueueActionDuringHitStop(EMordenActionState::Attacking))
+	{
+		return;
+	}
+
 	// [공격 시작 조건] 다른 행동 중이거나 몽타주가 없으면 시작하지 않는다.
 	if (!CanStartAction() || GetCharacterMovement()->IsFalling())
 	{
@@ -540,6 +583,12 @@ void AProject_MordenCharacter::StartAttack()
 
 void AProject_MordenCharacter::StartParry()
 {
+	//[히트스톱 패링 예약] 정지 중에는 입력만 저장하고 실행은 미룬다.
+	if (TryQueueActionDuringHitStop(EMordenActionState::Parrying))
+	{
+		return;
+	}
+
 	//[행동 중복 방지] 다른 행동 중이면 이번 입력을 처리하지 않는다.
 	if (!CanStartAction())
 	{
@@ -679,6 +728,9 @@ void AProject_MordenCharacter::UpdateAutoCamera(float DeltaTime)
 
 void AProject_MordenCharacter::StopMove()
 {
+	//[히트스톱 방향 해제] 방향키를 놓으면 이전 방향을 남기지 않는다.
+	HitStopMoveDirection = FVector::ZeroVector;
+
 	//[이동 기준 초기화] 다음 이동 입력에서 현재 카메라 방향을 새 기준으로 사용한다.
 	bHasMoveInput = false;
 	LastMoveInput = FVector2D::ZeroVector;
@@ -767,6 +819,13 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	if (CurrentActionState == NewState)
 	{
 		return;
+	}
+
+	//[히트스톱 강제 종료] 피격·사망 등 다른 행동으로 전환되면 예약을 취소한다.
+	if (NewState != EMordenActionState::Idle && bIsParryHitStopActive)
+	{
+		PendingActionAfterHitStop = EMordenActionState::Idle;
+		FinishParryHitStop();
 	}
 
 	//[구르기 종료 정리] 정상 종료·피격·사망 모두 이전 이동 속도로 복원한다.
@@ -866,7 +925,7 @@ bool AProject_MordenCharacter::TryParry()
 bool AProject_MordenCharacter::CanStartAction() const
 {
 	//[행동 시작 조건] 기본 상태이며 일어서기 준비 중이 아닐 때만 허용한다.
-	return CurrentActionState == EMordenActionState::Idle && !bIsStandingForAction;
+	return CurrentActionState == EMordenActionState::Idle && !bIsStandingForAction && !bIsParryHitStopActive;
 }
 
 void AProject_MordenCharacter::FinishAction(EMordenActionState FinishedState)
@@ -1125,6 +1184,130 @@ void AProject_MordenCharacter::ClearEmpoweredThrustOpportunity(AMordenBossCharac
 	EmpoweredThrustTarget.Reset();
 }
 
+void AProject_MordenCharacter::StartParryHitStop(AMordenBossCharacter* Boss)
+{
+	//[시작 조건] 유효한 대상과 양수 정지 시간이 있을 때만 시작한다.
+	if (!IsValid(Boss) || CurrentHealth <= 0.f
+		|| bIsParryHitStopActive || ParryHitStopDuration <= 0.f)
+	{
+		return;
+	}
+
+	bIsParryHitStopActive = true;
+	ParryHitStopTarget = Boss;
+	PendingActionAfterHitStop = EMordenActionState::Idle;
+
+	//[이동 정지] 정지 전에 남아 있던 입력과 수평 속도를 없앤다.
+	StopMove();
+	ConsumeMovementInputVector();
+	StopJumping();
+	GetCharacterMovement()->Velocity.X = 0.f;
+	GetCharacterMovement()->Velocity.Y = 0.f;
+
+	//[애니메이션 정지] 기존 상태를 보관한다.
+	if (GetMesh())
+	{
+		bSavedPauseAnimsBeforeHitStop = GetMesh()->bPauseAnims;
+		GetMesh()->bPauseAnims = true;
+	}
+
+	//[보스 정지] 성공 반응 중인 보스도 함께 멈춘다.
+	Boss->StartParryHitStop();
+
+	//[종료 예약] 월드 시간 기준으로 정지를 해제한다.
+	GetWorldTimerManager().SetTimer(
+		ParryHitStopTimerHandle,
+		this,
+		&AProject_MordenCharacter::FinishParryHitStop,
+		ParryHitStopDuration,
+		false
+	);
+}
+
+void AProject_MordenCharacter::FinishParryHitStop()
+{
+	//[중복 종료 방지] 이미 정지가 끝났으면 처리하지 않는다.
+	if (!bIsParryHitStopActive)
+	{
+		return;
+	}
+
+	GetWorldTimerManager().ClearTimer(ParryHitStopTimerHandle);
+	bIsParryHitStopActive = false;
+
+	//[플레이어 복원] 애니메이션을 정지 전 상태로 돌린다.
+	if (GetMesh())
+	{
+		GetMesh()->bPauseAnims = bSavedPauseAnimsBeforeHitStop;
+	}
+
+	//[보스 복원] 대상이 남아 있으면 함께 정지를 해제한다.
+	if (ParryHitStopTarget.IsValid())
+	{
+		ParryHitStopTarget->FinishParryHitStop();
+	}
+	ParryHitStopTarget.Reset();
+
+	//[예약 입력 꺼내기] 이번 정지 중 저장한 행동을 한 번만 처리한다.
+	const EMordenActionState RequestedAction = PendingActionAfterHitStop;
+	PendingActionAfterHitStop = EMordenActionState::Idle;
+
+	HitStopMoveDirection = FVector::ZeroVector;
+
+	if (!CanStartAction())
+	{
+		PendingRollDirection = FVector::ZeroVector;
+		return;
+	}
+
+	switch (RequestedAction)
+	{
+	case EMordenActionState::Attacking:
+		StartAttack();
+		break;
+
+	case EMordenActionState::Parrying:
+		StartParry();
+		break;
+
+	case EMordenActionState::Rolling:
+		StartRoll();
+		break;
+
+	default:
+		break;
+	}
+
+	//[예약 방향 정리] 행동이 시작되지 않았을 때도 이전 방향을 남기지 않는다.
+	PendingRollDirection = FVector::ZeroVector;
+}
+
+bool AProject_MordenCharacter::TryQueueActionDuringHitStop(EMordenActionState RequestedAction)
+{
+	//[일반 입력] 히트스톱 중이 아니면 기존 행동 처리를 계속한다.
+	if (!bIsParryHitStopActive)
+	{
+		return false;
+	}
+
+	//[예약 입력] 행동 가능한 상태에서 처음 입력한 행동 하나만 보관한다.
+	if (CurrentHealth > 0.f	&& CurrentActionState == EMordenActionState::Idle && PendingActionAfterHitStop == EMordenActionState::Idle)
+	{
+		PendingActionAfterHitStop = RequestedAction;
+
+		//[구르기 방향 예약] 버튼을 누른 순간의 방향을 고정한다.
+		if (RequestedAction == EMordenActionState::Rolling)
+		{
+			PendingRollDirection = HitStopMoveDirection.IsNearlyZero()
+				? GetActorForwardVector().GetSafeNormal2D()
+				: HitStopMoveDirection;
+		}
+	}
+
+	//[즉시 실행 차단] 정지가 끝날 때까지 실제 행동은 시작하지 않는다.
+	return true;
+}
+
 void AProject_MordenCharacter::GrantEmpoweredThrustOpportunity(AMordenBossCharacter* Boss)
 {
 	//[기회 부여 조건] 유효한 보스이며 살아 있는 패링 상태에서만 받는다.
@@ -1140,4 +1323,7 @@ void AProject_MordenCharacter::GrantEmpoweredThrustOpportunity(AMordenBossCharac
 	//[패링 성공 후 조작] 기존 패링 종료 예약을 취소하고 반격을 시작할 수 있게 한다.
 	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
 	FinishAction(EMordenActionState::Parrying);
+
+	//[패링 성공 히트스톱] 반격 가능한 상태로 전환한 뒤 두 캐릭터를 잠시 멈춘다.
+	StartParryHitStop(Boss);
 }

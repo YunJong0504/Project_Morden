@@ -261,6 +261,37 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Parry", meta = (ClampMin = "0.01", UIMin = "0.01"))
 	float ParryWindowDuration = 0.2f;
 
+	//[패링 히트스톱] 패링 성공 시 플레이어와 보스가 잠깐 멈추는 시간.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Parry", meta=(ClampMin="0.0", UIMin="0.0"))
+	float ParryHitStopDuration = 0.05f;
+
+	//[히트스톱 상태] 정지 중에는 이동과 행동 실행을 잠시 막는다.
+	bool bIsParryHitStopActive = false;
+
+	//[애니메이션 상태 보관] 히트스톱 전의 정지 여부를 종료 시 복원한다.
+	bool bSavedPauseAnimsBeforeHitStop = false;
+
+	//[히트스톱 종료 예약] 정해진 시간이 지나면 정지를 해제한다.
+	FTimerHandle ParryHitStopTimerHandle;
+
+	//[히트스톱 대상] 함께 멈춘 보스를 기록한다.
+	TWeakObjectPtr<AMordenBossCharacter> ParryHitStopTarget;
+
+	//[히트스톱 행동 예약] 정지 중 처음 입력한 행동 하나를 저장한다.
+	EMordenActionState PendingActionAfterHitStop = EMordenActionState::Idle;
+
+	//[히트스톱 이동 방향] 정지 중 방향키 입력을 월드 방향으로 기록한다.
+	FVector HitStopMoveDirection = FVector::ZeroVector;
+
+	//[히트스톱 시작] 플레이어와 대상 보스를 잠시 멈춘다.
+	void StartParryHitStop(AMordenBossCharacter* Boss);
+
+	//[히트스톱 종료] 정지를 풀고 예약된 행동을 처리한다.
+	void FinishParryHitStop();
+
+	//[히트스톱 입력 보관] 정지 중 입력한 행동 하나를 예약한다.
+	bool TryQueueActionDuringHitStop(EMordenActionState RequestedAciton);
+
 	//[패링 판정 타이머] 패링 행동 종료와 별도로 성공 판정 구간을 닫는다.
 	FTimerHandle ParryWindowTimerHandle;
 
@@ -282,6 +313,9 @@ protected:
 
 	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
 	virtual void BeginPlay() override;
+
+	//[플레이 종료 정리] 히트스톱 예약과 대상 보스의 정지를 해제한다.
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReaseon) override;
 
 	//[카메라 자동 회전] 매 프레임 입력 경과 시간과 자동 회전을 갱신한다.
 	virtual void Tick(float DeltaTime) override;
