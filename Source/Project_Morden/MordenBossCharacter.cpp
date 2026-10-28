@@ -405,6 +405,15 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
         return;
     }
 
+    //[돌진 우선 선택] 행동 후 대기가 끝나면 평타보다 돌진을 먼저 확인한다.
+    UpdateAutoDash();
+
+    //[평타 중복 방지] 돌진 예고가 시작됐다면 평타는 시작하지 않는다.
+    if (CurrentDashState != EMordenDashState::None)
+    {
+        return;
+    }
+
     //[공격 거리 계산] 높이 차이를 제외한 플레이어와의 거리를 구한다.
     FVector ToPlayer = TargetPlayer->GetActorLocation() - GetActorLocation();
     ToPlayer.Z = 0.f;
@@ -435,6 +444,24 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
     StartAttack();
 }
 
+void AMordenBossCharacter::UpdateAutoDash()
+{
+    //[자동 돌진 조건] 기존 행동과 행동 후 대기가 끝나야 시작한다.
+    if (bIsDead || bIsAttacking || bIsParryReacting || CurrentDashState != EMordenDashState::None || AttackWaitRemaining > 0.f)
+    {
+        return;
+    }
+
+    //[대상 확인] 대상이 없거나 사망했다면 돌진하지 않는다.
+    if (!TargetPlayer.IsValid() || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
+    {
+        return;
+    }
+
+    //[돌진 선택] 쿨타임은 StartDash에서 확인한다.
+    StartDash();
+}
+
 void AMordenBossCharacter::StartDash()
 {
     //[돌진 시작 차단] 사망·공격·패링 반응·돌진 진행 중에는 시작하지 않는다.
@@ -445,6 +472,12 @@ void AMordenBossCharacter::StartDash()
 
     //[대상 생존 확인] 사망한 플레이어에게는 돌진하지 않는다.
     if (TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
+    {
+        return;
+    }
+
+    //[돌진 쿨타임 확인] 재사용 가능 시각 전에는 새 돌진을 막는다.
+    if (GetWorld()->GetTimeSeconds() < NextDashAvailableTime)
     {
         return;
     }
@@ -548,9 +581,11 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
         return;
     }
 
-    //[회수 종료] 돌진 상태를 정리하고 다음 공격 대기를 시작한다.
+    //[회수 종료] 회수가 끝난 시점부터 돌진 쿨타임을 계산한다.
     if (CurrentDashState == EMordenDashState::Recovery)
     {
+        NextDashAvailableTime = GetWorld()->GetTimeSeconds() + FMath::Max(DashCooldown, 0.f);
+
         FinishDash();
     }
 }

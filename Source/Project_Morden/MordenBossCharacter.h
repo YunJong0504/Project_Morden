@@ -98,6 +98,13 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
 	float DashRecoveryDuration = 0.8f;
 
+	//[돌진 재사용 대기] 회수 종료 후 다음 돌진까지 기다리는 시간.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.0", UIMin="0.0"))
+	float DashCooldown = 10.f;
+
+	//[돌진 재사용 가능 시각] 초기값 0으로 첫 돌진은 즉시 허용한다.
+	float NextDashAvailableTime = 0.f;
+
 	//[돌진 피해량] 돌진 판정에 맞은 플레이어에게 전달할 임시 피해량.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.0", UIMin="0.0"))
 	float DashDamage = 30.f;
@@ -203,6 +210,9 @@ protected:
 
 	//[보스 자동 평타] 대기 시간을 갱신하고 거리와 상태에 따라 공격을 시작한다.
 	void UpdateAutoAttack(float DeltaTime);
+
+	//[보스 자동 돌진] 행동 상태와 쿨타임을 확인해 돌진을 시작한다.
+	void UpdateAutoDash();
 
 	//[보스 돌진 갱신] 남은 시간에 따라 돌진 단계를 진행한다.
 	void UpdateDash(float DeltaTime);
