@@ -143,7 +143,7 @@ protected:
 
 	//[보스 공격 대기] 공격 동작 종료 후 다음 공격까지 기다릴 임시 시간.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AI", meta=(ClampMin="0.01", UIMin="0.01"))
-	float AttackWaitDuration = 0.6f;
+	float AttackWaitDuration = 1.f;
 
 	//[보스 남은 대기] 공격 종료 후 남은 시간을 기록하며, 0이면 다음 공격을 허용한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|AI")
