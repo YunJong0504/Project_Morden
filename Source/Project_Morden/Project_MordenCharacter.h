@@ -145,6 +145,12 @@ protected:
 	//[피격 종료] 피격 몽타주가 끝나면 피격 상태 종료를 요청한다.
 	void OnHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
+	//[피격 후퇴 시작] 공격자에게서 멀어지는 방향으로 밀려난다.
+	void StartHitReactKnockback(AActor* DamageCauser);
+
+	//[피격 후퇴 정리] 남은 후퇴 이동 효과를 제거한다.
+	void StopHitReactKnockback();
+
 	//[패링 입력 확인] 실제 패링 구현 전에 입력 연결을 확인한다.
 	void StartParry();
 
@@ -380,6 +386,14 @@ protected:
 	//[임시 피격 동작] 피격 시 재생할 몽타주. 최종 대검 피격 동작으로 교체한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
 	UAnimMontage* HitReactMontage = nullptr;
+
+	//[피격 후퇴 거리] 살아 있는 상태로 맞았을 때 밀려나는 목표 거리(cm).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|HitReact", meta=(ClampMin="0.0", UIMin="0.0"))
+	float HitReactKnockbackDistance = 70.f;
+
+	//[피격 후퇴 시간] 목표 후퇴 거리를 이동하는 시간(초).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|HitReact", meta=(ClampMin="0.01", UIMin="0.01"))
+	float HitReactKnockbackDuration = 0.3f;
 
 	//[임시 사망 동작] 사망 시 재생하고 마지막 자세를 유지할 몽타주.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")

@@ -828,6 +828,12 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 		FinishParryHitStop();
 	}
 
+	//[피격 후퇴 종료] 피격 상태가 끝나거나 사망하면 남은 후퇴를 제거한다.
+	if (CurrentActionState == EMordenActionState::HitReact && NewState != EMordenActionState::HitReact)
+	{
+		StopHitReactKnockback();
+	}
+
 	//[구르기 종료 정리] 정상 종료·피격·사망 모두 이전 이동 속도로 복원한다.
 	if (CurrentActionState == EMordenActionState::Rolling)
 	{
@@ -982,6 +988,63 @@ void AProject_MordenCharacter::OnHitReactMontageEnded(UAnimMontage* Montage, boo
 	FinishAction(EMordenActionState::HitReact);
 }
 
+void AProject_MordenCharacter::StartHitReactKnockback(AActor* DamageCauser)
+{
+	//[시작 조건] 살아 있는 피격 상태에서만 후퇴한다.
+	if (CurrentHealth <= 0.f || CurrentActionState != EMordenActionState::HitReact)
+	{
+		return;
+	}
+
+	//[연속 피격 정리] 이전 후퇴를 없애고 새 방향으로 시작한다.
+	StopHitReactKnockback();
+
+	//[후퇴 방향] 공격자에게서 멀어지는 수평 방향을 구한다.
+	FVector KnockbackDirection = FVector::ZeroVector;
+
+	if (IsValid(DamageCauser) && DamageCauser != this)
+	{
+		KnockbackDirection = (GetActorLocation() - DamageCauser->GetActorLocation()).GetSafeNormal2D();
+	}
+
+	//[방향 보완] 공격자를 알 수 없거나 위치가 같으면 바라보는 방향 뒤로 물러난다.
+	if (KnockbackDirection.IsNearlyZero())
+	{
+		KnockbackDirection = -GetActorForwardVector().GetSafeNormal2D();
+	}
+
+	//[후퇴 이동 설정] 거리와 시간으로 일정한 이동 속도를 계산한다.
+	const float MoveDuration = FMath::Max(HitReactKnockbackDuration, 0.01f);
+
+	TSharedPtr<FRootMotionSource_ConstantForce> KnockbackMovement = MakeShared<FRootMotionSource_ConstantForce>();
+
+	KnockbackMovement->InstanceName = FName(TEXT("MordenHitReactKnockback"));
+	KnockbackMovement->AccumulateMode = ERootMotionAccumulateMode::Override;
+	KnockbackMovement->Priority = 600;
+	KnockbackMovement->Duration = MoveDuration;
+	KnockbackMovement->Force = KnockbackDirection * FMath::Max(HitReactKnockbackDistance, 0.f) / MoveDuration;
+
+	//[마지막 프레임 보정] 남은 시간만큼만 이동하고 수직 이동은 별도로 유지한다.
+	KnockbackMovement->Settings.UnSetFlag(ERootMotionSourceSettingsFlags::DisablePartialEndTick);
+	KnockbackMovement->Settings.SetFlag(ERootMotionSourceSettingsFlags::IgnoreZAccumulate);
+
+	//[후퇴 종료 속도] 이동이 끝난 뒤 수평으로 미끄러지지 않도록 한다.
+	KnockbackMovement->FinishVelocityParams.Mode = ERootMotionFinishVelocityMode::ClampVelocity;
+	KnockbackMovement->FinishVelocityParams.ClampVelocity = 0.f;
+
+	GetCharacterMovement()->ApplyRootMotionSource(KnockbackMovement);
+}
+
+void AProject_MordenCharacter::StopHitReactKnockback()
+{
+	//[피격 후퇴 해제] 이전 후퇴 이동 효과를 제거한다.
+	GetCharacterMovement()->RemoveRootMotionSource(FName(TEXT("MordenHitReactKnockback")));
+
+	//[잔여 속도 정리] 수직 속도는 유지하고 수평 속도만 없앤다.
+	GetCharacterMovement()->Velocity.X = 0.f;
+	GetCharacterMovement()->Velocity.Y = 0.f;
+}
+
 void AProject_MordenCharacter::SetAttackWindowActive(bool bActive)
 {
 	//[공격 판정] 공격 상태일 때만 판정 구간을 활성화한다.
@@ -1117,6 +1180,9 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 
 		//[피격 점프 정리] 누르고 있던 점프 요청을 해제한다.
 		StopJumping();
+
+		//[피격 후퇴 시작] 피해를 준 대상에게서 멀어지는 방향으로 밀려난다.
+		StartHitReactKnockback(DamageCauser);
 
 		//[피격 행동 정리] 이전 행동의 종료 예약과 타격 기록을 제거한다.
 		GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
