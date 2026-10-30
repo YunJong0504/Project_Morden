@@ -54,7 +54,16 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Game Flow")
 	void HandlePlayerDeath();
 
+	//[첫 패링 성공] 첫 패링을 통과하면 일반 전투 단계로 전환한다.
+	void HandleFirstParrySuccess();
+
+	//[첫 패링 실패] 실패하면 재도전 화면 전환을 시작한다.
+	void HandleFirstParryFailure();
+
 protected:
+	//[게임 시작] 맵에 맞느 초기 진행 단계를 준비한다.
+	virtual void BeginPlay() override;
+
 	//[사망 연출 대기 종료] 대기가 끝나면 재도전 화면 단계로 전환한다.
 	void FinishPlayerDeathSequence();
 

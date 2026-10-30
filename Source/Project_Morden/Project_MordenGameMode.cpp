@@ -14,6 +14,26 @@ AProject_MordenGameMode::AProject_MordenGameMode()
 	// stub
 }
 
+void AProject_MordenGameMode::BeginPlay()
+{
+	Super::BeginPlay();
+
+	//[메인 맵 시작] 전용 시작 지점이 있으면 첫 패링 단계로 시작한다.
+	for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
+	{
+		APlayerStart* Start = *It;
+
+		if (IsValid(Start) && Start->PlayerStartTag == FName(TEXT("MordenArenaStart")))
+		{
+			SetCurrentPhase(EMordenGamePhase::FirstParry);
+			return;
+		}
+	}
+
+	//[연습 맵 시작] 기존 연습 맵은 바로 전투를 시험할 수 있게 한다.
+	SetCurrentPhase(EMordenGamePhase::Combat);
+}
+
 AActor* AProject_MordenGameMode::ChoosePlayerStart_Implementation(AController* Player)
 {
 	//[전용 시작 지점 검색] 우리 맵에 배치한 태그 지점을 우선 선택한다.
@@ -120,6 +140,13 @@ void AProject_MordenGameMode::FinishPlayerDeathSequence()
 	//[사망 화면 페이드] 검은 화면으로 전환하고 어두운 상태를 유지한다.
 	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
 
+	//[화면 전환 중 입력 차단] 페이드가 시작되면 게임 조작을 받지 않는다.
+	if (IsValid(PlayerController))
+	{
+		PlayerController->SetInputMode(FInputModeUIOnly());
+		PlayerController->bShowMouseCursor = false;
+	}
+
 	if (IsValid(PlayerController) && IsValid(PlayerController->PlayerCameraManager))
 	{
 		PlayerController->PlayerCameraManager->StartCameraFade(
@@ -167,4 +194,32 @@ void AProject_MordenGameMode::ShowRetryScreen()
 	InputMode.SetWidgetToFocus(RetryScreenWidget->TakeWidget());
 	PlayerController->SetInputMode(InputMode);
 	PlayerController->bShowMouseCursor = true;
+}
+
+void AProject_MordenGameMode::HandleFirstParrySuccess()
+{
+	//[첫 패링 단계 확인] 첫 패링 구간에서만 전투를 시작한다.
+	if (CurrentPhase != EMordenGamePhase::FirstParry || bIsPlayerDeathSequenceActive)
+	{
+		return;
+	}
+
+	//[전투 시작] 기존 패링 반응과 강화 기회는 유지한다.
+	SetCurrentPhase(EMordenGamePhase::Combat);
+}
+
+void AProject_MordenGameMode::HandleFirstParryFailure()
+{
+	//[실패 중복 차단] 첫 패링 구간에서 한 번만 처리한다.
+	if (CurrentPhase != EMordenGamePhase::FirstParry || bIsPlayerDeathSequenceActive)
+	{
+		return;
+	}
+
+	//[실패 전환 준비] 일반 전투로 넘어가지 않고 재도전 단계로 전환한다.
+	bIsPlayerDeathSequenceActive = true;
+	SetCurrentPhase(EMordenGamePhase::RetryScreen);
+
+	//[실패 화면 전환] 사망 동작 대기 없이 페이드부터 시작한다.
+	FinishPlayerDeathSequence();
 }

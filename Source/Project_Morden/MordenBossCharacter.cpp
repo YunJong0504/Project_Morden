@@ -11,6 +11,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/DamageType.h"
 #include "Project_MordenCharacter.h"
+#include "Project_MordenGameMode.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/SceneComponent.h"
 
@@ -60,6 +61,20 @@ void AMordenBossCharacter::BeginPlay()
 void AMordenBossCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+    //[보스 진행 단계 제한] 첫 패링과 일반 전투에서만 행동을 갱신한다.
+    AProject_MordenGameMode* GameMode =
+        Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+
+    if (!IsValid(GameMode)
+        || (GameMode->GetCurrentPhase() != EMordenGamePhase::FirstParry
+            && GameMode->GetCurrentPhase() != EMordenGamePhase::Combat))
+    {
+        GetCharacterMovement()->StopMovementImmediately();
+        ConsumeMovementInputVector();
+        bIsAttackWindowActive = false;
+        return;
+    }
 
     //[히트스톱 유지] 정지 중에는 이동과 전투 판단을 갱신하지 않는다.
     if (bIsParryHitStopActive)
@@ -158,6 +173,15 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
 
 void AMordenBossCharacter::StartAttack()
 {
+    //[평타 단계 확인] 첫 패링과 일반 전투에서만 평타를 시작한다.
+    AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+
+    if (!IsValid(GameMode) || (GameMode->GetCurrentPhase() != EMordenGamePhase::FirstParry
+            && GameMode->GetCurrentPhase() != EMordenGamePhase::Combat))
+    {
+        return;
+    }
+
     //[공격 조건] 사망·공격·패링 반응 중이거나 몽타주가 없으면 시작하지 않는다.
     if (bIsDead || bIsAttacking || bIsParryReacting || bIsEmpoweredHitReacting
         || CurrentDashState != EMordenDashState::None || !AttackMontage)
@@ -211,6 +235,15 @@ void AMordenBossCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInt
 
     //[다음 공격 대기] 공격 동작이 끝나거나 중단되면 대기 시간을 설정한다.
     AttackWaitRemaining = FMath::Max(AttackWaitDuration, 0.01f);
+
+    //[첫 패링 실패 확인] 패링 반응 없이 첫 공격이 끝났으면 재도전으로 전환한다.
+    AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+
+    if (!bIsDead && !bIsParryReacting && !bIsEmpoweredHitReacting && IsValid(GameMode)
+        && GameMode->GetCurrentPhase() == EMordenGamePhase::FirstParry)
+    {
+        GameMode->HandleFirstParryFailure();
+    }
 }
 
 void AMordenBossCharacter::SetAttackWindowActive(bool bActive)
@@ -325,10 +358,18 @@ void AMordenBossCharacter::ReactToParry(AProject_MordenCharacter* Player)
     AnimInstance->Montage_SetEndDelegate(EndDelegate, ParryReactMontage);
 
     //[강화 기회 부여] 반응 몽타주가 정상 재생된 뒤 플레이어에게 기회를 준다.
-	if (ParryingPlayer.IsValid())
-	{
-		ParryingPlayer->GrantEmpoweredThrustOpportunity(this);
-	}
+    if (ParryingPlayer.IsValid())
+    {
+        ParryingPlayer->GrantEmpoweredThrustOpportunity(this);
+
+        //[첫 패링 성공 알림] 강화 기회를 준 뒤 일반 전투로 전환한다.
+        AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+
+        if (IsValid(GameMode))
+        {
+            GameMode->HandleFirstParrySuccess();
+        }
+    }
 }
 
 void AMordenBossCharacter::StartParryHitStop()
@@ -587,6 +628,14 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
 
 void AMordenBossCharacter::UpdateAutoDash()
 {
+    //[전투 단계 확인] 일반 전투에서만 자동 돌진을 선택한다.
+    AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+
+    if (!IsValid(GameMode) || GameMode->GetCurrentPhase() != EMordenGamePhase::Combat)
+    {
+        return;
+    }
+
     //[자동 돌진 조건] 기존 행동과 행동 후 대기가 끝나야 시작한다.
     if (bIsDead || bIsAttacking || bIsParryReacting || bIsEmpoweredHitReacting
         || CurrentDashState != EMordenDashState::None || AttackWaitRemaining > 0.f)
@@ -606,6 +655,14 @@ void AMordenBossCharacter::UpdateAutoDash()
 
 void AMordenBossCharacter::StartDash()
 {
+    //[돌진 단계 제한] 일반 전투 단계에서만 돌진을 시작한다.
+    AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+
+    if (!IsValid(GameMode) || GameMode->GetCurrentPhase() != EMordenGamePhase::Combat)
+    {
+        return;
+    }
+
     //[돌진 시작 차단] 사망·공격·패링 반응·돌진 진행 중에는 시작하지 않는다.
     if (bIsDead || bIsAttacking || bIsParryReacting || bIsEmpoweredHitReacting
         || CurrentDashState != EMordenDashState::None || !TargetPlayer.IsValid())
