@@ -40,6 +40,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Game Flow")
 	void SetCurrentPhase(EMordenGamePhase NewPhase);
 
+	//[현재 맵 재시작] 맵을 다시 불러와 플레이 상태를 초기화한다.
+	UFUNCTION(BlueprintCallable, Category="Game Flow")
+	void RestartCurrentLevel();
+
 protected:
 	//[진행 상태] 현재 게임 단계. 상태 전환 기능은 이후에 구현한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Game Flow")
