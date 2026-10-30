@@ -498,6 +498,53 @@ void AProject_MordenCharacter::StartRoll()
 	}
 }
 
+void AProject_MordenCharacter::StartAttackMovement()
+{
+	//[전진 조건] 살아 있는 공격 상태에서만 전진한다.
+	if (CurrentHealth <= 0.f || CurrentActionState != EMordenActionState::Attacking)
+	{
+		return;
+	}
+
+	//[기존 이동 정리] 이전 공격의 전진 효과를 제거한다.
+	StopAttackMovement();
+
+	//[전진 방향 고정] 시작할 때 바라보는 수평 방향을 사용한다.
+	const FVector MoveDirection = GetActorForwardVector().GetSafeNormal2D();
+	const float MoveDuration = FMath::Max(AttackMovementDuration, 0.01f);
+
+	//[전진 이동 설정] 공통 거리와 시간으로 이동 속도를 계산한다.
+	TSharedPtr<FRootMotionSource_ConstantForce> AttackMovement =
+		MakeShared<FRootMotionSource_ConstantForce>();
+
+	AttackMovement->InstanceName = FName(TEXT("MordenAttackMovement"));
+	AttackMovement->AccumulateMode = ERootMotionAccumulateMode::Override;
+	AttackMovement->Priority = 500;
+	AttackMovement->Duration = MoveDuration;
+	AttackMovement->Force =
+		MoveDirection * FMath::Max(AttackMovementDistance, 0.f) / MoveDuration;
+
+	//[이동 시간 보정] 마지막 프레임을 보정하고 수직 이동은 유지한다.
+	AttackMovement->Settings.UnSetFlag(ERootMotionSourceSettingsFlags::DisablePartialEndTick);
+	AttackMovement->Settings.SetFlag(ERootMotionSourceSettingsFlags::IgnoreZAccumulate);
+
+	//[종료 속도] 전진이 끝난 뒤 미끄러지지 않도록 한다.
+	AttackMovement->FinishVelocityParams.Mode = ERootMotionFinishVelocityMode::ClampVelocity;
+	AttackMovement->FinishVelocityParams.ClampVelocity = 0.f;
+
+	GetCharacterMovement()->ApplyRootMotionSource(AttackMovement);
+}
+
+void AProject_MordenCharacter::StopAttackMovement()
+{
+	//[공격 전진 해제] 남아 있는 전진 이동 효과를 제거한다.
+	GetCharacterMovement()->RemoveRootMotionSource(FName(TEXT("MordenAttackMovement")));
+
+	//[잔여 속도 정리] 수직 속도는 유지하고 수평 속도만 없앤다.
+	GetCharacterMovement()->Velocity.X = 0.f;
+	GetCharacterMovement()->Velocity.Y = 0.f;
+}
+
 void AProject_MordenCharacter::StartAttack()
 {
 	//[히트스톱 공격 예약] 정지 중에는 입력만 저장하고 실행은 미룬다.
@@ -579,6 +626,9 @@ void AProject_MordenCharacter::StartAttack()
 	EndDelegate.BindUObject(this, &AProject_MordenCharacter::OnAttackMontageEnded);
 
 	AnimInstance->Montage_SetEndDelegate(EndDelegate, ActiveAttackMontage);
+
+	//[공격 전진 시작] 몽타주 재생에 성공하면 시작 방향으로 전진한다.
+	StartAttackMovement();
 }
 
 void AProject_MordenCharacter::StartParry()
@@ -826,6 +876,12 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	{
 		PendingActionAfterHitStop = EMordenActionState::Idle;
 		FinishParryHitStop();
+	}
+
+	//[공격 전진 종료] 공격 종료·피격·사망 시 남은 전진을 제거한다.
+	if (CurrentActionState == EMordenActionState::Attacking && NewState != EMordenActionState::Attacking)
+	{
+		StopAttackMovement();
 	}
 
 	//[피격 후퇴 종료] 피격 상태가 끝나거나 사망하면 남은 후퇴를 제거한다.

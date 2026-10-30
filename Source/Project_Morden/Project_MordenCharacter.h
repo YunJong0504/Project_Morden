@@ -142,6 +142,12 @@ protected:
 	//[공격 종료] 몽타주가 정상 종료되거나 중단되면 공격 상태 종료를 요청한다.
 	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
+	//[공격 전진] 이번 공격의 전진 이동을 적용한다.
+	void StartAttackMovement();
+
+	//[공격 전진 정리] 남은 공격 전진 이동 효과를 제거한다.
+	void StopAttackMovement();
+
 	//[피격 종료] 피격 몽타주가 끝나면 피격 상태 종료를 요청한다.
 	void OnHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
@@ -378,6 +384,14 @@ protected:
 	//[강화 공격 동작] 강화 기회가 있을 때 재생할 전용 몽타주.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Animation")
 	UAnimMontage* EmpoweredThrustMontage = nullptr;
+
+	//[공격 전진 거리] 일반 평타와 강화 찌르기의 목표 전진 거리(cm).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AttackMovement", meta=(ClampMin="0.0", UIMin="0.0"))
+	float AttackMovementDistance = 70.f;
+
+	//[공격 전진 시간] 목표 전진 거리를 이동하는 시간(초).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AttackMovement", meta=(ClampMin="0.01", UIMin="0.01"))
+	float AttackMovementDuration = 0.2f;
 
 	//[현재 공격 동작] 일반·강화 중 이번 공격에 선택한 몽타주를 기록한다.
 	UPROPERTY(Transient)
