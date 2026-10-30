@@ -1,0 +1,116 @@
+{
+  "errors": [],
+  "main_map": "/Game/ProjectMorden/Maps/L_Morden_Main",
+  "environment_levels": [
+    {
+      "package": "/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art",
+      "streaming_class": "LevelStreamingAlwaysLoaded"
+    },
+    {
+      "package": "/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Blockout",
+      "streaming_class": "LevelStreamingAlwaysLoaded"
+    },
+    {
+      "package": "/Game/ProjectMorden/External/YOONG/Maps/L_Tutorial_Blockout",
+      "streaming_class": "LevelStreamingAlwaysLoaded"
+    },
+    {
+      "package": "/Game/ProjectMorden/External/YOONG/Maps/L_Env_Sky",
+      "streaming_class": "LevelStreamingAlwaysLoaded"
+    }
+  ],
+  "source_hashes_before": {
+    "L_Arena_Art": "430c0ce917ea1c6322532b42beb3e5246fd83ec6ffc798068944d8274e7aef24",
+    "L_Arena_Blockout": "34787d0ee86defaf274b956c7fcb035db1f6c330a45506221445f8d41d89a4e1",
+    "L_Tutorial_Blockout": "a77d8f94498615ffa90eff80e5f394c98614a62053cd667469be16adf49c3f87",
+    "L_Env_Sky": "9a49c4271eca29cc0cb12d9e3a42e0c2de979b0b69e0f41bfcde9c091005cf79",
+    "L_Main": "96ed8f57718694b4c286f10033cf5b38e96ccf445b559c0fd0160779f46975b5"
+  },
+  "spawn": {
+    "player": [
+      750,
+      0,
+      100
+    ],
+    "player_yaw": 0,
+    "tag": "MordenArenaStart",
+    "boss": [
+      1850,
+      0,
+      135
+    ],
+    "boss_yaw": 180,
+    "boss_scale": 1.5
+  },
+  "save_success": true,
+  "source_hashes_after": {
+    "L_Arena_Art": "430c0ce917ea1c6322532b42beb3e5246fd83ec6ffc798068944d8274e7aef24",
+    "L_Arena_Blockout": "34787d0ee86defaf274b956c7fcb035db1f6c330a45506221445f8d41d89a4e1",
+    "L_Tutorial_Blockout": "a77d8f94498615ffa90eff80e5f394c98614a62053cd667469be16adf49c3f87",
+    "L_Env_Sky": "9a49c4271eca29cc0cb12d9e3a42e0c2de979b0b69e0f41bfcde9c091005cf79",
+    "L_Main": "96ed8f57718694b4c286f10033cf5b38e96ccf445b559c0fd0160779f46975b5"
+  },
+  "actor_count": 1857,
+  "levels": {
+    "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:PersistentLevel": 2,
+    "/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel": 347,
+    "/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Blockout.L_Arena_Blockout:PersistentLevel": 4,
+    "/Game/ProjectMorden/External/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel": 351,
+    "/Game/ProjectMorden/External/YOONG/Maps/L_Env_Sky.L_Env_Sky:PersistentLevel": 1153
+  },
+  "player_starts": [
+    {
+      "label": "PlayerStart_MordenArena",
+      "tag": "MordenArenaStart",
+      "level": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:PersistentLevel",
+      "location": "<Struct 'Vector' (0x000002919D821D20) {x: 750.000000, y: 0.000000, z: 100.000000}>"
+    },
+    {
+      "label": "PlayerStart_Arena",
+      "tag": "None",
+      "level": "/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+      "location": "<Struct 'Vector' (0x000002919D842F90) {x: 750.000000, y: 0.000000, z: 100.000000}>"
+    },
+    {
+      "label": "PlayerStart_Tutorial",
+      "tag": "None",
+      "level": "/Game/ProjectMorden/External/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel",
+      "location": "<Struct 'Vector' (0x000002919D860D30) {x: -10150.000000, y: -6103.600000, z: 1301.000000}>"
+    }
+  ],
+  "proxies": [
+    {
+      "label": "Proxy_Player_1p8m",
+      "editor_only": false,
+      "hidden": true
+    },
+    {
+      "label": "Proxy_Morden_2p7m",
+      "editor_only": false,
+      "hidden": true
+    }
+  ],
+  "floor_probes": [
+    {
+      "xy": [
+        750,
+        0
+      ],
+      "hit": "(FaceIndex=-1,Time=0.500000,Distance=500.000000,Location=(X=750.000000,Y=0.000000,Z=0.000000),ImpactPoint=(X=750.000000,Y=0.000000,Z=0.000000),Normal=(X=0.000000,Y=-0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=-0.000000,Z=1.000000),TraceStart=(X=750.000000,Y=0.000000,Z=500.000000),TraceEnd=(X=750.000000,Y=0.000000,Z=-500.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=None,HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    },
+    {
+      "xy": [
+        1850,
+        0
+      ],
+      "hit": "(FaceIndex=-1,Time=0.500000,Distance=500.000000,Location=(X=1850.000000,Y=0.000000,Z=0.000000),ImpactPoint=(X=1850.000000,Y=0.000000,Z=0.000000),Normal=(X=0.000000,Y=-0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=-0.000000,Z=1.000000),TraceStart=(X=1850.000000,Y=0.000000,Z=500.000000),TraceEnd=(X=1850.000000,Y=0.000000,Z=-500.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=None,HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    },
+    {
+      "xy": [
+        1250,
+        0
+      ],
+      "hit": "(FaceIndex=-1,Time=0.500000,Distance=500.000000,Location=(X=1250.000000,Y=0.000000,Z=0.000000),ImpactPoint=(X=1250.000000,Y=0.000000,Z=0.000000),Normal=(X=0.000000,Y=-0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=-0.000000,Z=1.000000),TraceStart=(X=1250.000000,Y=0.000000,Z=500.000000),TraceEnd=(X=1250.000000,Y=0.000000,Z=-500.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=None,HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel.StaticMeshActor_25.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+    }
+  ]
+}

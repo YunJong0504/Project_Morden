@@ -6,10 +6,30 @@
 #include "GameFramework/PlayerController.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Blueprint/UserWidget.h"
+#include "GameFramework/PlayerStart.h"
+#include "EngineUtils.h"
 
 AProject_MordenGameMode::AProject_MordenGameMode()
 {
 	// stub
+}
+
+AActor* AProject_MordenGameMode::ChoosePlayerStart_Implementation(AController* Player)
+{
+	//[전용 시작 지점 검색] 우리 맵에 배치한 태그 지점을 우선 선택한다.
+	for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
+	{
+		APlayerStart* Start = *It;
+
+		if (IsValid(Start)
+			&& Start->PlayerStartTag == FName(TEXT("MordenArenaStart")))
+		{
+			return Start;
+		}
+	}
+
+	//[기존 맵 호환] 전용 지점이 없으면 기본 선택 방식을 사용한다.
+	return Super::ChoosePlayerStart_Implementation(Player);
 }
 
 EMordenGamePhase AProject_MordenGameMode::GetCurrentPhase() const

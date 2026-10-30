@@ -35,6 +35,9 @@ public:
 	/** Constructor */
 	AProject_MordenGameMode();
 
+	//[시작 지점 선택] 우리 맵의 전용 시작 지점을 우선 사용한다.
+	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
+
 	//[진행 상태 조회] 현재 게임 단계를 반환한다. 상태는 변경하지 않는다.
 	UFUNCTION(BlueprintPure, Category="Game Flow")
 	EMordenGamePhase GetCurrentPhase() const;

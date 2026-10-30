@@ -1,0 +1,54 @@
+{
+  "count": 1856,
+  "levels": {
+    "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:PersistentLevel": 2,
+    "/Game/ProjectMorden/External/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel": 351,
+    "/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Blockout.L_Arena_Blockout:PersistentLevel": 4,
+    "/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel": 346,
+    "/Game/ProjectMorden/External/YOONG/Maps/L_Env_Sky.L_Env_Sky:PersistentLevel": 1153
+  },
+  "gameplay": [
+    {
+      "label": "PlayerStart_MordenArena",
+      "location": [
+        1550.0,
+        0.0,
+        100.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "level": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:PersistentLevel",
+      "tag": "MordenArenaStart"
+    },
+    {
+      "label": "MordenBoss_Main",
+      "location": [
+        1850.0,
+        0.0,
+        135.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "level": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:PersistentLevel"
+    }
+  ],
+  "proxies": [
+    "Proxy_Player_1p8m"
+  ]
+}
