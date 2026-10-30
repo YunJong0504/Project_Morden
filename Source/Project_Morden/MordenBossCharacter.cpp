@@ -116,6 +116,14 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
 
         //[사망 반응 정리] 반응 상태와 플레이어에게 부여한 강화 기회를 함께 정리한다.
         FinishParryReaction();
+
+        //[사망 시 강화 피격 정리] 반응 상태를 풀고 재생 중인 동작을 멈춘다.
+        FinishEmpoweredHitReaction();
+
+        if (EmpoweredHitReactMontage)
+        {
+            StopAnimMontage(EmpoweredHitReactMontage);
+        }
 		
         //[사망 반응 중단] 재생 중인 패링 반응 몽타주를 멈춘다.
         if (ParryReactMontage)
@@ -151,7 +159,8 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
 void AMordenBossCharacter::StartAttack()
 {
     //[공격 조건] 사망·공격·패링 반응 중이거나 몽타주가 없으면 시작하지 않는다.
-    if (bIsDead || bIsAttacking || bIsParryReacting || CurrentDashState != EMordenDashState::None ||!AttackMontage)
+    if (bIsDead || bIsAttacking || bIsParryReacting || bIsEmpoweredHitReacting
+        || CurrentDashState != EMordenDashState::None || !AttackMontage)
     {
         return;
     }
@@ -272,7 +281,7 @@ void AMordenBossCharacter::UpdateAttackTrace()
 void AMordenBossCharacter::ReactToParry(AProject_MordenCharacter* Player)
 {
     //[반응 조건] 사망했거나 이미 패링 반응 중이면 중복 처리하지 않는다.
-	if (bIsDead || bIsParryReacting)
+    if (bIsDead || bIsParryReacting || bIsEmpoweredHitReacting)
 	{
 		return;
 	}
@@ -361,6 +370,84 @@ void AMordenBossCharacter::FinishParryHitStop()
     }
 }
 
+void AMordenBossCharacter::FinishEmpoweredHitReaction()
+{
+    //[중복 종료 방지] 반응 중일 때만 종료 처리한다.
+    if (!bIsEmpoweredHitReacting)
+    {
+        return;
+    }
+
+    bIsEmpoweredHitReacting = false;
+
+    //[다음 행동 대기] 살아 있으면 기존 행동 후 대기를 적용한다.
+    if (!bIsDead && CurrentHealth > 0.f)
+    {
+        AttackWaitRemaining = FMath::Max(AttackWaitDuration, 0.01f);
+    }
+}
+
+void AMordenBossCharacter::ReactToEmpoweredThrust()
+{
+    //[반응 조건] 살아 있고 돌진 중이 아닐 때 한 번만 시작한다.
+    if (bIsDead || CurrentHealth <= 0.f || bIsEmpoweredHitReacting || CurrentDashState != EMordenDashState::None)
+    {
+        return;
+    }
+
+    //[반응 시작] 기존 반응을 정리하기 전에 새 반응 상태를 기록한다.
+    bIsEmpoweredHitReacting = true;
+    bIsAttackWindowActive = false;
+    bIsAttacking = false;
+    HitActorsThisAttack.Reset();
+
+    GetCharacterMovement()->StopMovementImmediately();
+    ConsumeMovementInputVector();
+
+    //[패링 반응 정리] 히트스톱과 남은 강화 기회를 정리한다.
+    FinishParryReaction();
+
+    UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+
+    if (!AnimInstance)
+    {
+        FinishEmpoweredHitReaction();
+        return;
+    }
+
+    //[기존 반응 중단] 이전 종료 신호를 해제하고 패링 반응을 멈춘다.
+    if (ParryReactMontage)
+    {
+        FOnMontageEnded EmptyDelegate;
+        AnimInstance->Montage_SetEndDelegate(EmptyDelegate, ParryReactMontage);
+        AnimInstance->Montage_Stop(0.1f, ParryReactMontage);
+    }
+
+    //[전용 반응 재생] 동작이 없거나 재생에 실패하면 상태를 복구한다.
+    if (!EmpoweredHitReactMontage || AnimInstance->Montage_Play(EmpoweredHitReactMontage) <= 0.f)
+    {
+        FinishEmpoweredHitReaction();
+        return;
+    }
+
+    //[종료 연결] 실제 몽타주 종료 시 반응 상태를 정리한다.
+    FOnMontageEnded EndDelegate;
+    EndDelegate.BindUObject(this, &AMordenBossCharacter::OnEmpoweredHitReactMontageEnded);
+    AnimInstance->Montage_SetEndDelegate(EndDelegate, EmpoweredHitReactMontage);
+}
+
+void AMordenBossCharacter::OnEmpoweredHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted)
+{
+    //[종료 대상 확인] 강화 피격 몽타주의 종료 신호만 처리한다.
+    if (Montage != EmpoweredHitReactMontage)
+    {
+        return;
+    }
+
+    //[반응 종료] 정상 종료·중단 모두 반응 상태를 정리한다.
+    FinishEmpoweredHitReaction();
+}
+
 void AMordenBossCharacter::FinishParryReaction()
 {
     //[히트스톱 정리] 반응 종료나 사망 시 애니메이션 정지가 남지 않게 한다.
@@ -399,7 +486,9 @@ bool AMordenBossCharacter::IsParryReactionActive() const
 void AMordenBossCharacter::UpdateApproach(float DeltaTime)
 {
     //[접근 차단] 사망·공격·패링 반응 중이거나 대상이 없으면 이동을 멈춘다.
-    if (bIsDead || bIsAttacking || bIsParryReacting || !TargetPlayer.IsValid() || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
+    if (bIsDead || bIsAttacking || bIsParryReacting || bIsEmpoweredHitReacting
+        || !TargetPlayer.IsValid()
+        || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
     {
         GetCharacterMovement()->StopMovementImmediately();
         ConsumeMovementInputVector();
@@ -440,8 +529,10 @@ void AMordenBossCharacter::UpdateApproach(float DeltaTime)
 void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
 {
     //[자동 공격 차단] 사망·공격·패링 반응 중이거나 대상이 없으면 처리하지 않는다.
-    if (bIsDead || bIsAttacking || bIsParryReacting || CurrentDashState != EMordenDashState::None
-        || !TargetPlayer.IsValid() || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
+    if (bIsDead || bIsAttacking || bIsParryReacting || bIsEmpoweredHitReacting
+        || CurrentDashState != EMordenDashState::None
+        || !TargetPlayer.IsValid()
+        || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
     {
         return;
     }
@@ -497,7 +588,8 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
 void AMordenBossCharacter::UpdateAutoDash()
 {
     //[자동 돌진 조건] 기존 행동과 행동 후 대기가 끝나야 시작한다.
-    if (bIsDead || bIsAttacking || bIsParryReacting || CurrentDashState != EMordenDashState::None || AttackWaitRemaining > 0.f)
+    if (bIsDead || bIsAttacking || bIsParryReacting || bIsEmpoweredHitReacting
+        || CurrentDashState != EMordenDashState::None || AttackWaitRemaining > 0.f)
     {
         return;
     }
@@ -515,7 +607,8 @@ void AMordenBossCharacter::UpdateAutoDash()
 void AMordenBossCharacter::StartDash()
 {
     //[돌진 시작 차단] 사망·공격·패링 반응·돌진 진행 중에는 시작하지 않는다.
-    if (bIsDead || bIsAttacking || bIsParryReacting || CurrentDashState != EMordenDashState::None || !TargetPlayer.IsValid())
+    if (bIsDead || bIsAttacking || bIsParryReacting || bIsEmpoweredHitReacting
+        || CurrentDashState != EMordenDashState::None || !TargetPlayer.IsValid())
     {
         return;
     }

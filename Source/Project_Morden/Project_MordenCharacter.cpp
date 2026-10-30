@@ -1162,8 +1162,19 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 	//[공격 피해 계산] 해당 보스에게만 기본 피해의 3배를 적용한다.
 	const float DamageToApply = AttackDamage * (bApplyEmpoweredDamage ? 3.f : 1.f);
 
-	//[공격 피해 전달] 중복 검사를 통과한 대상에게 계산된 피해를 전달한다.
-	UGameplayStatics::ApplyDamage(HitActor,	DamageToApply, GetController(), this, UDamageType::StaticClass());
+	//[강화 피격 대상 보관] 피해 처리 중 강화 정보가 정리되어도 대상을 유지한다.
+	TWeakObjectPtr<AMordenBossCharacter> EmpoweredHitBoss =
+		bApplyEmpoweredDamage ? Cast<AMordenBossCharacter>(HitActor) : nullptr;
+
+	//[공격 피해 전달] 실제로 적용된 피해량을 확인한다.
+	const float AppliedDamage = UGameplayStatics::ApplyDamage(
+		HitActor, DamageToApply, GetController(), this, UDamageType::StaticClass());
+
+	//[강화 피격 반응] 강화 피해가 실제 적용된 보스에게만 반응을 요청한다.
+	if (AppliedDamage > 0.f && EmpoweredHitBoss.IsValid())
+	{
+		EmpoweredHitBoss->ReactToEmpoweredThrust();
+	}
 
 	//[충돌 확인] 처음 맞힌 대상의 표시 이름만 출력한다.
 	if (GEngine)

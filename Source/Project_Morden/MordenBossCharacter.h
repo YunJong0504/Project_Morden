@@ -50,6 +50,9 @@ public:
 	//[보스 패링 반응] 패링 성공 시 현재 공격을 중단하고 반응 상태로 전환한다.
 	void ReactToParry(AProject_MordenCharacter* Player);
 
+	//[강화 찌르기 피격 반응] 강화 공격을 맞으면 전용 반응을 시작한다.
+	void ReactToEmpoweredThrust();
+
 	//[패링 반응 조회] 살아 있는 보스가 패링 반응 중인지 반환한다.
 	UFUNCTION(BlueprintPure, Category="Combat|Parry")
 	bool IsParryReactionActive() const;
@@ -181,6 +184,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Parry")
 	UAnimMontage* ParryReactMontage = nullptr;
 
+	//[강화 찌르기 피격 동작] 강화 찌르기에 맞았을 때 재생할 몽타주.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|HitReact")
+	UAnimMontage* EmpoweredHitReactMontage = nullptr;
+
 	//[보스 공격 상태] 공격 재생 중 중복 공격을 막는다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
 	bool bIsAttacking = false;
@@ -188,6 +195,10 @@ protected:
 	//[보스 패링 반응] 패링당한 뒤 반응 중인지 기록하고 새 공격을 막는다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat|Parry")
 	bool bIsParryReacting = false;
+
+	//[강화 피격 반응 상태] 반응 중 접근·회전·새 공격을 막는다.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|HitReact")
+	bool bIsEmpoweredHitReacting = false;
 
 	//[패링 성공 플레이어] 반응 종료 시 강화 기회를 회수할 대상을 기록한다.
 	UPROPERTY(Transient)
@@ -198,6 +209,12 @@ protected:
 
 	//[패링 반응 동작 종료] 몽타주가 끝나거나 중단되면 반응 상태를 정리한다.
 	void OnParryReactMontageEnded(UAnimMontage* Montage, bool bInterrupted);
+
+	//[강화 피격 반응 종료] 반응 상태를 정리하고 다음 행동 대기를 시작한다.
+	void FinishEmpoweredHitReaction();
+
+	//[강화 피격 동작 종료] 몽타주 종료·중단 시 반응을 정리한다.
+	void OnEmpoweredHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
 	//[보스 공격 판정] 몽타주의 공격 구간에서만 피해 검사를 허용한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat")
