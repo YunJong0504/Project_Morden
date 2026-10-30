@@ -2,6 +2,10 @@
 
 #include "Project_MordenGameMode.h"
 #include "Kismet/GameplayStatics.h"
+#include "Project_MordenCharacter.h"
+#include "GameFramework/PlayerController.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Blueprint/UserWidget.h"
 
 AProject_MordenGameMode::AProject_MordenGameMode()
 {
@@ -30,6 +34,117 @@ void AProject_MordenGameMode::RestartCurrentLevel()
 		return;
 	}
 
+	//[사망 전환 정리] 남아 있는 예약과 재도전 화면을 제거한다.
+	GetWorldTimerManager().ClearTimer(PlayerDeathSequenceTimerHandle);
+	bIsPlayerDeathSequenceActive = false;
+
+	if (IsValid(RetryScreenWidget))
+	{
+		RetryScreenWidget->RemoveFromParent();
+		RetryScreenWidget = nullptr;
+	}
+
+	//[게임 조작 복원] 화면 조작을 끝내고 게임 입력으로 되돌린다.
+	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
+
+	if (IsValid(PlayerController))
+	{
+		PlayerController->SetInputMode(FInputModeGameOnly());
+		PlayerController->bShowMouseCursor = false;
+
+		//[화면 페이드 복원] 재시작 전에 검은 화면 유지 상태를 해제한다.
+		if (IsValid(PlayerController->PlayerCameraManager))
+		{
+			PlayerController->PlayerCameraManager->StopCameraFade();
+		}
+	}
+
 	//[맵 재시작] 현재 맵을 다시 불러와 배치된 초기 상태로 시작한다.
 	UGameplayStatics::OpenLevel(this, FName(*CurrentLevelName), true);
+}
+
+void AProject_MordenGameMode::HandlePlayerDeath()
+{
+	//[중복 전환 차단] 이미 사망 연출이나 재도전·엔딩 단계라면 처리하지 않는다.
+	if (bIsPlayerDeathSequenceActive || CurrentPhase == EMordenGamePhase::RetryScreen || CurrentPhase == EMordenGamePhase::Ending
+		|| CurrentPhase == EMordenGamePhase::EndScreen)
+	{
+		return;
+	}
+
+	//[실제 사망 확인] 플레이어가 사망한 경우에만 전환을 시작한다.
+	AProject_MordenCharacter* Player = Cast<AProject_MordenCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
+
+	if (!IsValid(Player) || Player->GetCurrentActionState() != EMordenActionState::Dead)
+	{
+		return;
+	}
+
+	bIsPlayerDeathSequenceActive = true;
+
+	//[사망 동작 대기] 지정 시간이 지나면 화면 페이드를 시작한다.
+	GetWorldTimerManager().SetTimer(PlayerDeathSequenceTimerHandle, this, &AProject_MordenGameMode::FinishPlayerDeathSequence,
+		FMath::Max(DeathAnimationDuration, 0.01f), false);
+}
+
+void AProject_MordenGameMode::FinishPlayerDeathSequence()
+{
+	//[진행 확인] 사망 전환 중일 때만 페이드를 시작한다.
+	if (!bIsPlayerDeathSequenceActive)
+	{
+		return;
+	}
+
+	const float FadeDuration = FMath::Max(DeathFadeDuration, 0.01f);
+
+	//[사망 화면 페이드] 검은 화면으로 전환하고 어두운 상태를 유지한다.
+	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
+
+	if (IsValid(PlayerController) && IsValid(PlayerController->PlayerCameraManager))
+	{
+		PlayerController->PlayerCameraManager->StartCameraFade(
+			0.f, 1.f, FadeDuration, FLinearColor::Black, false, true);
+	}
+
+	//[재도전 화면 예약] 페이드가 끝나면 재도전 화면을 표시한다.
+	GetWorldTimerManager().SetTimer(PlayerDeathSequenceTimerHandle,	this, &AProject_MordenGameMode::ShowRetryScreen,
+		FadeDuration, false);
+}
+
+void AProject_MordenGameMode::ShowRetryScreen()
+{
+	//[중복 표시 차단] 사망 전환 중일 때 한 번만 표시한다.
+	if (!bIsPlayerDeathSequenceActive || IsValid(RetryScreenWidget))
+	{
+		return;
+	}
+
+	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
+
+	//[화면 준비 확인] 플레이어 컨트롤러와 지정된 위젯이 필요하다.
+	if (!IsValid(PlayerController) || !RetryScreenWidgetClass)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("재도전 화면의 컨트롤러 또는 위젯 클래스가 없습니다."));
+		return;
+	}
+
+	RetryScreenWidget =	CreateWidget<UUserWidget>(PlayerController, RetryScreenWidgetClass);
+
+	if (!IsValid(RetryScreenWidget))
+	{
+		return;
+	}
+
+	//[재도전 단계 전환] 생성한 화면을 표시하고 사망 대기를 종료한다.
+	SetCurrentPhase(EMordenGamePhase::RetryScreen);
+	bIsPlayerDeathSequenceActive = false;
+	GetWorldTimerManager().ClearTimer(PlayerDeathSequenceTimerHandle);
+
+	RetryScreenWidget->AddToViewport(100);
+
+	//[화면 조작] 게임 입력 대신 재도전 화면을 조작하게 한다.
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(RetryScreenWidget->TakeWidget());
+	PlayerController->SetInputMode(InputMode);
+	PlayerController->bShowMouseCursor = true;
 }

@@ -4,7 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
+#include "TimerManager.h"
 #include "Project_MordenGameMode.generated.h"
+
+class UUserWidget;
 
 //[진행 상태] 게임 흐름을 구분하는 상태 목록. 전환 기능은 이후에 구현한다.
 UENUM(BlueprintType)
@@ -44,7 +47,39 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Game Flow")
 	void RestartCurrentLevel();
 
+	//[플레이어 사망 처리] 사망 연출 후 재도전 화면으로 전환을 준비한다.
+	UFUNCTION(BlueprintCallable, Category="Game Flow")
+	void HandlePlayerDeath();
+
 protected:
+	//[사망 연출 대기 종료] 대기가 끝나면 재도전 화면 단계로 전환한다.
+	void FinishPlayerDeathSequence();
+
+	//[재도전 화면 표시] 화면 전환이 끝나면 재도전 단계와 UI를 활성화한다.
+	void ShowRetryScreen();
+
+	//[사망 전환 진행 여부] 사망 연출 대기가 중복으로 시작되는 것을 막는다.
+	bool bIsPlayerDeathSequenceActive = false;
+
+	//[사망 연출 타이머] 재도전 화면으로 전환하기 전 대기를 관리한다.
+	FTimerHandle PlayerDeathSequenceTimerHandle;
+
+	//[사망 동작 표시 시간] 화면을 어둡게 하기 전 사망 동작을 보여줄 시간(초).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|Death", meta=(ClampMin="0.01", UIMin="0.01"))
+	float DeathAnimationDuration = 2.5f;
+
+	//[사망 화면 전환 시간] 화면을 완전히 어둡게 만드는 시간(초).
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|Death", meta=(ClampMin="0.01", UIMin="0.01"))
+	float DeathFadeDuration = 0.5f;
+
+	//[재도전 화면 종류] 블루프린트에서 사용할 위젯 클래스를 지정한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|UI")
+	TSubclassOf<UUserWidget> RetryScreenWidgetClass;
+
+	//[생성된 재도전 화면] 표시 중인 위젯을 보관하고 중복 생성을 막는다.
+	UPROPERTY(Transient)
+	UUserWidget* RetryScreenWidget = nullptr;
+
 	//[진행 상태] 현재 게임 단계. 상태 전환 기능은 이후에 구현한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Game Flow")
 	EMordenGamePhase CurrentPhase = EMordenGamePhase::StartScreen;

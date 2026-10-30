@@ -21,6 +21,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/DamageType.h"
 #include "MordenBossCharacter.h"
+#include "Project_MordenGameMode.h"
 #include "GameFramework/RootMotionSource.h"
 
 AProject_MordenCharacter::AProject_MordenCharacter()
@@ -1233,6 +1234,14 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 		if (AnimInstance && DeathMontage)
 		{
 			AnimInstance->Montage_Play(DeathMontage);
+		}
+
+		//[사망 진행 알림] 사망 동작 후 재도전 화면으로 넘어가도록 요청한다.
+		AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+
+		if (IsValid(GameMode))
+		{
+			GameMode->HandlePlayerDeath();
 		}
 	}
 	else
