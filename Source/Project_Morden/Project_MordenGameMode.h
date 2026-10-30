@@ -64,6 +64,9 @@ protected:
 	//[게임 시작] 맵에 맞느 초기 진행 단계를 준비한다.
 	virtual void BeginPlay() override;
 
+	//[게임 안내 화면 생성] HUD를 생성해 화면에 한 번만 표시한다.
+	void CreateGameHUD();
+
 	//[사망 연출 대기 종료] 대기가 끝나면 재도전 화면 단계로 전환한다.
 	void FinishPlayerDeathSequence();
 
@@ -87,6 +90,14 @@ protected:
 	//[재도전 화면 종류] 블루프린트에서 사용할 위젯 클래스를 지정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|UI")
 	TSubclassOf<UUserWidget> RetryScreenWidgetClass;
+
+	//[게임 안내 화면 종류] 첫 패링 안내 등을 표시할 위젯을 지정한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|UI")
+	TSubclassOf<UUserWidget> GameHUDWidgetClass;
+
+	//[생성된 게임 안내 화면] 표시 중인 HUD를 보관한다.
+	UPROPERTY(Transient)
+	UUserWidget* GameHUDWidget = nullptr;
 
 	//[생성된 재도전 화면] 표시 중인 위젯을 보관하고 중복 생성을 막는다.
 	UPROPERTY(Transient)

@@ -18,6 +18,9 @@ void AProject_MordenGameMode::BeginPlay()
 {
 	Super::BeginPlay();
 
+	//[게임 안내 표시] 게임 시작 시 HUD를 한 번 생성한다.
+	CreateGameHUD();
+
 	//[메인 맵 시작] 전용 시작 지점이 있으면 첫 패링 단계로 시작한다.
 	for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
 	{
@@ -77,6 +80,13 @@ void AProject_MordenGameMode::RestartCurrentLevel()
 	//[사망 전환 정리] 남아 있는 예약과 재도전 화면을 제거한다.
 	GetWorldTimerManager().ClearTimer(PlayerDeathSequenceTimerHandle);
 	bIsPlayerDeathSequenceActive = false;
+
+	//[재시작 안내 정리] 이전 맵의 HUD가 남지 않도록 제거한다.
+	if (IsValid(GameHUDWidget))
+	{
+		GameHUDWidget->RemoveFromParent();
+		GameHUDWidget = nullptr;
+	}
 
 	if (IsValid(RetryScreenWidget))
 	{
@@ -187,6 +197,13 @@ void AProject_MordenGameMode::ShowRetryScreen()
 	bIsPlayerDeathSequenceActive = false;
 	GetWorldTimerManager().ClearTimer(PlayerDeathSequenceTimerHandle);
 
+	//[게임 안내 정리] 재도전 화면에서는 기존 HUD를 제거한다.
+	if (IsValid(GameHUDWidget))
+	{
+		GameHUDWidget->RemoveFromParent();
+		GameHUDWidget = nullptr;
+	}
+
 	RetryScreenWidget->AddToViewport(100);
 
 	//[화면 조작] 게임 입력 대신 재도전 화면을 조작하게 한다.
@@ -222,4 +239,29 @@ void AProject_MordenGameMode::HandleFirstParryFailure()
 
 	//[실패 화면 전환] 사망 동작 대기 없이 페이드부터 시작한다.
 	FinishPlayerDeathSequence();
+}
+
+void AProject_MordenGameMode::CreateGameHUD()
+{
+	//[중복 생성 차단] 이미 표시 중이거나 지정한 위젯이 없으면 생성하지 않는다.
+	if (IsValid(GameHUDWidget) || !GameHUDWidgetClass)
+	{
+		return;
+	}
+
+	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
+
+	if (!IsValid(PlayerController))
+	{
+		return;
+	}
+
+	//[안내 화면 생성] 게임 조작을 가리지 않는 HUD를 표시한다.
+	GameHUDWidget = CreateWidget<UUserWidget>(PlayerController, GameHUDWidgetClass);
+
+	if (IsValid(GameHUDWidget))
+	{
+		GameHUDWidget->SetVisibility(ESlateVisibility::HitTestInvisible);
+		GameHUDWidget->AddToViewport(0);
+	}
 }
