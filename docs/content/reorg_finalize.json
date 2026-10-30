@@ -1,0 +1,8 @@
+{
+  "/Game/ProjectMorden/Maps/L_Practice": true,
+  "/Game/ProjectMorden/Maps/L_BossPractice": true,
+  "old_game_mode_class": "<Struct 'TopLevelAssetPath' (0x000001A19DAE4B3C) {package_name: \"/Script/CoreUObject\", asset_name: \"ObjectRedirector\"}>",
+  "old_game_mode_referencers": [
+    "/Game/ThirdPerson/Lvl_ThirdPerson"
+  ]
+}

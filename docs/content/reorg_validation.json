@@ -1,0 +1,100 @@
+{
+  "errors": [],
+  "asset_count": 294,
+  "missing_references": [
+    [
+      "/Game/ProjectMorden/Animations/A_Morden_Attack_Test",
+      "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01"
+    ],
+    [
+      "/Game/ProjectMorden/Animations/A_Player_Attack_Test",
+      "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01"
+    ]
+  ],
+  "external_game_references": [
+    [
+      "/Game/ProjectMorden/Animations/A_Morden_Attack_Test",
+      "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01"
+    ],
+    [
+      "/Game/ProjectMorden/Animations/A_Player_Attack_Test",
+      "/Game/Characters/Mannequins/Animations/EditableAnimations/LS_Attack_01"
+    ]
+  ],
+  "load_failed": [],
+  "redirectors": [],
+  "blueprints": {
+    "/Game/ProjectMorden/Blueprints/BP_ThirdPersonCharacter": {
+      "generated_class": "/Game/ProjectMorden/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+      "defaults": {
+        "attack_montage": "/Game/ProjectMorden/Animations/AM_Player_Attack_Test.AM_Player_Attack_Test",
+        "empowered_thrust_montage": "/Game/ProjectMorden/Animations/AM_Player_EmpoweredThrust_Test.AM_Player_EmpoweredThrust_Test",
+        "hit_react_montage": "/Game/ProjectMorden/Animations/AM_Player_HitReact_Test.AM_Player_HitReact_Test",
+        "death_montage": "/Game/ProjectMorden/Animations/AM_Player_Death_Test.AM_Player_Death_Test",
+        "attack_movement_distance": "70.0",
+        "attack_movement_duration": "0.20000000298023224"
+      }
+    },
+    "/Game/ProjectMorden/Blueprints/BP_ThirdPersonGameMode": {
+      "generated_class": "/Game/ProjectMorden/Blueprints/BP_ThirdPersonGameMode.BP_ThirdPersonGameMode_C",
+      "defaults": {
+        "default_pawn_class": "/Game/ProjectMorden/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+        "player_controller_class": "/Game/ProjectMorden/Blueprints/BP_ThirdPersonPlayerController.BP_ThirdPersonPlayerController_C",
+        "retry_screen_widget_class": "/Game/ProjectMorden/UI/WBP_RetryScreen.WBP_RetryScreen_C",
+        "death_animation_duration": "2.5",
+        "death_fade_duration": "0.5"
+      }
+    },
+    "/Game/ProjectMorden/Blueprints/BP_ThirdPersonPlayerController": {
+      "generated_class": "/Game/ProjectMorden/Blueprints/BP_ThirdPersonPlayerController.BP_ThirdPersonPlayerController_C"
+    },
+    "/Game/ProjectMorden/Blueprints/BP_MordenBoss_Test": {
+      "generated_class": "/Game/ProjectMorden/Blueprints/BP_MordenBoss_Test.BP_MordenBoss_Test_C",
+      "defaults": {
+        "attack_montage": "/Game/ProjectMorden/Animations/AM_Morden_Attack_Test.AM_Morden_Attack_Test",
+        "parry_react_montage": "/Game/ProjectMorden/Animations/AM_Morden_ParryReact_Test.AM_Morden_ParryReact_Test",
+        "empowered_hit_react_montage": "/Game/ProjectMorden/Animations/AM_Morden_EmpoweredHitReact_Test.AM_Morden_EmpoweredHitReact_Test",
+        "max_health": "300.0"
+      }
+    },
+    "/Game/ProjectMorden/Animations/ABP_Player": {
+      "generated_class": "/Game/ProjectMorden/Animations/ABP_Player.ABP_Player_C"
+    },
+    "/Game/ProjectMorden/Animations/ABP_Morden_Test": {
+      "generated_class": "/Game/ProjectMorden/Animations/ABP_Morden_Test.ABP_Morden_Test_C"
+    },
+    "/Game/ProjectMorden/UI/WBP_RetryScreen": {
+      "generated_class": "/Game/ProjectMorden/UI/WBP_RetryScreen.WBP_RetryScreen_C"
+    }
+  },
+  "maps": {
+    "/Game/ProjectMorden/Maps/L_Practice": {
+      "actors": 19,
+      "levels": {
+        "/Game/ProjectMorden/Maps/L_Practice.L_Practice:PersistentLevel": 19
+      },
+      "reinst_actors": [],
+      "world_game_mode": "<Object '/Game/ProjectMorden/Blueprints/BP_ThirdPersonGameMode.BP_ThirdPersonGameMode_C' (0x000001BCED4D0700) Class 'BlueprintGeneratedClass'>"
+    },
+    "/Game/ProjectMorden/Maps/L_BossPractice": {
+      "actors": 11,
+      "levels": {
+        "/Game/ProjectMorden/Maps/L_BossPractice.L_BossPractice:PersistentLevel": 11
+      },
+      "reinst_actors": [],
+      "world_game_mode": "<Object '/Game/ProjectMorden/Blueprints/BP_ThirdPersonGameMode.BP_ThirdPersonGameMode_C' (0x000001BCED4D0700) Class 'BlueprintGeneratedClass'>"
+    },
+    "/Game/ProjectMorden/External/YOONG/Maps/L_Main": {
+      "actors": 1863,
+      "levels": {
+        "/Game/ProjectMorden/External/YOONG/Maps/L_Main.L_Main:PersistentLevel": 8,
+        "/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Blockout.L_Arena_Blockout:PersistentLevel": 4,
+        "/Game/ProjectMorden/External/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel": 347,
+        "/Game/ProjectMorden/External/YOONG/Maps/L_Env_Sky.L_Env_Sky:PersistentLevel": 1153,
+        "/Game/ProjectMorden/External/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel": 351
+      },
+      "reinst_actors": [],
+      "world_game_mode": "None"
+    }
+  }
+}
