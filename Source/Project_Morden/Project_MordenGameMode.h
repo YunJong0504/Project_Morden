@@ -64,6 +64,9 @@ protected:
 	//[게임 시작] 맵에 맞느 초기 진행 단계를 준비한다.
 	virtual void BeginPlay() override;
 
+	//[플레이 종료] 슬로모션과 남아 있는 전환 예약을 정리한다.
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+
 	//[게임 안내 화면 생성] HUD를 생성해 화면에 한 번만 표시한다.
 	void CreateGameHUD();
 
@@ -86,6 +89,10 @@ protected:
 	//[사망 화면 전환 시간] 화면을 완전히 어둡게 만드는 시간(초).
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|Death", meta=(ClampMin="0.01", UIMin="0.01"))
 	float DeathFadeDuration = 0.5f;
+
+	//[첫 패링 시간 배율] 첫 패링 구간의 진행 속도. 1이면 정상 속도다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Game Flow|FirstParry", meta = (ClampMin = "0.05", ClampMax = "1.0", UIMin = "0.05", UIMax = "1.0"))
+	float FirstParryTimeDilation = 0.4f;
 
 	//[재도전 화면 종류] 블루프린트에서 사용할 위젯 클래스를 지정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|UI")

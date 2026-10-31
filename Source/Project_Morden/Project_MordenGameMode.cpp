@@ -37,6 +37,18 @@ void AProject_MordenGameMode::BeginPlay()
 	SetCurrentPhase(EMordenGamePhase::Combat);
 }
 
+void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	//[종료 예약 정리] 사망·재도전 전환 예약을 제거한다.
+	GetWorldTimerManager().ClearTimer(PlayerDeathSequenceTimerHandle);
+	bIsPlayerDeathSequenceActive = false;
+
+	//[종료 시간 복원] 슬로모션 상태로 플레이를 종료해도 정상 속도로 정리한다.
+	UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
+
+	Super::EndPlay(EndPlayReason);
+}
+
 AActor* AProject_MordenGameMode::ChoosePlayerStart_Implementation(AController* Player)
 {
 	//[전용 시작 지점 검색] 우리 맵에 배치한 태그 지점을 우선 선택한다.
@@ -65,6 +77,14 @@ void AProject_MordenGameMode::SetCurrentPhase(EMordenGamePhase NewPhase)
 {
 	//[진행 상태 변경] 전달받은 새 단계를 현재 상태에 저장한다.
 	CurrentPhase = NewPhase;
+
+	//[진행 단계별 시간 배율] 첫 패링에서만 느리게 하고 나머지는 정상 속도로 복원한다.
+	const float TimeDilation =
+		CurrentPhase == EMordenGamePhase::FirstParry
+		? FMath::Clamp(FirstParryTimeDilation, 0.05f, 1.f)
+		: 1.f;
+
+	UGameplayStatics::SetGlobalTimeDilation(this, TimeDilation);
 }
 
 void AProject_MordenGameMode::RestartCurrentLevel()
@@ -76,6 +96,9 @@ void AProject_MordenGameMode::RestartCurrentLevel()
 	{
 		return;
 	}
+
+	//[재시작 시간 복원] 이전 구간의 슬로모션이 남지 않게 한다.
+	UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 
 	//[사망 전환 정리] 남아 있는 예약과 재도전 화면을 제거한다.
 	GetWorldTimerManager().ClearTimer(PlayerDeathSequenceTimerHandle);
@@ -129,6 +152,9 @@ void AProject_MordenGameMode::HandlePlayerDeath()
 	{
 		return;
 	}
+
+	//[사망 시간 복원] 사망 연출과 재도전 대기는 정상 속도로 진행한다.
+	UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 
 	bIsPlayerDeathSequenceActive = true;
 
