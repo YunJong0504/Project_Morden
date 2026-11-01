@@ -156,6 +156,14 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
         {
 			StopAnimMontage(AttackMontage);
         }
+
+        //[보스 처치 알림] 사망 정리가 끝나면 게임모드에 엔딩 전환을 요청한다.
+        AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+
+        if (IsValid(GameMode))
+        {
+            GameMode->HandleBossDefeated();
+        }
     }
 
     //[피해 알림] 부모의 기본 피해 처리와 블루프린트 이벤트를 실행한다.

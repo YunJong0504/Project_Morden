@@ -60,6 +60,9 @@ public:
 	//[첫 패링 실패] 실패하면 재도전 화면 전환을 시작한다.
 	void HandleFirstParryFailure();
 
+	//[보스 처치 처리] 보스를 처치하면 엔딩 단계로 전환한다.
+	void HandleBossDefeated();
+
 protected:
 	//[게임 시작] 맵에 맞느 초기 진행 단계를 준비한다.
 	virtual void BeginPlay() override;

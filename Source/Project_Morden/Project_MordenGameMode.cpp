@@ -8,6 +8,7 @@
 #include "Blueprint/UserWidget.h"
 #include "GameFramework/PlayerStart.h"
 #include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 AProject_MordenGameMode::AProject_MordenGameMode()
 {
@@ -289,5 +290,33 @@ void AProject_MordenGameMode::CreateGameHUD()
 	{
 		GameHUDWidget->SetVisibility(ESlateVisibility::HitTestInvisible);
 		GameHUDWidget->AddToViewport(0);
+	}
+}
+
+void AProject_MordenGameMode::HandleBossDefeated()
+{
+	//[처치 전환 조건] 일반 전투 중이고 사망 전환이 진행 중이 아닐 때만 처리한다.
+	if (CurrentPhase != EMordenGamePhase::Combat || bIsPlayerDeathSequenceActive)
+	{
+		return;
+	}
+
+	//[엔딩 단계 진입] 보스 처치 이후의 진행 단계로 전환한다.
+	SetCurrentPhase(EMordenGamePhase::Ending);
+
+	//[엔딩 조작 차단] 플레이어의 이동·공격 등 새로운 입력을 막는다.
+	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
+
+	AProject_MordenCharacter* Player = Cast<AProject_MordenCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
+
+	if (IsValid(PlayerController) && IsValid(Player))
+	{
+		Player->DisableInput(PlayerController);
+
+		//[엔딩 이동 정지] 남아 있는 이동 입력과 진행 중인 이동을 멈춘다.
+		Player->ConsumeMovementInputVector();
+		Player->StopJumping();
+		Player->GetCharacterMovement()->StopMovementImmediately();
+		Player->GetCharacterMovement()->DisableMovement();
 	}
 }
