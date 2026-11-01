@@ -63,6 +63,10 @@ public:
 	//[보스 처치 처리] 보스를 처치하면 엔딩 단계로 전환한다.
 	void HandleBossDefeated();
 
+	//[엔딩 완료] 엔딩이 끝나면 종료 화면을 표시한다.
+	UFUNCTION(BlueprintCallable, Category="Game Flow")
+	void HandleEndingFinished();
+
 protected:
 	//[게임 시작] 맵에 맞느 초기 진행 단계를 준비한다.
 	virtual void BeginPlay() override;
@@ -101,6 +105,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|UI")
 	TSubclassOf<UUserWidget> RetryScreenWidgetClass;
 
+	//[종료 화면 종류] 엔딩 연출이 끝난 뒤 표시할 위젯을 지정한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|UI")
+	TSubclassOf<UUserWidget> EndScreenWidgetClass;
+
 	//[게임 안내 화면 종류] 첫 패링 안내 등을 표시할 위젯을 지정한다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|UI")
 	TSubclassOf<UUserWidget> GameHUDWidgetClass;
@@ -112,6 +120,10 @@ protected:
 	//[생성된 재도전 화면] 표시 중인 위젯을 보관하고 중복 생성을 막는다.
 	UPROPERTY(Transient)
 	UUserWidget* RetryScreenWidget = nullptr;
+
+	//[생성된 종료 화면] 표시 중인 위젯을 보관하고 중복 생성을 막는다.
+	UPROPERTY(Transient)
+	UUserWidget* EndScreenWidget = nullptr;
 
 	//[진행 상태] 현재 게임 단계. 상태 전환 기능은 이후에 구현한다.
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Game Flow")

@@ -118,6 +118,13 @@ void AProject_MordenGameMode::RestartCurrentLevel()
 		RetryScreenWidget = nullptr;
 	}
 
+	//[종료 화면 정리] 재시작할 때 이전 종료 화면을 제거한다.
+	if (IsValid(EndScreenWidget))
+	{
+		EndScreenWidget->RemoveFromParent();
+		EndScreenWidget = nullptr;
+	}
+
 	//[게임 조작 복원] 화면 조작을 끝내고 게임 입력으로 되돌린다.
 	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
 
@@ -319,4 +326,45 @@ void AProject_MordenGameMode::HandleBossDefeated()
 		Player->GetCharacterMovement()->StopMovementImmediately();
 		Player->GetCharacterMovement()->DisableMovement();
 	}
+}
+
+void AProject_MordenGameMode::HandleEndingFinished()
+{
+	//[종료 화면 조건] 엔딩 단계에서 한 번만 생성한다.
+	if (CurrentPhase != EMordenGamePhase::Ending || IsValid(EndScreenWidget) || !EndScreenWidgetClass)
+	{
+		return;
+	}
+
+	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
+
+	if (!IsValid(PlayerController))
+	{
+		return;
+	}
+
+	//[종료 화면 생성] 생성에 성공한 경우에만 다음 처리를 진행한다.
+	EndScreenWidget = CreateWidget<UUserWidget>(PlayerController, EndScreenWidgetClass);
+
+	if (!IsValid(EndScreenWidget))
+	{
+		return;
+	}
+
+	//[기존 HUD 정리] 종료 화면에 체력바 등이 남지 않도록 제거한다.
+	if (IsValid(GameHUDWidget))
+	{
+		GameHUDWidget->RemoveFromParent();
+		GameHUDWidget = nullptr;
+	}
+
+	//[종료 화면 표시] 게임 완료 단계로 전환하고 화면을 표시한다.
+	SetCurrentPhase(EMordenGamePhase::EndScreen);
+	EndScreenWidget->AddToViewport(100);
+
+	//[화면 조작] 마우스로 종료 화면을 조작하게 한다.
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(EndScreenWidget->TakeWidget());
+	PlayerController->SetInputMode(InputMode);
+	PlayerController->bShowMouseCursor = true;
 }
