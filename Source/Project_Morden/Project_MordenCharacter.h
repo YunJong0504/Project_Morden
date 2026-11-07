@@ -90,6 +90,10 @@ public:
 	//[플레이어 피해] 전달된 피해를 받아 현재 체력을 감소시킨다.
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
+	//[낙석 피격] 체력을 줄이지 않고 피격 동작과 후퇴를 시작한다.
+	UFUNCTION(BlueprintCallable, Category="Tutorial")
+	void ReactToTutorialRockfall();
+
 protected:
 
 	/** Initialize input action bindings */
@@ -150,6 +154,9 @@ protected:
 
 	//[피격 종료] 피격 몽타주가 끝나면 피격 상태 종료를 요청한다.
 	void OnHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted);
+
+	//[공통 피격 반응] 기존 행동을 정리하고 피격 동작과 후퇴를 시작한다.
+	void BeginHitReaction(AActor* DamageCauser);
 
 	//[피격 후퇴 시작] 공격자에게서 멀어지는 방향으로 밀려난다.
 	void StartHitReactKnockback(AActor* DamageCauser);

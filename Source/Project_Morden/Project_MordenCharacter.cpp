@@ -1191,6 +1191,74 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 	}
 }
 
+void AProject_MordenCharacter::ReactToTutorialRockfall()
+{
+	//[낙석 피격 조건] 사망했거나 구르기 중이면 낙석 반응을 실행하지 않는다.
+	if (CurrentHealth <= 0.f || CurrentActionState == EMordenActionState::Dead || CurrentActionState == EMordenActionState::Rolling)
+	{
+		return;
+	}
+
+	//[낙석 후퇴 방향] 공격자를 넘기지 않아 캐릭터가 바라보는 방향의 뒤로 물러난다.
+	BeginHitReaction(nullptr);
+}
+
+void AProject_MordenCharacter::BeginHitReaction(AActor* DamageCauser)
+{
+	//[피격 상태] 체력이 남아 있으면 피격 반응 상태로 전환한다.
+	SetActionState(EMordenActionState::HitReact);
+
+	//[피격 이동 정리] 이동 기준과 누적 입력을 비우고 현재 이동을 멈춘다.
+	StopMove();
+	ConsumeMovementInputVector();
+	GetCharacterMovement()->StopMovementImmediately();
+
+	//[피격 점프 정리] 누르고 있던 점프 요청을 해제한다.
+	StopJumping();
+
+	//[피격 후퇴 시작] 피해를 준 대상에게서 멀어지는 방향으로 밀려난다.
+	StartHitReactKnockback(DamageCauser);
+
+	//[피격 행동 정리] 이전 행동의 종료 예약과 타격 기록을 제거한다.
+	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+	HitActorsThisAttack.Reset();
+
+	//[피격 공격 중단] 현재 재생 중인 일반·강화 공격을 멈춘다.
+	if (ActiveAttackMontage)
+	{
+		StopAnimMontage(ActiveAttackMontage);
+	}
+
+	//[피격 재생 준비] 메시의 애니메이션 인스턴스를 가져온다.
+	UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+
+	if (AnimInstance && HitReactMontage)
+	{
+		//[연속 피격] 이전 피격의 종료 신호가 새 피격을 종료하지 않도록 해제한다.
+		FOnMontageEnded EmptyDelegate;
+		AnimInstance->Montage_SetEndDelegate(EmptyDelegate, HitReactMontage);
+
+		//[피격 재생] 재생에 성공하면 실제 종료 신호를 연결한다.
+		if (AnimInstance->Montage_Play(HitReactMontage) > 0.f)
+		{
+			FOnMontageEnded EndDelegate;
+			EndDelegate.BindUObject(this, &AProject_MordenCharacter::OnHitReactMontageEnded);
+
+			AnimInstance->Montage_SetEndDelegate(EndDelegate, HitReactMontage);
+		}
+		else
+		{
+			// [재생 실패 복구] 피격 상태에 갇히지 않도록 종료한다.
+			FinishAction(EMordenActionState::HitReact);
+		}
+	}
+	else
+	{
+		// [피격 동작 누락] 몽타주나 애니메이션 인스턴스가 없으면 상태를 복구한다.
+		FinishAction(EMordenActionState::HitReact);
+	}
+}
+
 float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
 {
 	//[피해 조건] 사망했거나 유효한 양수 피해가 아니면 무시한다.
@@ -1253,58 +1321,7 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 	}
 	else
 	{
-		//[피격 상태] 체력이 남아 있으면 피격 반응 상태로 전환한다.
-		SetActionState(EMordenActionState::HitReact);
-
-		//[피격 이동 정리] 이동 기준과 누적 입력을 비우고 현재 이동을 멈춘다.
-		StopMove();
-		ConsumeMovementInputVector();
-		GetCharacterMovement()->StopMovementImmediately();
-
-		//[피격 점프 정리] 누르고 있던 점프 요청을 해제한다.
-		StopJumping();
-
-		//[피격 후퇴 시작] 피해를 준 대상에게서 멀어지는 방향으로 밀려난다.
-		StartHitReactKnockback(DamageCauser);
-
-		//[피격 행동 정리] 이전 행동의 종료 예약과 타격 기록을 제거한다.
-		GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
-		HitActorsThisAttack.Reset();
-
-		//[피격 공격 중단] 현재 재생 중인 일반·강화 공격을 멈춘다.
-		if (ActiveAttackMontage)
-		{
-			StopAnimMontage(ActiveAttackMontage);
-		}
-
-		//[피격 재생 준비] 메시의 애니메이션 인스턴스를 가져온다.
-		UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
-
-		if (AnimInstance && HitReactMontage)
-		{
-			//[연속 피격] 이전 피격의 종료 신호가 새 피격을 종료하지 않도록 해제한다.
-			FOnMontageEnded EmptyDelegate;
-			AnimInstance->Montage_SetEndDelegate(EmptyDelegate, HitReactMontage);
-
-			//[피격 재생] 재생에 성공하면 실제 종료 신호를 연결한다.
-			if (AnimInstance->Montage_Play(HitReactMontage) > 0.f)
-			{
-				FOnMontageEnded EndDelegate;
-				EndDelegate.BindUObject(this, &AProject_MordenCharacter::OnHitReactMontageEnded);
-
-				AnimInstance->Montage_SetEndDelegate(EndDelegate, HitReactMontage);
-			}
-			else
-			{
-				// [재생 실패 복구] 피격 상태에 갇히지 않도록 종료한다.
-				FinishAction(EMordenActionState::HitReact);
-			}
-		}
-		else
-		{
-			// [피격 동작 누락] 몽타주나 애니메이션 인스턴스가 없으면 상태를 복구한다.
-			FinishAction(EMordenActionState::HitReact);
-		}
+		BeginHitReaction(DamageCauser);
 	}
 
 	//[피해 알림] 부모의 기본 피해 처리와 블루프린트 이벤트를 실행한다.
