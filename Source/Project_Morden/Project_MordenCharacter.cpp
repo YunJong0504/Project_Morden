@@ -21,6 +21,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/DamageType.h"
 #include "MordenBossCharacter.h"
+#include "MordenTutorialVine.h"
 #include "Project_MordenGameMode.h"
 #include "GameFramework/RootMotionSource.h"
 
@@ -1142,6 +1143,12 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 	//[충돌 대상 확인] 유효한 액터에 맞았을 때만 처리한다.
 	AActor* HitActor = Hit.GetActor();
 	if (!bHit || !IsValid(HitActor))
+	{
+		return;
+	}
+
+	//[넝쿨 공격 조건] 강화 찌르기로 넝쿨을 맞혀도 적중 횟수를 줄이지 않는다.
+	if (bIsCurrentAttackEmpowered && HitActor->IsA<AMordenTutorialVine>())
 	{
 		return;
 	}
