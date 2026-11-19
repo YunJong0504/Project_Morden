@@ -1,0 +1,26 @@
+{
+  "manifest_content_files": 378,
+  "raw_hash_mismatches": [],
+  "animation_rows_checked": 31,
+  "animation_mismatches": [],
+  "manifest_engine": {
+    "version": "5.7.4",
+    "changelist": 51494982,
+    "branch": "++UE5+Release-5.7",
+    "build_string": "5.7.4-51494982"
+  },
+  "base_commits": {
+    "yoong_project": {
+      "repo": "C:/Users/yo0ng/Desktop/morden-battle-map/YOONG",
+      "commit": "4e2f2bd2483c5d425297ca9811b0a50b3fb5718a",
+      "dirty": true,
+      "branch": "master"
+    },
+    "work_repo": {
+      "repo": "C:\\Users\\yo0ng\\Desktop\\morden-battle-map\\morden-battle-map",
+      "commit": "2e391fa20344584be95f0f0e52da89c0056234d6",
+      "dirty": true,
+      "branch": "main"
+    }
+  }
+}

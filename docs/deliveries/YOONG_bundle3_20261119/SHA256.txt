@@ -1,0 +1,4 @@
+파일: YOONG_bundle3_20261119.zip
+SHA256: e7c13bb859bb379a1e5bad16a730f6910819257d6759418a3389a72a06bc1b96
+크기(바이트): 1273544621
+확인: (Get-FileHash -LiteralPath 'YOONG_bundle3_20261119.zip' -Algorithm SHA256).Hash

@@ -1,0 +1,2313 @@
+{
+  "errors": [],
+  "assets": [
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenA_Rubble",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenA_v05c",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenB",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenB_Rubble",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_BrokenB_v05b",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_B_v05b",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_C",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_C_v05b",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_C_v05b_toBrokenB",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_C_v05b_toGroupA",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_GroupA_v05b",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Niche",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheC",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheC_L180",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheC_v05b",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheW",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheW_Rubble",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_NicheW_v05c",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Niche_Rubble",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Niche_v05b",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Tall",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_TallW",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_TallW_Rubble",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_TallW_v05c",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Tall_Rubble",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_Tall_v05b",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Arcade/SM_Arena_ArcadeBay_v05b",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/BP_BackdropISM",
+      "class": "Blueprint"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/BP_BackdropISM",
+      "class": "Blueprint"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Arena_BG_Aqueduct",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Arena_BG_Ground_v02",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Arena_BG_Ridge",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Arena_BG_Tower_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Arena_BG_Tower_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_Arch",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_Buttress",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_House_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_House_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_Rubble_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_Rubble_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_Spire_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_Spire_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_Wall_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Backdrop/SM_Shared_BG_Wall_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Curb/SM_Arena_Curb_Arc",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Curb/SM_Arena_Curb_Arc_Broken",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/MI_Arena_Floor_v03ib2_V3c",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/MI_Arena_Floor_v3d",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/MI_Arena_Floor_v3f",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/MI_Arena_Floor_v3g",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/MI_Arena_Floor_v3h",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/MI_Arena_Floor_v3j",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/M_Arena_Floor_v03ib2_V3c",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/M_Arena_Floor_v3d",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/M_Arena_Floor_v3f",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/M_Arena_Floor_v3g",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/M_Arena_Floor_v3h",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/M_Arena_Floor_v3j",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_FloorSlab_NE",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_FloorSlab_NW",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_FloorSlab_SE",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_FloorSlab_SW",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_Floor_Irregular_v03ib2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_Floor_Irregular_v03ib3",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_Floor_Irregular_v03ib4c",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_GraveSlab_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_GraveSlab_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/SM_Arena_GraveSlab_C",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3b_C_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3b_C_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3c_B_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3c_B_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3d_A_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3d_B_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3d_C_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3d_D_Array",
+      "class": "Texture2DArray"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3g_A_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3g_B_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3g_C_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3g_D_Array",
+      "class": "Texture2DArray"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3h_A_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3h_B_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3h_C_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3h_D_Array",
+      "class": "Texture2DArray"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3_A_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorFaceV3_A_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorJointDist_v3g",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorSoilV3b_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Floor/T_FloorSoil_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Cloister_v1j",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Cloister_v1j_Mass",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Curb_v1j",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Iron_v1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Mausoleum_Ground_v1j",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Mausoleum_Plinth_v1j",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Statue_1940_v1j",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Statue_1958_Small_v1j",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Statue_1958_v1j",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Tomb_v1j",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Wax_Candle_v1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_Arena_Wood_Door_v1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_BG_Far_Dark",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/MI_BG_Far_Stone",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/M_Arena_Cloister_v1j",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/M_Arena_Cloister_v1j_Mass",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/M_Arena_Curb_v1j",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/M_Arena_Iron_v1",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/M_Arena_Mausoleum_v1j",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/M_Arena_Statue_v1j",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/M_Arena_StoneA_v1",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Materials/M_Arena_Tomb_v1j",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_MausoleumStairs",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_ArchWall",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Bar_Broken",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body_Broken",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Body_Rubble",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Buttress",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Buttress_Broken",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Back",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Floor",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Side_E",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Chamber_Side_W",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Debris_Door",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf_W",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_DoorLeaf_W_Top",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Facade",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank_Broken",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Flank_Rubble",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Portal",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Portal_Rubble",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_RoofCollapsed",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Rubble_E",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Rubble_In",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Mausoleum/SM_Arena_Mausoleum_Spire",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Large",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Large_M",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_Fallen",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/SM_Arena_Statue_Mourner_Small_Headless",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/T_Statue_1940128_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/T_Statue_1940128_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/T_Statue_1940128_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/T_Statue_195866_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/T_Statue_195866_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Statues/T_Statue_195866_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Arena/SwordStand/SM_Arena_Chain_Broken",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/SwordStand/SM_Arena_SwordStand_Empty",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Tomb/SM_Arena_Tomb",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Arena/Tomb/SM_Arena_TombLid_Coped",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot",
+      "class": "SkeletalMesh"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton",
+      "class": "Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Atk_Slam",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Dash_Recover",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Dash_Strike",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Dash_Telegraph",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Death",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Idle_Combat",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Kneel_Idle",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Parried",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Step_L",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Step_R",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Turn_180",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Turn_90_L",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Turn_90_R",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Walk_Back",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Walk_Fwd",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Walk_Start",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Walk_Stop",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P01_Idle",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P02_Move38",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P02_Move38_Cape",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P08_JumpStart",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P08_JumpStart_Cape",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P09_JumpAir",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P09_JumpAir_Cape",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P10_JumpLand",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P10_JumpLand_Cape",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P12_Attack1",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P15_Parry",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P19_HitFront",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P21_Death",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P21_Death_Cape",
+      "class": "AnimSequence"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/BaseMesh_r3c/SK_BaseMesh_Park_v2_r3c_wroot_20261029",
+      "class": "SkeletalMesh"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Notifies/AN_Foot",
+      "class": "Blueprint"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Notifies/AN_Foot",
+      "class": "Blueprint"
+    },
+    {
+      "path": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull",
+      "class": "SkeletalMesh"
+    },
+    {
+      "path": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton",
+      "class": "Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Cinematics/Animatic/MPC_Ending",
+      "class": "MaterialParameterCollection"
+    },
+    {
+      "path": "/Game/YOONG/Env/Sky/MI_Env_SkySphere",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Env/Sky/M_Env_SkySphere",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Env/Sky/T_Env_Sky_kloppenheim_01",
+      "class": "TextureCube"
+    },
+    {
+      "path": "/Game/YOONG/Env/Sky/v3/T_Env_Sky_kloppenheim_01_v3B_sky_zen05",
+      "class": "TextureCube"
+    },
+    {
+      "path": "/Game/YOONG/Env/Sky/v3/T_Env_Sky_kloppenheim_01_v3K7n_sphere",
+      "class": "TextureCube"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Arena_Chain_Broken_Heap",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_BG_KingStatue_Head",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_Boulder_Ashlar_A",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_Candelabrum_Iron",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_Column_Fallen_A",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_Crow_Perched",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_DeadTree_A",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_DeadTree_B",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_Gargoyle_Fallen",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_GraveCross_A",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_Rubble_Gothic_A",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_Spire_Fallen",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/MI_Shared_Urn_Funerary",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials/M_HfProp_Parent",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials_KitStone/MI_Kit_StoneA_HfProp_Boulder_Ashlar_A",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials_KitStone/MI_Kit_StoneA_HfProp_Column_Fallen_A",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials_KitStone/MI_Kit_StoneA_HfProp_Gargoyle_Fallen",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials_KitStone/MI_Kit_StoneA_HfProp_GraveCross_A",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials_KitStone/MI_Kit_StoneA_HfProp_KingStatue_Head",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials_KitStone/MI_Kit_StoneA_HfProp_Rubble_Gothic_A",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials_KitStone/MI_Kit_StoneA_HfProp_Spire_Fallen",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Materials_KitStone/MI_Kit_StoneA_HfProp_Urn_Funerary",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Arena_Chain_Broken_Heap",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_BG_KingStatue_Head",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Boulder_Ashlar_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Candelabrum_Iron",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Column_Fallen_A_DrumA",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Column_Fallen_A_DrumB",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Crow_Perched",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_DeadTree_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_DeadTree_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Gargoyle_Fallen_Body",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Gargoyle_Fallen_Wing",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_GraveCross_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Rubble_Gothic_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Spire_Fallen_Debris",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Spire_Fallen_PieceA",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Spire_Fallen_PieceB",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Meshes/SM_Shared_Urn_Funerary",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Arena_Chain_Broken_Heap_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Arena_Chain_Broken_Heap_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Arena_Chain_Broken_Heap_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_BG_KingStatue_Head_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_BG_KingStatue_Head_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_BG_KingStatue_Head_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Boulder_Ashlar_A_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Boulder_Ashlar_A_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Boulder_Ashlar_A_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Candelabrum_Iron_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Candelabrum_Iron_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Candelabrum_Iron_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Column_Fallen_A_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Column_Fallen_A_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Column_Fallen_A_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Crow_Perched_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Crow_Perched_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Crow_Perched_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_DeadTree_A_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_DeadTree_A_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_DeadTree_A_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_DeadTree_B_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_DeadTree_B_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_DeadTree_B_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Gargoyle_Fallen_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Gargoyle_Fallen_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Gargoyle_Fallen_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_GraveCross_A_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_GraveCross_A_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_GraveCross_A_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Rubble_Gothic_A_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Rubble_Gothic_A_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Rubble_Gothic_A_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Spire_Fallen_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Spire_Fallen_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Spire_Fallen_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Urn_Funerary_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Urn_Funerary_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/HfProps_20261117/Textures/T_Shared_Urn_Funerary_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Decal_Rust_1",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Decal_Rust_2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Decal_Rust_3",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Decal_Rust_5",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_Iron_Wrought",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_Arcade",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeLowerE",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeLowerW",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_FacadeUpper",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_PortalE",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Ashlar_PortalW",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Stairs",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1940",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneA_Statue_1958",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneB_GraveSlab",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneB_Purbeck",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_StoneC_Floor",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/MI_Kit_Wood_Door",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/M_BG_Far_Temp",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/M_Decal_RustStreak",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/M_Kit_Metal",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/M_Kit_Stone",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Materials/M_Kit_Wax",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Arena_FloorMask",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_DetailN_Stone",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_Iron_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_Iron_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_Iron_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_Lichen_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_MacroNoise",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_StoneA_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_StoneA_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_StoneA_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_Wood_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_Wood_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/T_Kit_Wood_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v04/T_Kit_Moss_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_1",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_2",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_3",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_RustStreak_5",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_Bed_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_D",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_N",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Kit/Textures/kit_v06/T_Kit_StoneB_ORM",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Maps/L_Arena_Art",
+      "class": "World"
+    },
+    {
+      "path": "/Game/YOONG/Maps/L_Arena_Blockout",
+      "class": "World"
+    },
+    {
+      "path": "/Game/YOONG/Maps/L_Arena_HfProps_20261117",
+      "class": "World"
+    },
+    {
+      "path": "/Game/YOONG/Maps/L_Env_Sky",
+      "class": "World"
+    },
+    {
+      "path": "/Game/YOONG/Maps/L_Main",
+      "class": "World"
+    },
+    {
+      "path": "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105",
+      "class": "World"
+    },
+    {
+      "path": "/Game/YOONG/Maps/L_Tutorial_Blockout",
+      "class": "World"
+    },
+    {
+      "path": "/Game/YOONG/Props/Swords/MI_PlayerSword_Blade",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Props/Swords/MI_Sword_Blade",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Props/Swords/MI_Sword_Bronze",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Props/Swords/MI_Sword_Leather",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Props/Swords/M_Sword_V02",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Props/Swords/SM_KingSword",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Props/Swords/SM_PlayerGreatsword",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Props/Swords/T_KingSword_EngraveMask_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_AlleyWall_A_End",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_AlleyWall_A_Straight_1",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_AlleyWall_A_Straight_2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_AlleyWall_B_End",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_AlleyWall_B_Straight_1",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_AlleyWall_B_Straight_2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Castle_Corner",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Castle_Corner_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Castle_Hall_Shell_v2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Castle_Mass_A_v5",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Castle_Rubble_B_v3",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Castle_Wall_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Castle_Wall_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Floor_4x4_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Floor_4x4_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Floor_4x4_C",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Gate_Vine_Intact_v2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Lintel",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Parapet_Broken",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Parapet_Crenel",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Parapet_Stair",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Parapet_Straight",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Pillar_Fallen_A_v2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Pillar_Leaning_v2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Ramp_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Ramp_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Ramp_Bottom",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Ramp_Top",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Rock_A_v2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Rock_B_v2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Rock_C_v2",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Stairs_Flight_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Stairs_Flight_B",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_Stairs_Landing",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_WallWalk_EndCap",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_WallWalk_Straight_A",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/YOONG/Tutorial/Meshes/SM_Tut_WallWalk_Straight_B",
+      "class": "StaticMesh"
+    }
+  ],
+  "animations": [
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Atk_Slam",
+      "keys": 103,
+      "fps": 60.0,
+      "length": 1.7000000476837158,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Dash_Recover",
+      "keys": 60,
+      "fps": 60.0,
+      "length": 0.9833333492279053,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Dash_Strike",
+      "keys": 54,
+      "fps": 60.0,
+      "length": 0.8833333253860474,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Dash_Telegraph",
+      "keys": 44,
+      "fps": 30.0,
+      "length": 1.4333332777023315,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Death",
+      "keys": 91,
+      "fps": 30.0,
+      "length": 3.0,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Idle_Combat",
+      "keys": 121,
+      "fps": 30.0,
+      "length": 4.0,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Kneel_Idle",
+      "keys": 241,
+      "fps": 60.0,
+      "length": 4.0,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Parried",
+      "keys": 109,
+      "fps": 60.0,
+      "length": 1.7999999523162842,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Step_L",
+      "keys": 41,
+      "fps": 30.0,
+      "length": 1.3333333730697632,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Step_R",
+      "keys": 41,
+      "fps": 30.0,
+      "length": 1.3333333730697632,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Turn_180",
+      "keys": 55,
+      "fps": 30.0,
+      "length": 1.7999999523162842,
+      "root_motion": true,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Turn_90_L",
+      "keys": 37,
+      "fps": 30.0,
+      "length": 1.2000000476837158,
+      "root_motion": true,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Turn_90_R",
+      "keys": 37,
+      "fps": 30.0,
+      "length": 1.2000000476837158,
+      "root_motion": true,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Walk_Back",
+      "keys": 41,
+      "fps": 30.0,
+      "length": 1.3333333730697632,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Walk_Fwd",
+      "keys": 39,
+      "fps": 30.0,
+      "length": 1.2666666507720947,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Walk_Start",
+      "keys": 63,
+      "fps": 60.0,
+      "length": 1.0333333015441895,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Walk_Stop",
+      "keys": 59,
+      "fps": 60.0,
+      "length": 0.9666666388511658,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P01_Idle",
+      "keys": 91,
+      "fps": 30.0,
+      "length": 3.0,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P02_Move38",
+      "keys": 23,
+      "fps": 30.0,
+      "length": 0.7333333492279053,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P02_Move38_Cape",
+      "keys": 23,
+      "fps": 30.0,
+      "length": 0.7333333492279053,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P08_JumpStart",
+      "keys": 18,
+      "fps": 60.0,
+      "length": 0.28333333134651184,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P08_JumpStart_Cape",
+      "keys": 18,
+      "fps": 60.0,
+      "length": 0.28333333134651184,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P09_JumpAir",
+      "keys": 31,
+      "fps": 60.0,
+      "length": 0.5,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P09_JumpAir_Cape",
+      "keys": 31,
+      "fps": 60.0,
+      "length": 0.5,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P10_JumpLand",
+      "keys": 30,
+      "fps": 60.0,
+      "length": 0.4833333194255829,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P10_JumpLand_Cape",
+      "keys": 30,
+      "fps": 60.0,
+      "length": 0.4833333194255829,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P12_Attack1",
+      "keys": 61,
+      "fps": 60.0,
+      "length": 1.0,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P15_Parry",
+      "keys": 61,
+      "fps": 60.0,
+      "length": 1.0,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P19_HitFront",
+      "keys": 17,
+      "fps": 30.0,
+      "length": 0.5333333611488342,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P21_Death",
+      "keys": 151,
+      "fps": 60.0,
+      "length": 2.5,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P21_Death_Cape",
+      "keys": 151,
+      "fps": 60.0,
+      "length": 2.5,
+      "root_motion": false,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    }
+  ],
+  "maps": [
+    {
+      "name": "L_Main",
+      "actors": 711,
+      "levels": {
+        "/Game/YOONG/Maps/L_Main.L_Main:PersistentLevel": 24,
+        "/Game/YOONG/Maps/L_Arena_HfProps_20261117.L_Arena_HfProps_20261117:PersistentLevel": 41,
+        "/Game/YOONG/Maps/L_Env_Sky.L_Env_Sky:PersistentLevel": 22,
+        "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel": 269,
+        "/Game/YOONG/Maps/L_Arena_Blockout.L_Arena_Blockout:PersistentLevel": 4,
+        "/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel": 351
+      },
+      "landmarks": [
+        {
+          "label": "ArtMausoleum_Portal",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+          "location": [
+            3000.0,
+            0.0,
+            90.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175547620) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "label": "ArtMausoleum_Portal_Rubble",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+          "location": [
+            3000.0,
+            0.0,
+            90.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175547350) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "label": "SouthGate_Jamb_W",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+          "location": [
+            -3137.5,
+            -385.0,
+            600.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175544740) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.25,
+            2.7,
+            12.0
+          ]
+        },
+        {
+          "label": "SouthGate_Jamb_E",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+          "location": [
+            -3137.5,
+            385.0,
+            600.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022169878330) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.25,
+            2.7,
+            12.0
+          ]
+        },
+        {
+          "label": "SouthGate_Lintel",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+          "location": [
+            -3137.5,
+            0.0,
+            950.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022169878240) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.25,
+            5.0,
+            5.0
+          ]
+        },
+        {
+          "label": "SouthGate_Fog",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+          "location": [
+            -3022.5,
+            0.0,
+            350.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022169878290) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            0.05,
+            5.0,
+            7.0
+          ]
+        },
+        {
+          "label": "PlayerStart_Arena",
+          "class": "/Script/Engine.PlayerStart",
+          "level": "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+          "location": [
+            750.0,
+            0.0,
+            100.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175580DD0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "label": "Proxy_Player_1p8m",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+          "location": [
+            1550.0,
+            0.0,
+            90.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175580E70) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            0.5,
+            0.5,
+            1.8
+          ]
+        },
+        {
+          "label": "Proxy_Morden_2p7m",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Arena_Art.L_Arena_Art:PersistentLevel",
+          "location": [
+            1850.0,
+            0.0,
+            135.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175580F10) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            0.75,
+            0.75,
+            2.7
+          ]
+        },
+        {
+          "label": "Tut_Gate_Jamb_W",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel",
+          "location": [
+            -3137.5,
+            -385.0,
+            600.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175580F60) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.25,
+            2.7,
+            12.0
+          ]
+        },
+        {
+          "label": "Tut_Gate_Jamb_E",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel",
+          "location": [
+            -3137.5,
+            385.0,
+            600.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175580FB0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.25,
+            2.7,
+            12.0
+          ]
+        },
+        {
+          "label": "Tut_Gate_Lintel",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel",
+          "location": [
+            -3137.5,
+            0.0,
+            950.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175581000) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.25,
+            5.0,
+            5.0
+          ]
+        },
+        {
+          "label": "Tut_Gate_Vine",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel",
+          "location": [
+            -3265.0,
+            0.0,
+            350.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175581050) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            0.3,
+            5.0,
+            7.0
+          ]
+        },
+        {
+          "label": "Tut_Gate_Floor",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel",
+          "location": [
+            -3165.0,
+            0.0,
+            -20.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x00000221755810A0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.900000000000002,
+            5.0,
+            0.4
+          ]
+        },
+        {
+          "label": "PlayerStart_Tutorial",
+          "class": "/Script/Engine.PlayerStart",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Blockout.L_Tutorial_Blockout:PersistentLevel",
+          "location": [
+            -10150.0,
+            -6103.6,
+            1301.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175581140) {pitch: 0.000000, yaw: 55.248581, roll: 0.000000}>",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L_Tutorial_Assembly_20261105",
+      "actors": 691,
+      "levels": {
+        "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105.L_Tutorial_Assembly_20261105:PersistentLevel": 669,
+        "/Game/YOONG/Maps/L_Env_Sky.L_Env_Sky:PersistentLevel": 22
+      },
+      "landmarks": [
+        {
+          "label": "Tut_Gate_Jamb_W",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105.L_Tutorial_Assembly_20261105:PersistentLevel",
+          "location": [
+            -3137.5,
+            -385.0,
+            600.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175581190) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.25,
+            2.7,
+            12.0
+          ]
+        },
+        {
+          "label": "Tut_Gate_Jamb_E",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105.L_Tutorial_Assembly_20261105:PersistentLevel",
+          "location": [
+            -3137.5,
+            385.0,
+            600.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x00000221755811E0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.25,
+            2.7,
+            12.0
+          ]
+        },
+        {
+          "label": "Tut_Gate_Lintel",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105.L_Tutorial_Assembly_20261105:PersistentLevel",
+          "location": [
+            -3137.5,
+            0.0,
+            950.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175581230) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.25,
+            5.0,
+            5.0
+          ]
+        },
+        {
+          "label": "Tut_Gate_Vine",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105.L_Tutorial_Assembly_20261105:PersistentLevel",
+          "location": [
+            -3265.0,
+            0.0,
+            350.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175581280) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            0.3,
+            5.0,
+            7.0
+          ]
+        },
+        {
+          "label": "Tut_Gate_Floor",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105.L_Tutorial_Assembly_20261105:PersistentLevel",
+          "location": [
+            -3165.0,
+            0.0,
+            -20.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x00000221755812D0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            2.900000000000002,
+            5.0,
+            0.4
+          ]
+        },
+        {
+          "label": "PlayerStart_Tutorial",
+          "class": "/Script/Engine.PlayerStart",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105.L_Tutorial_Assembly_20261105:PersistentLevel",
+          "location": [
+            -10150.0,
+            -6103.6,
+            1301.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175581370) {pitch: 0.000000, yaw: 55.248581, roll: 0.000000}>",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "label": "ART_Floor_Gate_Floor_0_0",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105.L_Tutorial_Assembly_20261105:PersistentLevel",
+          "location": [
+            -3165.0,
+            0.0,
+            0.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x0000022175581410) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            0.725,
+            1.25,
+            1.0
+          ]
+        },
+        {
+          "label": "ART_Gate_Vine_Intact",
+          "class": "/Script/Engine.StaticMeshActor",
+          "level": "/Game/YOONG/Maps/L_Tutorial_Assembly_20261105.L_Tutorial_Assembly_20261105:PersistentLevel",
+          "location": [
+            -3265.0,
+            0.0,
+            0.0
+          ],
+          "rotation": "<Struct 'Rotator' (0x00000221755814B0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "swords": [
+    {
+      "name": "SM_PlayerGreatsword",
+      "sockets": [
+        {
+          "name": "grip_R",
+          "position": [
+            0.0,
+            1.7763568394002505e-15,
+            -5.7799997329711905
+          ]
+        },
+        {
+          "name": "grip_L",
+          "position": [
+            0.0,
+            3.552713678800501e-15,
+            -19.09000015258789
+          ]
+        },
+        {
+          "name": "guard",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "tip",
+          "position": [
+            0.0,
+            -1.4210854715202004e-14,
+            102.0
+          ]
+        },
+        {
+          "name": "pommel",
+          "position": [
+            0.0,
+            7.105427357601002e-15,
+            -27.999999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SM_KingSword",
+      "sockets": [
+        {
+          "name": "grip_R",
+          "position": [
+            0.0,
+            1.7763568394002505e-15,
+            -10.84000015258789
+          ]
+        },
+        {
+          "name": "grip_L",
+          "position": [
+            0.0,
+            7.105427357601002e-15,
+            -28.626998901367184
+          ]
+        },
+        {
+          "name": "guard",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "tip",
+          "position": [
+            0.0,
+            -2.842170943040401e-14,
+            153.0
+          ]
+        },
+        {
+          "name": "pommel",
+          "position": [
+            0.0,
+            7.105427357601002e-15,
+            -42.0
+          ]
+        }
+      ]
+    }
+  ],
+  "own_actors": [
+    {
+      "label": "PlayerStart_MordenArena",
+      "class": "/Script/Engine.PlayerStart",
+      "level": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:PersistentLevel",
+      "location": [
+        1650.0,
+        0.0,
+        100.0
+      ],
+      "rotation": "<Struct 'Rotator' (0x0000022175581550) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "MordenBoss_Main",
+      "class": "/Game/ProjectMorden/Blueprints/BP_MordenBoss_Test.BP_MordenBoss_Test_C",
+      "level": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:PersistentLevel",
+      "location": [
+        1850.0,
+        0.0,
+        135.0
+      ],
+      "rotation": "<Struct 'Rotator' (0x0000022175581550) {pitch: 0.000000, yaw: 180.000000, roll: 0.000000}>",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "streaming": [
+    "<Object '/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:LevelStreamingAlwaysLoaded_0' (0x0000022168FB2080) Class 'LevelStreamingAlwaysLoaded'>",
+    "<Object '/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:LevelStreamingAlwaysLoaded_1' (0x0000022168FBF280) Class 'LevelStreamingAlwaysLoaded'>",
+    "<Object '/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:LevelStreamingAlwaysLoaded_2' (0x0000022168FB7A80) Class 'LevelStreamingAlwaysLoaded'>",
+    "<Object '/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:LevelStreamingAlwaysLoaded_3' (0x0000022168FB5000) Class 'LevelStreamingAlwaysLoaded'>"
+  ],
+  "api": {
+    "remove_level_from_world": "X.remove_level_from_world(level, clear_selection=True, reset_transaction_buffer=True) -> bool\r\nRemoves given level from the world. Note, this will only work for sub-levels in the main level.\n\nLevels are not saved when added to the world. They can be saved with the \"Save Map\" function\r\n\r\nArgs:\r\n    level (Level): Level asset to remove from the world.\r\n    clear_selection (bool): If true, it will clear the editor selection.\r\n    reset_transaction_buffer (bool): If true, it will reset the transaction buffer (i.e. clear undo history)\r\n\r\nReturns:\r\n    bool: True if the level was successfully removed.",
+    "add_level_to_world": "X.add_level_to_world(world, level_package_name, level_streaming_class) -> LevelStreaming\r\nAdds the named level package to the world.  Does nothing if the level already exists in the world.\n\nLevels are not saved when added to the world. They can be saved with the \"Save Map\" function\r\n\r\nArgs:\r\n    world (World): \r\n    level_package_name (str): The package name (\"e.g /Game/MyLevel\") of the level package to add.\r\n    level_streaming_class (type(Class)): The streaming class type to use for the level.\r\n\r\nReturns:\r\n    LevelStreaming: The new level, or NULL if the level couldn't added."
+  },
+  "old_referencers": {
+    "/Game/ProjectMorden/External/YOONG/Props/Swords/SM_PlayerGreatsword": [
+      "/Game/ProjectMorden/Blueprints/BP_ThirdPersonCharacter"
+    ],
+    "/Game/ProjectMorden/External/YOONG/Props/Swords/SM_KingSword": [
+      "/Game/ProjectMorden/Blueprints/BP_MordenBoss_Test"
+    ]
+  }
+}

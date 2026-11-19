@@ -1,0 +1,40 @@
+{
+  "errors": [],
+  "environment": [
+    "/Game/ProjectMorden/Maps/Environment/Bundle3_20261119/L_Arena_Art",
+    "/Game/ProjectMorden/Maps/Environment/Bundle3_20261119/L_Arena_Blockout",
+    "/Game/ProjectMorden/Maps/Environment/Bundle3_20261119/L_Tutorial_Blockout",
+    "/Game/ProjectMorden/Maps/Environment/Bundle3_20261119/L_Env_Sky",
+    "/Game/ProjectMorden/Maps/Environment/Bundle3_20261119/L_Arena_HfProps_20261117"
+  ],
+  "sword_updates": [
+    {
+      "bp": "BP_ThirdPersonCharacter",
+      "component": "TestSword_GEN_VARIABLE",
+      "old": "/Game/YOONG/Props/Swords/SM_PlayerGreatsword.SM_PlayerGreatsword",
+      "new": "/Game/YOONG/Props/Swords/SM_PlayerGreatsword.SM_PlayerGreatsword"
+    },
+    {
+      "bp": "BP_MordenBoss_Test",
+      "component": "KingSword_GEN_VARIABLE",
+      "old": "/Game/YOONG/Props/Swords/SM_KingSword.SM_KingSword",
+      "new": "/Game/YOONG/Props/Swords/SM_KingSword.SM_KingSword"
+    }
+  ],
+  "collections": {
+    "YOONG3_최종_애니28": 28,
+    "YOONG3_미완_애니3": 3,
+    "YOONG3_미완_맵7": 7,
+    "YOONG3_임시_캐릭터와검": 15,
+    "YOONG3_평가없음_환경": 327,
+    "YOONG3_약관확인필요_AI소품": 79
+  },
+  "removed_proxy": [],
+  "old_streams": [
+    "<Object '/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:LevelStreamingAlwaysLoaded_0' (0x000001DD2D402A80) Class 'LevelStreamingAlwaysLoaded'>",
+    "<Object '/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:LevelStreamingAlwaysLoaded_1' (0x000001DD2D401680) Class 'LevelStreamingAlwaysLoaded'>",
+    "<Object '/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:LevelStreamingAlwaysLoaded_2' (0x000001DD2D403480) Class 'LevelStreamingAlwaysLoaded'>",
+    "<Object '/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main:LevelStreamingAlwaysLoaded_3' (0x000001DD2D403700) Class 'LevelStreamingAlwaysLoaded'>"
+  ],
+  "success": true
+}
