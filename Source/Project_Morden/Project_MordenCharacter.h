@@ -388,6 +388,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Animation")
 	UAnimMontage* AttackMontage = nullptr;
 
+	//[패링 동작] 패링 입력 시 재생할 몽타주를 지정한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Animation")
+	UAnimMontage* ParryMontage = nullptr;
+
 	//[강화 공격 동작] 강화 기회가 있을 때 재생할 전용 몽타주.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Animation")
 	UAnimMontage* EmpoweredThrustMontage = nullptr;

@@ -656,6 +656,13 @@ void AProject_MordenCharacter::StartParry()
 	//[패링 시작] 행동 상태를 패링으로 변경한다.
 	SetActionState(EMordenActionState::Parrying);
 
+	//[패링 동작 재생] 지정된 몽타주로 패링 동작을 시작한다.
+	UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (AnimInstance && ParryMontage)
+	{
+		AnimInstance->Montage_Play(ParryMontage);
+	}
+
 	//[패링 판정 시작] 입력 직후 성공 판정 구간을 연다.
 	SetParryWindowActive(true);
 
@@ -878,6 +885,12 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	{
 		PendingActionAfterHitStop = EMordenActionState::Idle;
 		FinishParryHitStop();
+	}
+
+	//[패링 동작 종료] 패링 성공·시간 종료·피격·사망으로 상태가 바뀌면 동작을 멈춘다.
+	if (CurrentActionState == EMordenActionState::Parrying && NewState != EMordenActionState::Parrying && ParryMontage)
+	{
+		StopAnimMontage(ParryMontage);
 	}
 
 	//[공격 전진 종료] 공격 종료·피격·사망 시 남은 전진을 제거한다.
