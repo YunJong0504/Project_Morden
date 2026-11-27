@@ -1,0 +1,373 @@
+{
+  "assets": [
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Atk_Slam_v129",
+      "class": "AnimSequence",
+      "length": 2.2833333015441895,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Anims/A_Boss_Parried_v38",
+      "class": "AnimSequence",
+      "length": 1.7999999523162842,
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials/MI_Morden_EyeGlow_B",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials/M_Morden_HeadB2",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials/M_Morden_PauldB",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials/M_Morden_PauldB_Plates",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_ArmorLimbs_r311",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_ArmorUpper",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_Body",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_Cloth",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials_B/MI_R33b_MR3_void",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials_B/M_Morden_R33b_Eye",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials_B/M_Morden_R35_Cloth",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Materials_B/M_Morden_R35_Metal",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/SK_Boss_Morden_B",
+      "class": "SkeletalMesh",
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton",
+      "materials": [
+        "/Game/YOONG/Characters/Morden/Materials/M_Morden_HeadB2.M_Morden_HeadB2",
+        "/Game/YOONG/Characters/Morden/Materials_B/MI_R33b_MR3_void.MI_R33b_MR3_void",
+        "/Game/YOONG/Characters/Morden/Materials/MI_Morden_EyeGlow_B.MI_Morden_EyeGlow_B",
+        "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_ArmorUpper.MI_Char_Morden_ArmorUpper",
+        "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_ArmorLimbs_r311.MI_Char_Morden_ArmorLimbs_r311",
+        "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_Cloth.MI_Char_Morden_Cloth",
+        "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_Body.MI_Char_Morden_Body",
+        "/Game/YOONG/Characters/Morden/Materials/M_Morden_PauldB.M_Morden_PauldB",
+        "/Game/YOONG/Characters/Morden/Materials/M_Morden_PauldB_Plates.M_Morden_PauldB_Plates"
+      ]
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot",
+      "class": "SkeletalMesh",
+      "skeleton": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.SK_Morden_v05_wroot_Skeleton",
+      "materials": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+      ]
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton",
+      "class": "Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures/T_Morden_HeadB2_BC_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures/T_Morden_HeadB2_N_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures/T_Morden_HeadB2_ORM_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldBPlates_BC_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldBPlates_N_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldBPlates_ORM_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldB_BC_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldB_N_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldB_ORM_v02",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorLimbs_BC_r311",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorLimbs_N_r34",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorLimbs_ORM_A_r34",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorUpper_BC_r34",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorUpper_N_r34",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorUpper_ORM_A_r34",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_Body_ORM_r34",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_Cloth_BC_r34",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_Cloth_ORM_r34",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P02_Move38_v14as",
+      "class": "AnimSequence",
+      "length": 0.7333333492279053,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P02_Move38_v14as_cape_v01",
+      "class": "AnimSequence",
+      "length": 0.7333333492279053,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P08_JumpStart_v19_cape_v01",
+      "class": "AnimSequence",
+      "length": 0.25,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P09_JumpAir_v18_cape_v01",
+      "class": "AnimSequence",
+      "length": 0.5,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P10_JumpLand_v19_cape_v01",
+      "class": "AnimSequence",
+      "length": 0.4166666567325592,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P12_Attack1_60_v54t_cape",
+      "class": "AnimSequence",
+      "length": 1.0,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/Anims/A_P15_Parry_v40",
+      "class": "AnimSequence",
+      "length": 1.0,
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_eyewhite",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_hair_mass",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_iris",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_skin",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC8_lash",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC8_lid",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/M_HT7_Flat",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/M_HT7_Hair_A_DefaultLit",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/M_HT7_Head",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/_HairTest/v07/T_HT7_HairAtlas_DDS",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v09/T_Char_Park_Head_Albedo_v09",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/MI_Park14b2_PC6_metal",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/MI_Park14b_Cloth_S45h",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_belt",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_boot",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_leather_d",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_leather_m",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_linen_g125",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/M_Park14b_Body",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/M_Park14b_Body_v2",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/M_Park14b_Cloth_Hue",
+      "class": "Material"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/SK_Park_v14b",
+      "class": "SkeletalMesh",
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton",
+      "materials": [
+        "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_belt.MI_Park14b_PC6_belt",
+        "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_leather_d.MI_Park14b_PC6_leather_d",
+        "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_boot.MI_Park14b_PC6_boot",
+        "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_leather_m.MI_Park14b_PC6_leather_m",
+        "/Game/YOONG/Characters/Park/v14b/MI_Park14b2_PC6_metal.MI_Park14b2_PC6_metal",
+        "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_linen_g125.MI_Park14b_PC6_linen_g125",
+        "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_eyewhite.MI_HT7_PC6_eyewhite",
+        "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_iris.MI_HT7_PC6_iris",
+        "/Game/YOONG/Characters/Park/_HairTest/v07/M_HT7_Hair_A_DefaultLit.M_HT7_Hair_A_DefaultLit",
+        "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_hair_mass.MI_HT7_PC6_hair_mass",
+        "/Game/YOONG/Characters/Park/v14b/MI_Park14b_Cloth_S45h.MI_Park14b_Cloth_S45h",
+        "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC8_lash.MI_HT7_PC8_lash",
+        "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC8_lid.MI_HT7_PC8_lid",
+        "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_skin.MI_HT7_PC6_skin",
+        "/Game/YOONG/Characters/Park/_HairTest/v07/M_HT7_Head.M_HT7_Head"
+      ]
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Cloth_N_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Cloth_v14b_AlphaDDS",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Cloth_v14b_c",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Detail_Leather_D_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Detail_Leather_N_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Detail_Leather_R_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Detail_Linen_D_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Detail_Linen_N_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Detail_Linen_R_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Detail_Metal_D_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Detail_Metal_N_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/Park/v14b/T_Detail_Metal_R_v14",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull",
+      "class": "SkeletalMesh",
+      "skeleton": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.SK_ParkSC_v04_ArmNull_Skeleton",
+      "materials": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+      ]
+    },
+    {
+      "path": "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton",
+      "class": "Skeleton"
+    }
+  ],
+  "errors": []
+}

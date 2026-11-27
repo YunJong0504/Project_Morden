@@ -1,0 +1,697 @@
+{
+ "bundle": "bundle4_20261127",
+ "created": "2026-11-27T17:28:32+09:00",
+ "notes": "묶음 4 (11/27, 묶음 3 위에 푸는 증분). 애니 9 에셋: 모르덴 평타 v129 · 패링당함 v38 · 박성철 패링 v40(8.0 미달 임시판) · 박성철 평타 v54t_cape · 점프 3종 · 걷기 v14as(+망토판), 새 판 이름으로 추가(기존 정식 이름은 안 바뀜). 모델(임시) 2: 모르덴 SK_Boss_Morden_B · 박성철 SK_Park_v14b 와 의존 패키지(머리 재질 _HairTest/v07 · Park/v09 포함). 노티파이 없음. 전달은 USB 직접.",
+ "base_commits": {
+  "yoong_project": {
+   "repo": "C:/Users/yo0ng/Desktop/morden-battle-map/YOONG",
+   "commit": "2ff98ff404085d70647c3626486374076e698b36",
+   "dirty": true,
+   "branch": "master"
+  },
+  "work_repo": {
+   "repo": "C:\\Users\\yo0ng\\Desktop\\morden-battle-map\\morden-battle-map",
+   "commit": "0c899b8a1ef8645a5c316dfddd160750fc934d0b",
+   "dirty": true,
+   "branch": "main"
+  }
+ },
+ "uncommitted_in_bundle": {
+  "yoong_project": [
+   "Content/YOONG/Characters/Morden/Anims/A_Boss_Atk_Slam_v129.uasset",
+   "Content/YOONG/Characters/Morden/Anims/A_Boss_Parried_v38.uasset",
+   "Content/YOONG/Characters/Park/Anims/A_P02_Move38_v14as.uasset",
+   "Content/YOONG/Characters/Park/Anims/A_P02_Move38_v14as_cape_v01.uasset",
+   "Content/YOONG/Characters/Park/Anims/A_P08_JumpStart_v19_cape_v01.uasset",
+   "Content/YOONG/Characters/Park/Anims/A_P09_JumpAir_v18_cape_v01.uasset",
+   "Content/YOONG/Characters/Park/Anims/A_P10_JumpLand_v19_cape_v01.uasset",
+   "Content/YOONG/Characters/Park/Anims/A_P12_Attack1_60_v54t_cape.uasset",
+   "Content/YOONG/Characters/Park/Anims/A_P15_Parry_v40.uasset"
+  ],
+  "work_repo": []
+ },
+ "engine": {
+  "version": "5.7.4",
+  "changelist": 51494982,
+  "branch": "++UE5+Release-5.7",
+  "build_string": "5.7.4-51494982"
+ },
+ "plugins": {
+  "required_by_assets": {
+   "AnimationData": {
+    "enabled_by_default": true,
+    "via_module": "/Script/AnimationData"
+   },
+   "ControlRig": {
+    "enabled_by_default": true,
+    "via_module": "/Script/ControlRig"
+   }
+  },
+  "uproject_declared": [
+   {
+    "name": "ModelingToolsEditorMode",
+    "enabled": true,
+    "target_allow": [
+     "Editor"
+    ]
+   },
+   {
+    "name": "GameplayStateTree",
+    "enabled": true,
+    "target_allow": null
+   },
+   {
+    "name": "CascadeToNiagaraConverter",
+    "enabled": true,
+    "target_allow": null
+   },
+   {
+    "name": "MovieRenderPipeline",
+    "enabled": true,
+    "target_allow": null
+   }
+  ],
+  "note": "required_by_assets 는 /Script 모듈 참조에서 역산(기본 꺼짐이면 받는 쪽 .uproject 에서 켜야 함). 비면 엔진 기본 모듈만 사용."
+ },
+ "engine_content_refs": [
+  "/ACLPlugin/ACLAnimBoneCompressionSettings",
+  "/ACLPlugin/ACLAnimCurveCompressionSettings",
+  "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+  "/Engine/EngineMaterials/DefaultNormal",
+  "/Engine/EngineMaterials/WorldGridMaterial",
+  "/Engine/EngineResources/WhiteSquareTexture"
+ ],
+ "external_game_refs": {},
+ "requested_assets": [
+  "/Game/YOONG/Characters/Morden/Anims/A_Boss_Atk_Slam_v129",
+  "/Game/YOONG/Characters/Morden/Anims/A_Boss_Parried_v38",
+  "/Game/YOONG/Characters/Morden/SK_Boss_Morden_B",
+  "/Game/YOONG/Characters/Park/Anims/A_P02_Move38_v14as",
+  "/Game/YOONG/Characters/Park/Anims/A_P02_Move38_v14as_cape_v01",
+  "/Game/YOONG/Characters/Park/Anims/A_P08_JumpStart_v19_cape_v01",
+  "/Game/YOONG/Characters/Park/Anims/A_P09_JumpAir_v18_cape_v01",
+  "/Game/YOONG/Characters/Park/Anims/A_P10_JumpLand_v19_cape_v01",
+  "/Game/YOONG/Characters/Park/Anims/A_P12_Attack1_60_v54t_cape",
+  "/Game/YOONG/Characters/Park/Anims/A_P15_Parry_v40",
+  "/Game/YOONG/Characters/Park/v14b/SK_Park_v14b"
+ ],
+ "packages": [
+  "/Game/YOONG/Characters/Morden/Anims/A_Boss_Atk_Slam_v129",
+  "/Game/YOONG/Characters/Morden/Anims/A_Boss_Parried_v38",
+  "/Game/YOONG/Characters/Morden/Materials/MI_Morden_EyeGlow_B",
+  "/Game/YOONG/Characters/Morden/Materials/M_Morden_HeadB2",
+  "/Game/YOONG/Characters/Morden/Materials/M_Morden_PauldB",
+  "/Game/YOONG/Characters/Morden/Materials/M_Morden_PauldB_Plates",
+  "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_ArmorLimbs_r311",
+  "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_ArmorUpper",
+  "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_Body",
+  "/Game/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_Cloth",
+  "/Game/YOONG/Characters/Morden/Materials_B/MI_R33b_MR3_void",
+  "/Game/YOONG/Characters/Morden/Materials_B/M_Morden_R33b_Eye",
+  "/Game/YOONG/Characters/Morden/Materials_B/M_Morden_R35_Cloth",
+  "/Game/YOONG/Characters/Morden/Materials_B/M_Morden_R35_Metal",
+  "/Game/YOONG/Characters/Morden/SK_Boss_Morden_B",
+  "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot",
+  "/Game/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton",
+  "/Game/YOONG/Characters/Morden/Textures/T_Morden_HeadB2_BC_v02",
+  "/Game/YOONG/Characters/Morden/Textures/T_Morden_HeadB2_N_v02",
+  "/Game/YOONG/Characters/Morden/Textures/T_Morden_HeadB2_ORM_v02",
+  "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldBPlates_BC_v02",
+  "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldBPlates_N_v02",
+  "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldBPlates_ORM_v02",
+  "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldB_BC_v02",
+  "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldB_N_v02",
+  "/Game/YOONG/Characters/Morden/Textures/T_Morden_PauldB_ORM_v02",
+  "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorLimbs_BC_r311",
+  "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorLimbs_N_r34",
+  "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorLimbs_ORM_A_r34",
+  "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorUpper_BC_r34",
+  "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorUpper_N_r34",
+  "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorUpper_ORM_A_r34",
+  "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_Body_ORM_r34",
+  "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_Cloth_BC_r34",
+  "/Game/YOONG/Characters/Morden/Textures_B/T_Morden_Cloth_ORM_r34",
+  "/Game/YOONG/Characters/Park/Anims/A_P02_Move38_v14as",
+  "/Game/YOONG/Characters/Park/Anims/A_P02_Move38_v14as_cape_v01",
+  "/Game/YOONG/Characters/Park/Anims/A_P08_JumpStart_v19_cape_v01",
+  "/Game/YOONG/Characters/Park/Anims/A_P09_JumpAir_v18_cape_v01",
+  "/Game/YOONG/Characters/Park/Anims/A_P10_JumpLand_v19_cape_v01",
+  "/Game/YOONG/Characters/Park/Anims/A_P12_Attack1_60_v54t_cape",
+  "/Game/YOONG/Characters/Park/Anims/A_P15_Parry_v40",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_eyewhite",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_hair_mass",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_iris",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_skin",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC8_lash",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC8_lid",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/M_HT7_Flat",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/M_HT7_Hair_A_DefaultLit",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/M_HT7_Head",
+  "/Game/YOONG/Characters/Park/_HairTest/v07/T_HT7_HairAtlas_DDS",
+  "/Game/YOONG/Characters/Park/v09/T_Char_Park_Head_Albedo_v09",
+  "/Game/YOONG/Characters/Park/v14b/MI_Park14b2_PC6_metal",
+  "/Game/YOONG/Characters/Park/v14b/MI_Park14b_Cloth_S45h",
+  "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_belt",
+  "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_boot",
+  "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_leather_d",
+  "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_leather_m",
+  "/Game/YOONG/Characters/Park/v14b/MI_Park14b_PC6_linen_g125",
+  "/Game/YOONG/Characters/Park/v14b/M_Park14b_Body",
+  "/Game/YOONG/Characters/Park/v14b/M_Park14b_Body_v2",
+  "/Game/YOONG/Characters/Park/v14b/M_Park14b_Cloth_Hue",
+  "/Game/YOONG/Characters/Park/v14b/SK_Park_v14b",
+  "/Game/YOONG/Characters/Park/v14b/T_Cloth_N_v14",
+  "/Game/YOONG/Characters/Park/v14b/T_Cloth_v14b_AlphaDDS",
+  "/Game/YOONG/Characters/Park/v14b/T_Cloth_v14b_c",
+  "/Game/YOONG/Characters/Park/v14b/T_Detail_Leather_D_v14",
+  "/Game/YOONG/Characters/Park/v14b/T_Detail_Leather_N_v14",
+  "/Game/YOONG/Characters/Park/v14b/T_Detail_Leather_R_v14",
+  "/Game/YOONG/Characters/Park/v14b/T_Detail_Linen_D_v14",
+  "/Game/YOONG/Characters/Park/v14b/T_Detail_Linen_N_v14",
+  "/Game/YOONG/Characters/Park/v14b/T_Detail_Linen_R_v14",
+  "/Game/YOONG/Characters/Park/v14b/T_Detail_Metal_D_v14",
+  "/Game/YOONG/Characters/Park/v14b/T_Detail_Metal_N_v14",
+  "/Game/YOONG/Characters/Park/v14b/T_Detail_Metal_R_v14",
+  "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull",
+  "/Game/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton"
+ ],
+ "excluded_by_rule": {},
+ "totals": {
+  "files": 85,
+  "bytes": 144250578
+ },
+ "files": [
+  {
+   "path": "Content/YOONG/Characters/Morden/Anims/A_Boss_Atk_Slam_v129.uasset",
+   "kind": "asset",
+   "size": 929981,
+   "sha256": "a12b44e2343a58e9f76f2bf1b76d6f7134549483cb4bf64c45f37e2c18226e0d"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Anims/A_Boss_Parried_v38.uasset",
+   "kind": "asset",
+   "size": 789164,
+   "sha256": "e7c76ec62d571f07be1c53d5853916af245f33a14812ceba347e0fc801ac1a7b"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials/MI_Morden_EyeGlow_B.uasset",
+   "kind": "asset",
+   "size": 9773,
+   "sha256": "2ce314678e635b3455cf9bf1e414bb557df6a5f695d9cc0555f0b4ff9474eee2"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials/M_Morden_HeadB2.uasset",
+   "kind": "asset",
+   "size": 13175,
+   "sha256": "537e919bd5dae408c226242dacc9ad23515964b14b604a532037b7667502f5aa"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials/M_Morden_PauldB.uasset",
+   "kind": "asset",
+   "size": 13175,
+   "sha256": "e1e27b2860d9f0e37865626a802c517af142a3510785bac142c2f68184c6f50f"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials/M_Morden_PauldB_Plates.uasset",
+   "kind": "asset",
+   "size": 13253,
+   "sha256": "ca2e610031d4820eea56425aa76b3f862b23c3cfc16bbe01a3bd0a7dfab5a658"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_ArmorLimbs_r311.uasset",
+   "kind": "asset",
+   "size": 10467,
+   "sha256": "86a3e6dc0265a437f4f09b2e614f204f2a49a390225997016bda756199f05d80"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_ArmorUpper.uasset",
+   "kind": "asset",
+   "size": 15312,
+   "sha256": "7e2a18206c24215abb25f3a279d31828b16bb0f4c70c846256724c67d3de5145"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_Body.uasset",
+   "kind": "asset",
+   "size": 9347,
+   "sha256": "b905d3549ebde4ba408684902c499f02a7f5e6fa8e718095ca6d4d306b9ab33f"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials_B/MI_Char_Morden_Cloth.uasset",
+   "kind": "asset",
+   "size": 14551,
+   "sha256": "9ff9ae60a0313f83116071ea217a9f8906c970b21e157435f7a7892ada64c2b1"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials_B/MI_R33b_MR3_void.uasset",
+   "kind": "asset",
+   "size": 9759,
+   "sha256": "85c77c98a76ef19a581f6af81cd0719ae6e0598e02eda2ef93ffcce285adcede"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials_B/M_Morden_R33b_Eye.uasset",
+   "kind": "asset",
+   "size": 7500,
+   "sha256": "b5396371b3b2fd6b35704406ba95f1b41c08d99f6afc1faf53d65c7e3989e042"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials_B/M_Morden_R35_Cloth.uasset",
+   "kind": "asset",
+   "size": 16857,
+   "sha256": "05521dc3b57622cfa1c78f22ceb81c95ced7a40c29255e4577ee3071af1d6708"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Materials_B/M_Morden_R35_Metal.uasset",
+   "kind": "asset",
+   "size": 26174,
+   "sha256": "4de18ad8f55a8adea41c47d548df4adcd7e119b6b981cb794e793a548cfecc45"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/SK_Boss_Morden_B.uasset",
+   "kind": "asset",
+   "size": 42375119,
+   "sha256": "c84ee9a8c526c3ed55de6b2fbc9db77c0f0172edb9cb258d96ae37cabbb603ef"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/SK_Morden_v05_wroot.uasset",
+   "kind": "asset",
+   "size": 3770524,
+   "sha256": "d9fc8e9ede74e83b50a6ed889380ffef90c2ca503d843ec72c47381e937c82f8"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/SK_Morden_v05_wroot_Skeleton.uasset",
+   "kind": "asset",
+   "size": 35753,
+   "sha256": "c98de128a969a7a70481add916bbd51c662fe47d2b9751e9217558a57415bd5c"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures/T_Morden_HeadB2_BC_v02.uasset",
+   "kind": "asset",
+   "size": 3230664,
+   "sha256": "2c2385e9b70dd47648a3bb704250fb2ce642a2a3ace84465a407c5d04471f533"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures/T_Morden_HeadB2_N_v02.uasset",
+   "kind": "asset",
+   "size": 4684382,
+   "sha256": "3e9eb627302574d100ea4b665e1cd2b985160d6b52156285c200c5864d916cb3"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures/T_Morden_HeadB2_ORM_v02.uasset",
+   "kind": "asset",
+   "size": 2124628,
+   "sha256": "419ad053e695cd199b61f276efa6f8784bbb14d3346ce339b7b39362c737f156"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures/T_Morden_PauldBPlates_BC_v02.uasset",
+   "kind": "asset",
+   "size": 1065239,
+   "sha256": "ff4afb9ecddf0d5a7c957892f36f8c6a4592d55d99e677598a9da93be0c1e54d"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures/T_Morden_PauldBPlates_N_v02.uasset",
+   "kind": "asset",
+   "size": 15596,
+   "sha256": "adb970fb9a2f02e87808baf741e76b524480068d4df3a29a43c0b718445e03eb"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures/T_Morden_PauldBPlates_ORM_v02.uasset",
+   "kind": "asset",
+   "size": 1734835,
+   "sha256": "3df2ea6b340a31ac4e2724b5f1857fe1a652c585119309cbc502c5352400950d"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures/T_Morden_PauldB_BC_v02.uasset",
+   "kind": "asset",
+   "size": 1934089,
+   "sha256": "cfe87c8dfd7c9daf1e9a51b955a9b882217be7ee1e75fda9a0294ce88eaa1a9a"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures/T_Morden_PauldB_N_v02.uasset",
+   "kind": "asset",
+   "size": 15458,
+   "sha256": "4426dd539a32d23eae8612c0b2a6b041818edeaf7ea3e6db971f234284ea7c88"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures/T_Morden_PauldB_ORM_v02.uasset",
+   "kind": "asset",
+   "size": 1832179,
+   "sha256": "68bd56f83c9d7b0021cab3e69ea38af05d632c546a0c5d0d281e6989034a060e"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorLimbs_BC_r311.uasset",
+   "kind": "asset",
+   "size": 6927305,
+   "sha256": "e49f5d1ec5367a07971329f5bcdbc56df43a7d2cd452d8dbb4337dca88fcac9c"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorLimbs_N_r34.uasset",
+   "kind": "asset",
+   "size": 3762179,
+   "sha256": "994e28964cea124d38c0e872ced1037b2685453eb2cad35b7ad8f9ff77d59b75"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorLimbs_ORM_A_r34.uasset",
+   "kind": "asset",
+   "size": 4711600,
+   "sha256": "ca2751719216048c875901ef63f5a9876c5577691208d23f606bd7b2a5590e0d"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorUpper_BC_r34.uasset",
+   "kind": "asset",
+   "size": 4186090,
+   "sha256": "315d48478209b7665f0feee3b2e37a30a7f0795d2ac018d28461cb232c79daac"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorUpper_N_r34.uasset",
+   "kind": "asset",
+   "size": 1731121,
+   "sha256": "c6bef7ff4c13f664afeaadb8be9ee7f6a948d7f7196cedfca6416b00597273fc"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures_B/T_Morden_ArmorUpper_ORM_A_r34.uasset",
+   "kind": "asset",
+   "size": 3532654,
+   "sha256": "d2327b2db8741277e9babee0dda2eb40c7b12ef98af8f412dc36414ed204cb63"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures_B/T_Morden_Body_ORM_r34.uasset",
+   "kind": "asset",
+   "size": 29255,
+   "sha256": "fbfd3c70bd1a1f32d43642282f6da849d9062c78393a00d6f7733fd24162abb4"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures_B/T_Morden_Cloth_BC_r34.uasset",
+   "kind": "asset",
+   "size": 3710820,
+   "sha256": "caeaafce5390e86d66d7ddbf326f699d6fcae99e42885c2f12a9a6496841b90a"
+  },
+  {
+   "path": "Content/YOONG/Characters/Morden/Textures_B/T_Morden_Cloth_ORM_r34.uasset",
+   "kind": "asset",
+   "size": 663910,
+   "sha256": "7944f5879b725120183d66b70c22c6d02b7abd262c4d0ad33da542457337d8db"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/Anims/A_P02_Move38_v14as.uasset",
+   "kind": "asset",
+   "size": 351132,
+   "sha256": "3a40e3bdfe1529f59f38939a719f0295941f03b0118e026d2818020912030ed0"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/Anims/A_P02_Move38_v14as_cape_v01.uasset",
+   "kind": "asset",
+   "size": 467920,
+   "sha256": "aad7c2858cee717bba1331b32266619692931f8e65d2f9b9d7dc53cff61dde94"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/Anims/A_P08_JumpStart_v19_cape_v01.uasset",
+   "kind": "asset",
+   "size": 317245,
+   "sha256": "3c25f16a99006ebd1df486bcb454de07baae9965143543170b67f23d5db58d54"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/Anims/A_P09_JumpAir_v18_cape_v01.uasset",
+   "kind": "asset",
+   "size": 397488,
+   "sha256": "dd84d0d9ab3320bc36052356b4e3f1ed49be6cde7ffc78a8bb443925d4ebc0b6"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/Anims/A_P10_JumpLand_v19_cape_v01.uasset",
+   "kind": "asset",
+   "size": 373717,
+   "sha256": "eee2ed5b429bd23c38d7587d8707af96d617a79b83558f79f29d2cc61c461416"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/Anims/A_P12_Attack1_60_v54t_cape.uasset",
+   "kind": "asset",
+   "size": 687570,
+   "sha256": "26fc9ebd88afe71499c109c5a4bbfb7a336e4cb827a4342e960b6894c4c4e7da"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/Anims/A_P15_Parry_v40.uasset",
+   "kind": "asset",
+   "size": 348401,
+   "sha256": "c3744c38644a347609df04ec5c77c8fdb001a27f3848889452b43c1beaa87300"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_eyewhite.uasset",
+   "kind": "asset",
+   "size": 8342,
+   "sha256": "4c5296f8ec5b609a067f157f368e216a70c6229f47d03269a6e0457379c86ca8"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_hair_mass.uasset",
+   "kind": "asset",
+   "size": 7188,
+   "sha256": "b8f0ee3545bbe43b439e107b732d63848406e03a2ff0be6625e1d58e125fdb9b"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_iris.uasset",
+   "kind": "asset",
+   "size": 7571,
+   "sha256": "16768d66e8ad1b730623751dbfe6ded164d1cba656d198f5ea8229d77d57cf57"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC6_skin.uasset",
+   "kind": "asset",
+   "size": 8166,
+   "sha256": "08103af733c3f29357ee71560fef44ca7829731480815f36485508af85499c76"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC8_lash.uasset",
+   "kind": "asset",
+   "size": 7166,
+   "sha256": "5c473c8937853cdf76b08a5621515f77659a094eaa96ff5b34a5104d25e2c212"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/MI_HT7_PC8_lid.uasset",
+   "kind": "asset",
+   "size": 8114,
+   "sha256": "1b89f771a364a1e72bad8b89a1c5da41cd7a21b440223f9257c69ea922973c01"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/M_HT7_Flat.uasset",
+   "kind": "asset",
+   "size": 13046,
+   "sha256": "904f9f4d8a7724802a067708927cb1697b49eb6477bae799c526b96c596e398d"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/M_HT7_Hair_A_DefaultLit.uasset",
+   "kind": "asset",
+   "size": 15957,
+   "sha256": "22663467db70b01ce1d616950590805169ee6bffc42bb45e79273fbfe3f34ffd"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/M_HT7_Head.uasset",
+   "kind": "asset",
+   "size": 11887,
+   "sha256": "c1a86f3c3dea73da276b2b8ccd782b128397cfa1df8d63ff019f3cb8fdc4d976"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/_HairTest/v07/T_HT7_HairAtlas_DDS.uasset",
+   "kind": "asset",
+   "size": 6646882,
+   "sha256": "34e2e3254effc67b69959a5478c81167374a6615739c7986582df95592261e2a"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v09/T_Char_Park_Head_Albedo_v09.uasset",
+   "kind": "asset",
+   "size": 4160723,
+   "sha256": "6445531144f016e2813fdb754adb5437f38ed359c3c367e591a7eb3b3a9dd207"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/MI_Park14b2_PC6_metal.uasset",
+   "kind": "asset",
+   "size": 10769,
+   "sha256": "4f40f3edd778f051f000675865de5d10f29fec571f7bd282db56599761e9a029"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/MI_Park14b_Cloth_S45h.uasset",
+   "kind": "asset",
+   "size": 13121,
+   "sha256": "9ccac774bac237719c26188086bc7580de579fe4d8070343c39cbf60433c4bc6"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/MI_Park14b_PC6_belt.uasset",
+   "kind": "asset",
+   "size": 10112,
+   "sha256": "776433fade022db50c474af06b29c49f15484279b2f9b5280ba9234baec1f71f"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/MI_Park14b_PC6_boot.uasset",
+   "kind": "asset",
+   "size": 9982,
+   "sha256": "4471a3b1d233e2544165b6c8191e3fd3dd6b16e6ae03b8f38efa6341b008a057"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/MI_Park14b_PC6_leather_d.uasset",
+   "kind": "asset",
+   "size": 10097,
+   "sha256": "e4a18655343f27cd1873f20fd36f05f97b40ea115cb1a971811bfd3083e10874"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/MI_Park14b_PC6_leather_m.uasset",
+   "kind": "asset",
+   "size": 10298,
+   "sha256": "7bbd95273b5725e9fb35bf0bf936506ff5294c8298145d4a8623be5e8a99639c"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/MI_Park14b_PC6_linen_g125.uasset",
+   "kind": "asset",
+   "size": 12595,
+   "sha256": "a1a8d75f8f05e48335e0eb6673fae489d39b3f63fb4eda05388912d58f33959e"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/M_Park14b_Body.uasset",
+   "kind": "asset",
+   "size": 18708,
+   "sha256": "5cd9de096964d418498be3599cccb4ce94ad20f5d4aed32114271b95d4df9dd7"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/M_Park14b_Body_v2.uasset",
+   "kind": "asset",
+   "size": 20513,
+   "sha256": "c60d7117c0a0d379686a7a2acc270fc3d35b17ddf80cb74b5bb2cad7196e32e8"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/M_Park14b_Cloth_Hue.uasset",
+   "kind": "asset",
+   "size": 23177,
+   "sha256": "eb1f745553be99f71772bde067fbb958492f08a35419cb1ead1b64b0fa7120ba"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/SK_Park_v14b.uasset",
+   "kind": "asset",
+   "size": 17031083,
+   "sha256": "445fc5131870171cf7095092ee49ce0f7d62277fded3d7c124f02e396b59e734"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Cloth_N_v14.uasset",
+   "kind": "asset",
+   "size": 5214967,
+   "sha256": "50ca0a153ff257fdced1b04f138eb1511c5701f2b86717effe771dad1ebccb59"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Cloth_v14b_AlphaDDS.uasset",
+   "kind": "asset",
+   "size": 3317447,
+   "sha256": "2dad986455e5266eb032fc2af205d3181d524aec41c01a0e82af50ec3f3c7da0"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Cloth_v14b_c.uasset",
+   "kind": "asset",
+   "size": 2346344,
+   "sha256": "6f1f8365028746f0fcbfa3c7a34b4be8d7440a76b5786372d8db301dc1a4636d"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Detail_Leather_D_v14.uasset",
+   "kind": "asset",
+   "size": 548804,
+   "sha256": "c99008c7ec5118ea9fcd3589f03c2b528201ee8d6aefbc29f3c090ddd20dc41a"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Detail_Leather_N_v14.uasset",
+   "kind": "asset",
+   "size": 1447228,
+   "sha256": "0d6e2a0bf3f3abb2ba1491ea53858ac3392758fb18a021c3e716872fe09cc5a7"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Detail_Leather_R_v14.uasset",
+   "kind": "asset",
+   "size": 569409,
+   "sha256": "9809410518515ab47a739eb9c4630eb108ded9b309247e2b85830e609b07841a"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Detail_Linen_D_v14.uasset",
+   "kind": "asset",
+   "size": 612278,
+   "sha256": "f4ac4680d8e2aaed28a239a38e45e6175c386a3839249284a54ef7d93bab3cae"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Detail_Linen_N_v14.uasset",
+   "kind": "asset",
+   "size": 2676613,
+   "sha256": "446a6f353bab63a7a865774a226421649489adc747d8f3915ed149df73fbde08"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Detail_Linen_R_v14.uasset",
+   "kind": "asset",
+   "size": 478998,
+   "sha256": "df1188080d546fd2012ceeafad9d4f7e5d7ccefbf734b263f9761a3bfe65b644"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Detail_Metal_D_v14.uasset",
+   "kind": "asset",
+   "size": 281248,
+   "sha256": "ded6b2b1f9d917eb740bbe996c648d1bdb85d5d6896cdecf34a6432de07dceea"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Detail_Metal_N_v14.uasset",
+   "kind": "asset",
+   "size": 319711,
+   "sha256": "acab611853a09b0f6603aeb389b82a9f8daffbde62947127323b0396d567e532"
+  },
+  {
+   "path": "Content/YOONG/Characters/Park/v14b/T_Detail_Metal_R_v14.uasset",
+   "kind": "asset",
+   "size": 313515,
+   "sha256": "2e093786b75622c9fa8b5fb950d3a2d869479bd84e081ba2aceafb760da7b8ee"
+  },
+  {
+   "path": "Content/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull.uasset",
+   "kind": "asset",
+   "size": 1091549,
+   "sha256": "83db5d270c46834d4eb65c7b5daa25122f4cf63a91ce0cec1b151aa68c3405e2"
+  },
+  {
+   "path": "Content/YOONG/Characters/ParkSC_Pilot_v04/SK_ParkSC_v04_ArmNull_Skeleton.uasset",
+   "kind": "asset",
+   "size": 31657,
+   "sha256": "dd0634a3a786863b8d6e154c9e47e0d1f7b482feb372c0477760f2d4cd8b751c"
+  },
+  {
+   "path": "docs/CHANGELOG.md",
+   "kind": "doc",
+   "size": 4158,
+   "sha256": "e360273d4f659ff1a7214c91289077544d8905d5b7d643ab2f453f6d8a30c0d9"
+  },
+  {
+   "path": "docs/CONFIG_NOTES.md",
+   "kind": "doc",
+   "size": 2804,
+   "sha256": "7ee2810bb4103963ab83dd9edca41562f1ead13fff2f0ed6d902860aeb3b1639"
+  },
+  {
+   "path": "docs/README.md",
+   "kind": "doc",
+   "size": 8775,
+   "sha256": "eb928a82e26254aac134d87571443facd673a966e07ab60b25569368f421a633"
+  },
+  {
+   "path": "docs/anim_table.md",
+   "kind": "doc",
+   "size": 7172,
+   "sha256": "312b2d7f6afbeda6d8bc0e063a3aa41547bfc618e8edd3d7ebcc2bd7965b26aa"
+  },
+  {
+   "path": "docs/notify_table.md",
+   "kind": "doc",
+   "size": 3267,
+   "sha256": "77bac3d43d748ea6171371400cd31447a430fecaf54df75161f7835f43e1da4a"
+  },
+  {
+   "path": "docs/전달문서_초안.md",
+   "kind": "doc",
+   "size": 11932,
+   "sha256": "d33342ecde1bda6801bc3dd8315e55acabfa97642a93a2061510f9f17d7979e7"
+  },
+  {
+   "path": "docs/질문_평타_시간표.md",
+   "kind": "doc",
+   "size": 1844,
+   "sha256": "d5e6fad9c06a9b01d6d9a8f826dbf6c2f78834289aa3f2a600b6dac9ce7f6790"
+  }
+ ],
+ "resolved_values": {},
+ "explicit_exclude_exceptions": []
+}
