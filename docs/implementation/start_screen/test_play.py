@@ -190,6 +190,14 @@ def tick(dt):
                 check(label+'_reset',hp==90 and boss.get_editor_property('CurrentHealth')==300)
                 check(label+'_input',not pc.get_editor_property('show_mouse_cursor') and not pc.is_move_input_ignored())
                 check(label+'_hud',gm.get_editor_property('GameHUDWidget').is_in_viewport() and not gm.get_editor_property('TutorialGuide'))
+                check(label+'_idle',player.get_current_action_state()==unreal.MordenActionState.IDLE)
+                check(label+'_controls',not pc.is_look_input_ignored() and not unreal.GameplayStatics.is_game_paused(world))
+                for key in ['bIsAttackWindowActive','bIsParryWindowActive','bHasEmpoweredThrustOpportunity','bIsCurrentAttackEmpowered']:
+                    check(label+'_'+key,not player.get_editor_property(key))
+                for key in ['bIsAttackWindowActive','bIsAttacking','bIsParryReacting','bIsEmpoweredHitReacting','DashStateTimeRemaining']:
+                    check(label+'_boss_'+key,not boss.get_editor_property(key))
+                check(label+'_dash_reset',boss.get_editor_property('DashDirection').length()<0.001)
+                check(label+'_gate',unreal.GameplayStatics.get_actor_of_class(world,unreal.MordenArenaEntrance).has_triggered_entrance())
                 check(label+'_slow',abs(speed-0.4)<0.001)
                 stage+=1;stamp=now
             # Drive the real Enhanced Input binding during the attack montage.
@@ -218,6 +226,9 @@ def tick(dt):
                     subs[0].inject_input_vector_for_action(action,unreal.Vector(1,0,0),[],[])
                     result['input_'+str(stage)]=pos
             elif stage==53 and elapsed>0.35:
+                check('before_death_buff',player.get_editor_property('bHasEmpoweredThrustOpportunity'))
+                unreal.GameplayStatics.apply_damage(boss,10,pc,player,unreal.DamageType)
+                check('before_death_boss_hp',boss.get_editor_property('CurrentHealth')==290)
                 for expected in (60,30,0):
                     unreal.GameplayStatics.apply_damage(player,30,boss.get_controller(),boss,unreal.DamageType)
                     check('combat_hp_'+str(expected),player.get_editor_property('CurrentHealth')==expected)
