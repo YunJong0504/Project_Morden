@@ -18,6 +18,8 @@ public class Project_Morden : ModuleRules
 			"StateTreeModule",
 			"GameplayStateTreeModule",
 			"UMG",
+			"Niagara",
+			"ChaosClothAssetEngine",
 			"Slate",
 			"SlateCore"
 		});

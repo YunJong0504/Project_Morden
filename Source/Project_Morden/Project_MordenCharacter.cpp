@@ -1,6 +1,7 @@
 ﻿// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Project_MordenCharacter.h"
+#include "MordenMotion.h"
 #include "Engine/Engine.h"
 #include "Engine/LocalPlayer.h"
 #include "Camera/CameraComponent.h"
@@ -250,6 +251,19 @@ void AProject_MordenCharacter::BeginPlay()
 	//[체력 초기화] 검증된 최대 체력으로 현재 체력을 채운다.
 	CurrentHealth = MaxHealth;
 
+	//[12월 전달본] 전투 상태와 입력 처리는 그대로 두고 재생할 동작만 교체한다.
+	if (auto* Motion = UMordenMotion::Apply(this, false))
+	{
+		AttackMontage = Motion->Clip(TEXT("Attack"));
+		EmpoweredThrustMontage = Motion->Clip(TEXT("Thrust"));
+		ParryMontage = Motion->Clip(TEXT("Parry"));
+		HitReactMontage = Motion->Clip(TEXT("Hit"));
+		DeathMontage = Motion->Clip(TEXT("Death"));
+		RollDuration = 0.67f;
+		CameraBoom->TargetArmLength = 380.f;
+		CameraBoom->SocketOffset.Y = 50.f;
+	}
+
 	//[카메라 페이드 초기화] 캐릭터의 각 머티리얼 슬롯에 전용 동적 인스턴스를 만든다.
 	CameraFadeMaterials.Reset();
 
@@ -451,6 +465,11 @@ void AProject_MordenCharacter::StartRoll()
 
 	//[구르기 시작] 행동 상태를 구르기로 변경한다.
 	SetActionState(EMordenActionState::Rolling);
+	if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+	{
+		Motion->FastCloth(true);
+		Motion->Play(TEXT("Roll"));
+	}
 
 	//[이동 속도 보관] 구르기가 끝나면 복원할 이동 속도를 저장한다.
 	SavedWalkSpeedBeforeRoll = GetCharacterMovement()->MaxWalkSpeed;
@@ -512,7 +531,17 @@ void AProject_MordenCharacter::StartAttackMovement()
 	StopAttackMovement();
 
 	//[전진 방향 고정] 시작할 때 바라보는 수평 방향을 사용한다.
-	const FVector MoveDirection = GetActorForwardVector().GetSafeNormal2D();
+	FVector Displacement = GetActorForwardVector().GetSafeNormal2D() * FMath::Max(AttackMovementDistance, 0.f);
+	if (bIsCurrentAttackEmpowered && CurrentEmpoweredAttackTarget.IsValid() && Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+	{
+		//[찌르기 정렬] 기존 전진 거리 이내에서만 이동 보정한다. 충돌과 바닥 처리는 이동 컴포넌트에 맡긴다.
+		const auto* Boss = CurrentEmpoweredAttackTarget.Get();
+		const FVector Target = Boss->GetActorLocation() + Boss->GetActorForwardVector() * 206.f - Boss->GetActorRightVector() * 22.f;
+		Displacement = Target - GetActorLocation();
+		Displacement.Z = 0;
+		if (Displacement.Size() > AttackMovementDistance) { return; }
+		SetActorRotation(FRotator(0, Boss->GetActorRotation().Yaw + 180.f - 21.f, 0));
+	}
 	const float MoveDuration = FMath::Max(AttackMovementDuration, 0.01f);
 
 	//[전진 이동 설정] 공통 거리와 시간으로 이동 속도를 계산한다.
@@ -524,7 +553,7 @@ void AProject_MordenCharacter::StartAttackMovement()
 	AttackMovement->Priority = 500;
 	AttackMovement->Duration = MoveDuration;
 	AttackMovement->Force =
-		MoveDirection * FMath::Max(AttackMovementDistance, 0.f) / MoveDuration;
+		Displacement / MoveDuration;
 
 	//[이동 시간 보정] 마지막 프레임을 보정하고 수직 이동은 유지한다.
 	AttackMovement->Settings.UnSetFlag(ERootMotionSourceSettingsFlags::DisablePartialEndTick);
@@ -589,7 +618,16 @@ void AProject_MordenCharacter::StartAttack()
 		return;
 	}
 
+	auto* NewMotion = Cast<UMordenMotion>(AnimInstance);
+	if (bUseEmpoweredMontage && NewMotion && NewMotion->Montage_IsPlaying(NewMotion->Clip(TEXT("Recoil")))
+		&& NewMotion->Montage_GetPosition(NewMotion->Clip(TEXT("Recoil"))) < 0.43f)
+	{
+		bQueuedRiposte = true;
+		return;
+	}
+	bQueuedRiposte = false;
 	ActiveAttackMontage = SelectedMontage;
+	if (auto* Motion = Cast<UMordenMotion>(AnimInstance)) { Motion->ResetWindow(); }
 
 	// [공격 시작] 이전 임시 예약을 정리하고 공격 상태로 들어간다.
 	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
@@ -600,7 +638,8 @@ void AProject_MordenCharacter::StartAttack()
 	SetActionState(EMordenActionState::Attacking);
 
 	// [공격 재생] 재생에 실패하면 공격 상태를 바로 종료한다.
-	if (AnimInstance->Montage_Play(ActiveAttackMontage) <= 0.f)
+	if (AnimInstance->Montage_Play(ActiveAttackMontage, 1.f, EMontagePlayReturnType::MontageLength,
+		NewMotion && bUseEmpoweredMontage ? 0.1f : 0.f) <= 0.f)
 	{
 		ActiveAttackMontage = nullptr;
 		FinishAction(EMordenActionState::Attacking);
@@ -696,6 +735,32 @@ void AProject_MordenCharacter::Tick(float DeltaTime)
 	UpdateCameraFade();
 
 	//[검 충돌 검사] 매 프레임 공격 판정 구간인지 확인하고 검을 검사한다.
+	if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+	{
+		if (CurrentActionState == EMordenActionState::Idle && !bIsParryHitStopActive)
+		{
+			if (bQueuedRiposte && (!bHasEmpoweredThrustOpportunity || !Motion->Montage_IsPlaying(Motion->Clip(TEXT("Recoil")))))
+			{
+				bQueuedRiposte = false;
+			}
+			if (bQueuedRiposte && Motion->Montage_GetPosition(Motion->Clip(TEXT("Recoil"))) >= 0.43f)
+			{
+				bQueuedRiposte = false;
+				StartAttack();
+			}
+			if (CurrentActionState == EMordenActionState::Idle) { Motion->UpdateMovement(this); }
+		}
+		if (CurrentActionState == EMordenActionState::Attacking && ActiveAttackMontage)
+		{
+			SetAttackWindowActive(bIsCurrentAttackEmpowered
+				? Motion->InWindow(ActiveAttackMontage, 0.25f, 0.55f)
+				: Motion->InWindow(ActiveAttackMontage, 0.47f, 0.52f));
+			if (!bIsCurrentAttackEmpowered && Motion->Montage_GetPosition(ActiveAttackMontage) >= 1.18f)
+			{
+				Motion->Montage_Stop(0.f, ActiveAttackMontage);
+			}
+		}
+	}
 	UpdateSwordTrace();
 
 	//[개발용 측정] 활성화한 경우에만 점프 높이를 기록하고 출력한다.
@@ -913,6 +978,7 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 		RollElapsedTime = 0.f;
 
 		//[구르기 쿨타임 시작] 구르기를 끝낸 시점부터 재사용 시간을 계산한다.
+		if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance())) { Motion->FastCloth(false); }
 		NextRollAvailableTime = GetWorld()->GetTimeSeconds() + FMath::Max(RollCooldown, 0.f);
 
 		GetCharacterMovement()->MaxWalkSpeed = SavedWalkSpeedBeforeRoll;
@@ -925,6 +991,7 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	}
 
 	//[행동 상태 변경]
+	if (NewState != EMordenActionState::Idle) { bQueuedRiposte = false; }
 	CurrentActionState = NewState;
 
 	//[기립 예약 취소] 피격·사망 등 다른 상태로 바뀌면 예약 행동을 지운다.
@@ -1151,7 +1218,17 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 	FHitResult Hit;
 	const TArray<AActor*> ActorsToIgnore;
 
-	const bool bHit = UKismetSystemLibrary::SphereTraceSingle(this, Start, End, 5.f, UEngineTypes::ConvertToTraceType(ECC_Visibility), false, ActorsToIgnore, EDrawDebugTrace::ForOneFrame, Hit, true);
+	auto Trace = [&](FVector A, FVector B)
+	{
+		return UKismetSystemLibrary::SphereTraceSingle(this, A, B, 5.f, UEngineTypes::ConvertToTraceType(ECC_Visibility),
+			false, ActorsToIgnore, EDrawDebugTrace::None, Hit, true);
+	};
+	if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+	{
+		Motion->SampleBlade(Start, End, Trace);
+	}
+	else { Trace(Start, End); }
+	const bool bHit = Hit.bBlockingHit;
 
 	//[충돌 대상 확인] 유효한 액터에 맞았을 때만 처리한다.
 	AActor* HitActor = Hit.GetActor();

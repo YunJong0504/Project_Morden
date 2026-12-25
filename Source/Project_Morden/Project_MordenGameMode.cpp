@@ -10,6 +10,7 @@
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "MordenStartScreen.h"
+#include "MordenPresentation.h"
 #include "MordenArenaEntrance.h"
 #include "MordenBossCharacter.h"
 #include "Camera/CameraActor.h"
@@ -23,6 +24,15 @@ AProject_MordenGameMode::AProject_MordenGameMode()
 void AProject_MordenGameMode::BeginPlay()
 {
 	Super::BeginPlay();
+
+	if (GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main_20261225")))
+	{
+		Presentation = NewObject<UMordenPresentation>(this);
+		Presentation->Start(UGameplayStatics::GetPlayerController(this, 0));
+		GetWorldTimerManager().SetTimer(PresentationTimer, this, &AProject_MordenGameMode::UpdatePresentation, 0.033f, true);
+		DeathAnimationDuration = 2.9f;
+		EndingFadeDuration = 5.4f;
+	}
 
 	//[튜토리얼 시작 화면] 전용 시작 지점이 있고 재도전이 아니면 시작 버튼을 기다린다.
 	if (!UGameplayStatics::HasOption(OptionsString, TEXT("MordenArenaRetry")))
@@ -56,9 +66,27 @@ void AProject_MordenGameMode::BeginPlay()
 	SetCurrentPhase(EMordenGamePhase::Combat);
 }
 
+void AProject_MordenGameMode::UpdatePresentation()
+{
+	auto* Player = Cast<AProject_MordenCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
+	if (!Presentation || !Player) { return; }
+	const bool Tutorial = CurrentPhase == EMordenGamePhase::Tutorial;
+	const bool Parry = CurrentPhase == EMordenGamePhase::FirstParry;
+	const int32 Hint = Tutorial && CurrentLesson < EMordenLesson::Gate ? int32(CurrentLesson) : (Parry ? 5 : -1);
+	Presentation->Update(Player->HealthFraction(), Hint,
+		!bIsPlayerDeathSequenceActive && (Tutorial || Parry || CurrentPhase == EMordenGamePhase::Combat));
+	if (TutorialGuide)
+	{
+		TutorialGuide->SetVisibility(Tutorial && CurrentLesson == EMordenLesson::Gate ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
+	}
+}
+
 void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	ClearBossIntro();
+	GetWorldTimerManager().ClearTimer(PresentationTimer);
+	GetWorldTimerManager().ClearTimer(FirstParryRelease);
+	if (Presentation) { Presentation->Close(); }
 	GetWorldTimerManager().ClearTimer(EndingTimer);
 	//[시작 화면 정리] 맵을 나갈 때 이전 화면과 조작 차단 상태를 정리한다.
 	if (IsValid(StartScreenWidget))
@@ -334,6 +362,7 @@ void AProject_MordenGameMode::HandlePlayerDeath()
 	UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 
 	bIsPlayerDeathSequenceActive = true;
+	if (Presentation) { Presentation->Banner(TEXT("Death"), 3.4f); }
 
 	//[사망 동작 대기] 지정 시간이 지나면 화면 페이드를 시작한다.
 	GetWorldTimerManager().SetTimer(PlayerDeathSequenceTimerHandle, this, &AProject_MordenGameMode::FinishPlayerDeathSequence,
@@ -424,6 +453,26 @@ void AProject_MordenGameMode::HandleFirstParrySuccess()
 		return;
 	}
 
+	//[첫 패링 연출] 일반 패링과 분리해 첫 성공 때만 조작과 보스의 다음 행동을 보류한다.
+	if (Presentation)
+	{
+		auto* PC = UGameplayStatics::GetPlayerController(this, 0);
+		if (PC && PC->GetPawn())
+		{
+			PC->GetPawn()->DisableInput(PC);
+			UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
+			GetWorldTimerManager().SetTimer(FirstParryRelease, FTimerDelegate::CreateWeakLambda(this, [this]()
+			{
+				if (CurrentPhase != EMordenGamePhase::FirstParry || bIsPlayerDeathSequenceActive) { return; }
+				auto* Controller = UGameplayStatics::GetPlayerController(this, 0);
+				if (Controller && Controller->GetPawn()) { Controller->GetPawn()->EnableInput(Controller); }
+				SetCurrentPhase(EMordenGamePhase::Combat);
+				Presentation->Banner(TEXT("BossName"), 3.5f);
+			}), 1.1f, false);
+			return;
+		}
+	}
+
 	//[전투 시작] 기존 패링 반응과 강화 기회는 유지한다.
 	SetCurrentPhase(EMordenGamePhase::Combat);
 }
@@ -466,6 +515,13 @@ void AProject_MordenGameMode::CreateGameHUD()
 	{
 		GameHUDWidget->SetVisibility(ESlateVisibility::HitTestInvisible);
 		GameHUDWidget->AddToViewport(0);
+		if (Presentation)
+		{
+			for (FName Key : {FName("PlayerHealthBar"), FName("FirstParryHint"), FName("BossNameText")})
+			{
+				if (auto* Old = GameHUDWidget->GetWidgetFromName(Key)) { Old->SetRenderOpacity(0.f); }
+			}
+		}
 	}
 }
 
@@ -479,6 +535,7 @@ void AProject_MordenGameMode::HandleBossDefeated()
 
 	//[엔딩 단계 진입] 보스 처치 이후의 진행 단계로 전환한다.
 	SetCurrentPhase(EMordenGamePhase::Ending);
+	if (Presentation) { Presentation->Banner(TEXT("Victory"), 5.4f); }
 
 	//[엔딩 조작 차단] 플레이어의 이동·공격 등 새로운 입력을 막는다.
 	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);

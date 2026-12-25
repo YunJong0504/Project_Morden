@@ -1,4 +1,7 @@
 #include "MordenStartScreen.h"
+#include "MordenPresentation.h"
+#include "Components/WidgetSwitcher.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
 #include "Components/Button.h"
@@ -63,6 +66,22 @@ TSharedRef<SWidget> UMordenStartScreen::RebuildWidget()
 		ButtonText->SetFont(ButtonFont);
 		ButtonText->SetColorAndOpacity(FSlateColor(FLinearColor(0.04f, 0.04f, 0.04f, 1.f)));
 		StartButton->AddChild(ButtonText);
+
+		//[타이틀 연결] 새 화면을 불러오지 못하면 기존 시작 버튼을 사용한다.
+		if (GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main_20261225")))
+		{
+			TitleArt = UMordenPresentation::Create(GetOwningPlayer(), TEXT("Title"));
+			if (TitleArt)
+			{
+				Content->SetVisibility(ESlateVisibility::Collapsed);
+				SetVisibility(ESlateVisibility::Visible);
+				auto* Layer = Root->AddChildToOverlay(TitleArt);
+				Layer->SetHorizontalAlignment(HAlign_Fill);
+				Layer->SetVerticalAlignment(VAlign_Fill);
+				TitleArt->SetVisibility(ESlateVisibility::HitTestInvisible);
+				RefreshMenu();
+			}
+		}
 	}
 
 	return Super::RebuildWidget();
@@ -94,8 +113,135 @@ void UMordenStartScreen::FocusStartButton()
 {
 	if (IsValid(StartButton) && IsValid(GetOwningPlayer()))
 	{
-		StartButton->SetUserFocus(GetOwningPlayer());
+		if (TitleArt) { SetUserFocus(GetOwningPlayer()); }
+		else { StartButton->SetUserFocus(GetOwningPlayer()); }
 	}
+}
+
+namespace
+{
+const FName Items[] = {TEXT("Item_Start"), TEXT("Item_Credits"), TEXT("Item_Quit"), TEXT("Item_ConfirmYes"), TEXT("Item_ConfirmNo")};
+}
+
+void UMordenStartScreen::RefreshMenu()
+{
+	if (!TitleArt) { return; }
+	for (int32 Index = 0; Index < 5; ++Index)
+	{
+		if (auto* Item = Cast<UWidgetSwitcher>(TitleArt->GetWidgetFromName(Items[Index])))
+		{
+			Item->SetActiveWidgetIndex(Index == Choice ? 1 : 0);
+		}
+	}
+	if (auto* Menu = TitleArt->GetWidgetFromName(TEXT("Menu"))) { Menu->SetVisibility(bConfirm ? ESlateVisibility::Hidden : ESlateVisibility::HitTestInvisible); }
+	if (auto* Confirm = TitleArt->GetWidgetFromName(TEXT("Confirm"))) { Confirm->SetVisibility(bConfirm ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden); }
+}
+
+void UMordenStartScreen::ReturnToTitle()
+{
+	if (CreditsArt) { CreditsArt->RemoveFromParent(); CreditsArt = nullptr; }
+	Choice = 0;
+	bConfirm = false;
+	SkipUntil = -1.f;
+	RefreshMenu();
+}
+
+void UMordenStartScreen::Choose()
+{
+	if (LoadingArt) { return; }
+	if (CreditsArt)
+	{
+		if (Elapsed <= SkipUntil) { ReturnToTitle(); }
+		else { SkipUntil = Elapsed + 3.f; }
+		return;
+	}
+	if (Choice == 2) { bConfirm = true; Choice = 4; RefreshMenu(); return; }
+	if (Choice == 3) { UKismetSystemLibrary::QuitGame(this, GetOwningPlayer(), EQuitPreference::Quit, false); return; }
+	if (Choice == 4) { ReturnToTitle(); return; }
+	const bool Credits = Choice == 1;
+	auto* Page = UMordenPresentation::Create(GetOwningPlayer(), Credits ? TEXT("Credits") : TEXT("Loading"));
+	if (!Page)
+	{
+		if (!Credits) { HandleStartClicked(); }
+		return;
+	}
+	if (Credits) { CreditsArt = Page; }
+	else { LoadingArt = Page; }
+	Page->SetVisibility(ESlateVisibility::HitTestInvisible);
+	Page->AddToViewport(101);
+	Elapsed = 0.f;
+}
+
+void UMordenStartScreen::NativeTick(const FGeometry& Geometry, float Delta)
+{
+	Super::NativeTick(Geometry, Delta);
+	Elapsed += Delta;
+	if (LoadingArt && Elapsed >= 0.35f)
+	{
+		LoadingArt->RemoveFromParent();
+		LoadingArt = nullptr;
+		HandleStartClicked();
+		return;
+	}
+	if (CreditsArt)
+	{
+		if (auto* Roll = CreditsArt->GetWidgetFromName(TEXT("Roll"))) { Roll->SetRenderTranslation(FVector2D(0, FMath::Lerp(1080.f, -2370.f, FMath::Min(1.f, Elapsed / 60.f)))); }
+		if (auto* Skip = CreditsArt->GetWidgetFromName(TEXT("Skip"))) { Skip->SetRenderOpacity(Elapsed < SkipUntil ? 1.f : 0.f); }
+		if (auto* Fade = CreditsArt->GetWidgetFromName(TEXT("EndBlack"))) { Fade->SetRenderOpacity(FMath::Clamp(Elapsed - 63.f, 0.f, 1.f)); }
+		if (Elapsed >= 64.f) { ReturnToTitle(); }
+	}
+}
+
+FReply UMordenStartScreen::NativeOnKeyDown(const FGeometry& Geometry, const FKeyEvent& Event)
+{
+	if (!TitleArt) { return Super::NativeOnKeyDown(Geometry, Event); }
+	if (Event.IsRepeat() || LoadingArt) { return FReply::Handled(); }
+	const FKey Key = Event.GetKey();
+	if (CreditsArt || Key == EKeys::Enter || Key == EKeys::SpaceBar || Key == EKeys::Gamepad_FaceButton_Bottom) { Choose(); }
+	else if (Key == EKeys::Escape || Key == EKeys::Gamepad_FaceButton_Right) { ReturnToTitle(); }
+	else
+	{
+		const bool Prev = Key == EKeys::Up || Key == EKeys::Left || Key == EKeys::W || Key == EKeys::Gamepad_DPad_Up;
+		const bool Next = Key == EKeys::Down || Key == EKeys::Right || Key == EKeys::S || Key == EKeys::Gamepad_DPad_Down;
+		if (Prev || Next)
+		{
+			Choice = bConfirm ? 7 - Choice : (Choice + (Prev ? 2 : 1)) % 3;
+			RefreshMenu();
+		}
+	}
+	return FReply::Handled();
+}
+
+int32 UMordenStartScreen::Hover(const FPointerEvent& Event) const
+{
+	if (TitleArt && !CreditsArt && !LoadingArt)
+	{
+		for (int32 Index = bConfirm ? 3 : 0; Index < (bConfirm ? 5 : 3); ++Index)
+		{
+			auto* Item = TitleArt->GetWidgetFromName(Items[Index]);
+			if (Item && Item->GetCachedGeometry().IsUnderLocation(Event.GetScreenSpacePosition())) { return Index; }
+		}
+	}
+	return INDEX_NONE;
+}
+
+FReply UMordenStartScreen::NativeOnMouseMove(const FGeometry& Geometry, const FPointerEvent& Event)
+{
+	const int32 Index = Hover(Event);
+	if (Index >= 0 && Index != Choice && !Event.GetCursorDelta().IsNearlyZero()) { Choice = Index; RefreshMenu(); }
+	return Super::NativeOnMouseMove(Geometry, Event);
+}
+
+FReply UMordenStartScreen::NativeOnMouseButtonDown(const FGeometry& Geometry, const FPointerEvent& Event)
+{
+	if (!TitleArt) { return Super::NativeOnMouseButtonDown(Geometry, Event); }
+	if (Event.GetEffectingButton() == EKeys::LeftMouseButton)
+	{
+		const int32 Index = Hover(Event);
+		if (Index >= 0) { Choice = Index; }
+		if (Index >= 0 || CreditsArt) { Choose(); }
+	}
+	return FReply::Handled();
 }
 
 void UMordenStartScreen::HandleStartClicked()

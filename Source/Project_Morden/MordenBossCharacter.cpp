@@ -2,6 +2,10 @@
 
 
 #include "MordenBossCharacter.h"
+#include "MordenMotion.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
+#include "Sound/SoundBase.h"
 #include "Engine/Engine.h"
 #include "Components/CapsuleComponent.h"
 #include "Animation/AnimInstance.h"
@@ -53,6 +57,15 @@ void AMordenBossCharacter::BeginPlay()
 	CurrentHealth = MaxHealth;
 
 	Super::BeginPlay();
+    if (auto* Motion = UMordenMotion::Apply(this, true))
+    {
+        AttackMontage = Motion->Clip(TEXT("Attack"));
+        ParryReactMontage = Motion->Clip(TEXT("Parry"));
+        EmpoweredHitReactMontage = Motion->Clip(TEXT("Hit"));
+        ApproachStopDistance = 219.f;
+        AttackStartDistance = 225.f;
+        DashRecoveryDuration = 1.2f;
+    }
 	
     //[추적 대상 초기화] 첫 번째 플레이어 캐릭터를 보스의 추적 대상으로 기록한다.
     TargetPlayer = Cast<AProject_MordenCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
@@ -94,6 +107,17 @@ void AMordenBossCharacter::Tick(float DeltaTime)
     UpdateApproach(DeltaTime);
 
     //[보스 공격 검사] 매 프레임 활성 구간을 확인하고 주먹 충돌을 검사한다.
+    if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+    {
+        if (bIsAttacking)
+        {
+            SetAttackWindowActive(Motion->InWindow(AttackMontage, 0.94f, 1.04f));
+        }
+        else if (!bIsDead && !bIsParryReacting && !bIsEmpoweredHitReacting && CurrentDashState == EMordenDashState::None)
+        {
+            Motion->UpdateMovement(this);
+        }
+    }
     UpdateAttackTrace();
 }
 
@@ -157,6 +181,7 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
 			StopAnimMontage(AttackMontage);
         }
 
+        if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance())) { Motion->Play(TEXT("Death")); }
         //[보스 처치 알림] 사망 정리가 끝나면 게임모드에 엔딩 전환을 요청한다.
         AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
 
@@ -214,6 +239,7 @@ void AMordenBossCharacter::StartAttack()
     //[공격 재생] 재생에 실패하면 공격 상태를 복구한다.
     bIsAttacking = true;
 
+    if (auto* Motion = Cast<UMordenMotion>(AnimInstance)) { Motion->ResetWindow(); }
     if (AnimInstance->Montage_Play(AttackMontage) <= 0.f)
     {
         bIsAttacking = false;
@@ -281,8 +307,16 @@ void AMordenBossCharacter::UpdateAttackTrace()
     //[칼날 범위 검사] 시작점부터 끝점까지 반경 5cm의 구를 이동시켜 검사한다.
     TArray<FHitResult> HitResults;
 
-    UKismetSystemLibrary::SphereTraceMultiForObjects(this, TraceStart, TraceEnd, 5.f, ObjectTypes, false,
-        ActorsToIgnore, EDrawDebugTrace::ForOneFrame, HitResults, true);
+    auto Trace = [&](FVector A, FVector B)
+    {
+        return UKismetSystemLibrary::SphereTraceMultiForObjects(this, A, B, 5.f, ObjectTypes, false,
+            ActorsToIgnore, EDrawDebugTrace::None, HitResults, true);
+    };
+    if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+    {
+        Motion->SampleBlade(TraceStart, TraceEnd, Trace);
+    }
+    else { Trace(TraceStart, TraceEnd); }
 
     //[피해 대상 처리] 칼날에 감지된 대상 중 플레이어만 처리한다.
     for (const FHitResult& Hit : HitResults)
@@ -311,11 +345,22 @@ void AMordenBossCharacter::UpdateAttackTrace()
 		if (Player && Player->TryParry())
 		{
 			//[패링 성공 반응] 보스 공격을 중단하고 이번 검사를 끝낸다.
+            if (auto* Motion = Cast<UMordenMotion>(Player->GetMesh()->GetAnimInstance()))
+            {
+                Motion->Play(TEXT("Recoil"));
+                auto* Spark = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/YOONG/VFX/Combat/Player/NS_Player_ParrySpark_v03.NS_Player_ParrySpark_v03"));
+                if (Spark) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, Spark, Hit.ImpactPoint); }
+            }
             ReactToParry(Player);
             break;
 		}
 
-        UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass());
+        if (UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass()) > 0.f
+            && Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+        {
+            auto* Sound = LoadObject<USoundBase>(nullptr, TEXT("/Game/YOONG/Audio/Temp/SW_E9_ParkHit_S260.SW_E9_ParkHit_S260"));
+            if (Sound) { UGameplayStatics::PlaySoundAtLocation(this, Sound, Hit.ImpactPoint); }
+        }
     }
 }
 
@@ -698,6 +743,11 @@ void AMordenBossCharacter::StartDash()
     SavedWalkSpeedBeforeDash = GetCharacterMovement()->MaxWalkSpeed;
 
     CurrentDashState = EMordenDashState::Telegraph;
+        if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+        {
+            Motion->ResetWindow();
+            Motion->Play(TEXT("Tell"));
+        }
 
     //[예고 시간 시작] 설정한 예고 시간부터 단계 시간을 계산한다.
     DashStateTimeRemaining = FMath::Max(DashTelegraphDuration, 0.01f);
@@ -817,6 +867,12 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
         PreviousDashTraceLocation = GetActorLocation();
 
         CurrentDashState = EMordenDashState::Dashing;
+        if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+        {
+            Motion->ResetWindow();
+            Motion->FastCloth(true);
+            Motion->Play(TEXT("Run"));
+        }
         DashStateTimeRemaining = FMath::Max(DashDuration, 0.01f);
         ApplyDashStep(DeltaTime);
         return;
@@ -830,6 +886,12 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
         GetCharacterMovement()->MaxWalkSpeed = SavedWalkSpeedBeforeDash;
 
         CurrentDashState = EMordenDashState::Recovery;
+        if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+        {
+            Motion->ResetWindow();
+            Motion->FastCloth(false);
+            Motion->Play(TEXT("Recover"), 1.966667f / DashRecoveryDuration);
+        }
         DashStateTimeRemaining = FMath::Max(DashRecoveryDuration, 0.01f);
         return;
     }
@@ -849,6 +911,11 @@ void AMordenBossCharacter::FinishDash()
     if (CurrentDashState == EMordenDashState::None)
     {
         return;
+    }
+
+    if (CurrentDashState == EMordenDashState::Dashing)
+    {
+        if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance())) { Motion->FastCloth(false); }
     }
 
     //[돌진 이동 종료] 이동 속도와 남아 있는 입력을 정리한다.
@@ -874,8 +941,21 @@ void AMordenBossCharacter::UpdateDashTrace()
     }
 
     //[검사 구간] 이전 위치부터 현재 위치까지의 이동 경로를 사용한다.
-    const FVector TraceStart = PreviousDashTraceLocation;
-    const FVector TraceEnd = GetActorLocation();
+    FVector TraceStart = PreviousDashTraceLocation;
+    FVector TraceEnd = GetActorLocation();
+    float Radius = DashTraceRadius;
+    if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+    {
+        if (DashDuration - DashStateTimeRemaining >= 0.4f && Motion->Montage_IsPlaying(Motion->Clip(TEXT("Run"))))
+        {
+            Motion->Play(TEXT("Strike"));
+        }
+        if (!Motion->InWindow(Motion->Clip(TEXT("Strike")), 0.37f, 0.55f)
+            || !IsValid(SwordTraceStartComponent) || !IsValid(SwordTraceEndComponent)) { return; }
+        TraceStart = SwordTraceStartComponent->GetComponentLocation();
+        TraceEnd = SwordTraceEndComponent->GetComponentLocation();
+        Radius = 5.f;
+    }
     PreviousDashTraceLocation = TraceEnd;
 
     //[검사 대상 종료] 캐릭터 등 Pawn 객체를 검사한다.
@@ -890,18 +970,16 @@ void AMordenBossCharacter::UpdateDashTrace()
     TArray<FHitResult> HitResults;
 
     //[돌진 경로 검사] 이전 위치부터 현재 위치까지 구를 이동시키며 검사한다.
-    UKismetSystemLibrary::SphereTraceMultiForObjects(
-        this,
-        TraceStart,
-        TraceEnd,
-        FMath::Max(DashTraceRadius, 1.f),
-        ObjectTypes,
-        false,
-        ActorsToIgnore,
-        EDrawDebugTrace::ForOneFrame,
-        HitResults,
-        true
-    );
+    auto Trace = [&](FVector A, FVector B)
+    {
+        return UKismetSystemLibrary::SphereTraceMultiForObjects(this, A, B, FMath::Max(Radius, 1.f),
+            ObjectTypes, false, ActorsToIgnore, EDrawDebugTrace::None, HitResults, true);
+    };
+    if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+    {
+        Motion->SampleBlade(TraceStart, TraceEnd, Trace);
+    }
+    else { Trace(TraceStart, TraceEnd); }
 
     //[돌진 피해 전달] 감지한 플레이어에게 돌진당 한 번만 피해를 준다.
     for (const FHitResult& Hit : HitResults)

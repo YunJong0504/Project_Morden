@@ -199,6 +199,7 @@ public:
 	//[행동 상태 조회] 현재 캐릭터의 행동 상태를 반환한다.
 	UFUNCTION(BlueprintPure, Category="Combat|Action")
 	EMordenActionState GetCurrentActionState() const;
+	float HealthFraction() const { return FMath::Clamp(CurrentHealth / FMath::Max(MaxHealth, 1.f), 0.f, 1.f); }
 
 	//[행동 상태 변경] 현재 행동을 갱신하고 자동 카메라 차단 상태를 연결한다.
 	UFUNCTION(BlueprintCallable, Category="Combat|Action")
@@ -299,6 +300,8 @@ protected:
 	//[히트스톱 대상] 함께 멈춘 보스를 기록한다.
 	TWeakObjectPtr<AMordenBossCharacter> ParryHitStopTarget;
 
+	//[반격 예약] 튕김 전환 시점 전에 들어온 공격을 한 번만 실행한다.
+	bool bQueuedRiposte = false;
 	//[히트스톱 행동 예약] 정지 중 처음 입력한 행동 하나를 저장한다.
 	EMordenActionState PendingActionAfterHitStop = EMordenActionState::Idle;
 

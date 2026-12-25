@@ -6,6 +6,8 @@
 #include "Project_MordenCharacter.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "DrawDebugHelpers.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
 
 // Sets default values
 AMordenTutorialRockfall::AMordenTutorialRockfall()
@@ -56,7 +58,12 @@ void AMordenTutorialRockfall::OnTriggerBeginOverlap(UPrimitiveComponent* Overlap
 	bHasTriggered = true;
 
 	//[낙석 예고 표시] 착지 판정 범위를 예고 시간 동안 노란색으로 표시한다.
-	DrawDebugSphere(GetWorld(), GetActorLocation(), ImpactRadius, 24, FColor::Yellow, false, FMath::Max(WarningDuration, 0.01f));
+	if (ActorHasTag(TEXT("MordenBoulder")))
+	{
+		auto* FX = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/YOONG/VFX/Env/Rockfall/NS_Env_Rockfall_Warn_v06.NS_Env_Rockfall_Warn_v06"));
+		if (FX) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, FX, GetActorLocation()); }
+	}
+	else DrawDebugSphere(GetWorld(), GetActorLocation(), ImpactRadius, 24, FColor::Yellow, false, FMath::Max(WarningDuration, 0.01f));
 
 	//[낙석 착지 예약] 예고 시간이 지나면 착지 처리를 한 번 실행한다.
 	GetWorldTimerManager().SetTimer(
@@ -70,7 +77,12 @@ void AMordenTutorialRockfall::OnTriggerBeginOverlap(UPrimitiveComponent* Overlap
 void AMordenTutorialRockfall::HandleRockfallImpact()
 {
 	//[낙석 착지 표시] 실제로 검사하는 범위를 빨간색으로 표시한다.
-	DrawDebugSphere(GetWorld(), GetActorLocation(), ImpactRadius, 24, FColor::Red, false, 0.5f);
+	if (ActorHasTag(TEXT("MordenBoulder")))
+	{
+		auto* FX = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/YOONG/VFX/Env/Rockfall/NS_Env_Rockfall_Impact_v07.NS_Env_Rockfall_Impact_v07"));
+		if (FX) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, FX, GetActorLocation()); }
+	}
+	else DrawDebugSphere(GetWorld(), GetActorLocation(), ImpactRadius, 24, FColor::Red, false, 0.5f);
 
 	//[낙석 착지 범위] 착지 지점 주변에서 플레이어 캐릭터 후보를 찾는다.
 	const TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes = {UEngineTypes::ConvertToObjectType(ECC_Pawn)};

@@ -35,6 +35,12 @@ class AProject_MordenGameMode : public AGameModeBase
 
 public:
 	
+	UPROPERTY(Transient)
+	TObjectPtr<class UMordenPresentation> Presentation;
+	FTimerHandle PresentationTimer;
+	FTimerHandle FirstParryRelease;
+	void UpdatePresentation();
+
 	/** Constructor */
 	AProject_MordenGameMode();
 

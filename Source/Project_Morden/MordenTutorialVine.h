@@ -27,6 +27,7 @@ protected:
 
 	//[넝쿨 적중 횟수] 일반 공격이 적중할 때 마다 1씩 줄어든다.
 	int32 RemainingHits = 2;
+	TWeakObjectPtr<class USkeletalMeshComponent> GateVisual;
 
 	//[넝쿨 쓰러짐 시간] 잘린 뒤 바닥 방향으로 기울어지는 데 걸리는 시간이다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Tutorial", meta=(ClampMin="0.01"))

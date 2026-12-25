@@ -29,6 +29,25 @@ protected:
 	UPROPERTY(Transient, BlueprintReadOnly, Category = "Game Flow|UI")
 	UButton* StartButton = nullptr;
 
+	UPROPERTY(Transient)
+	TObjectPtr<UUserWidget> TitleArt;
+	UPROPERTY(Transient)
+	TObjectPtr<UUserWidget> CreditsArt;
+	UPROPERTY(Transient)
+	TObjectPtr<UUserWidget> LoadingArt;
+	int32 Choice = 0;
+	bool bConfirm = false;
+	float Elapsed = 0.f;
+	float SkipUntil = -1.f;
+	void RefreshMenu();
+	void Choose();
+	void ReturnToTitle();
+	int32 Hover(const FPointerEvent& Event) const;
+	virtual FReply NativeOnKeyDown(const FGeometry& Geometry, const FKeyEvent& Event) override;
+	virtual FReply NativeOnMouseButtonDown(const FGeometry& Geometry, const FPointerEvent& Event) override;
+	virtual FReply NativeOnMouseMove(const FGeometry& Geometry, const FPointerEvent& Event) override;
+	virtual void NativeTick(const FGeometry& Geometry, float Delta) override;
+
 	//[게임 시작 요청] 게임모드에 튜토리얼 시작을 요청한다.
 	UFUNCTION()
 	void HandleStartClicked();

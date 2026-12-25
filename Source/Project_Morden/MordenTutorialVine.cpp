@@ -3,6 +3,11 @@
 
 #include "MordenTutorialVine.h"
 #include "Components/StaticMeshComponent.h"
+#include "Animation/AnimSequence.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "EngineUtils.h"
+#include "NiagaraSystem.h"
+#include "NiagaraFunctionLibrary.h"
 #include "Project_MordenCharacter.h"
 #include "Project_MordenGameMode.h"
 
@@ -28,6 +33,26 @@ AMordenTutorialVine::AMordenTutorialVine()
 void AMordenTutorialVine::BeginPlay()
 {
 	Super::BeginPlay();
+	if (ActorHasTag(TEXT("MordenVineGate")))
+	{
+		//[전달본 넝쿨] 겹친 원본 문 대신 게임플레이 레벨의 충돌체 하나만 사용한다.
+		for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+		{
+			if (*It == this || (It->GetActorLocation() - FVector(-3265,0,0)).Size2D() > 50) { continue; }
+			FVector Origin, Extent;
+			It->GetActorBounds(false, Origin, Extent);
+			if (Extent.Y < 230 || Extent.Y > 290 || Extent.Z < 330 || Extent.Z > 390) { continue; }
+			if (auto* Visual = It->FindComponentByClass<USkeletalMeshComponent>())
+			{
+				GateVisual = Visual;
+				Visual->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+				Visual->SetAnimation(LoadObject<UAnimSequence>(nullptr, TEXT("/Game/YOONG/_Test/Vine_S170_20261224/A_Vine_Hit1_v09.A_Vine_Hit1_v09")));
+				Visual->SetPosition(0.f);
+				Visual->Stop();
+			}
+			It->SetActorEnableCollision(false);
+		}
+	}
 	
 }
 
@@ -67,6 +92,16 @@ float AMordenTutorialVine::TakeDamage(float DamageAmount, const FDamageEvent& Da
 
 	//[넝쿨 적중 처리] 피해량과 관계없이 적중 한 번을 기록한다.
 	--RemainingHits;
+	if (GateVisual.IsValid())
+	{
+		const TCHAR* Clip = RemainingHits ? TEXT("/Game/YOONG/_Test/Vine_S170_20261224/A_Vine_Hit1_v09.A_Vine_Hit1_v09")
+			: TEXT("/Game/YOONG/_Test/Vine_S170_20261224/A_Vine_Cut_v09.A_Vine_Cut_v09");
+		GateVisual->PlayAnimation(LoadObject<UAnimSequence>(nullptr, Clip), false);
+		auto* FX = LoadObject<UNiagaraSystem>(nullptr, RemainingHits
+			? TEXT("/Game/YOONG/VFX/Env/Vine/NS_Env_Vine_Hit_v02.NS_Env_Vine_Hit_v02")
+			: TEXT("/Game/YOONG/VFX/Env/Vine/NS_Env_Vine_Burst_v02.NS_Env_Vine_Burst_v02"));
+		if (FX) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, FX, GetActorLocation() - FVector(0,0,250)); }
+	}
 	Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);
 
 	//[넝쿨 쓰러짐 시작] 두 번째 적중에서 충돌을 끄고 쓰러짐을 시작한다.
