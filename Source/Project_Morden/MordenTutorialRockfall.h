@@ -40,6 +40,18 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tutorial|Rockfall", meta = (ClampMin = "1.0"))
 	float ImpactRadius = 150.f;
 
+	//[배치 낙석] 맵에 있는 돌과 같은 지점의 음향을 연결한다.
+	void BindBoulder();
+	TWeakObjectPtr<class UStaticMeshComponent> Boulder;
+	TWeakObjectPtr<class UAudioComponent> WarningSound;
+	TWeakObjectPtr<class UAudioComponent> ImpactSound;
+	TWeakObjectPtr<class UNiagaraComponent> WarningFX;
+	FVector DropStart = FVector::ZeroVector;
+	FVector DropEnd = FVector::ZeroVector;
+	FVector ImpactPoint = FVector::ZeroVector;
+	float Elapsed = 0.f;
+	float FallSeconds = 0.f;
+
 	//[낙석 착지 타이머] 예고가 끝나는 시점에 착지 처리를 예약한다.
 	FTimerHandle ImpactTimerHandle;
 
