@@ -105,7 +105,33 @@ def tick(dt):
             world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
             check('duplicate_entry_ignored',gm.get_current_phase()==unreal.MordenGamePhase.COMBAT)
             check('normal_speed_restored',abs(unreal.GameplayStatics.get_global_time_dilation(world)-1)<0.001)
-            gm.restart_current_level()
+            boss=unreal.GameplayStatics.get_actor_of_class(world,unreal.load_class(None,'/Script/Project_Morden.MordenBossCharacter'))
+            player=unreal.GameplayStatics.get_player_character(world,0)
+            pc=unreal.GameplayStatics.get_player_controller(world,0)
+            applied=unreal.GameplayStatics.apply_damage(boss,999.0,pc,player,unreal.DamageType)
+            check('lethal_damage',applied>0)
+            check('ending_phase',gm.get_current_phase()==unreal.MordenGamePhase.ENDING)
+            check('ending_no_hud',not gm.get_editor_property('GameHUDWidget'))
+            check('ending_motion_stopped',player.get_velocity().length()<0.1)
+            stage=30;stamp=now
+        elif stage == 30 and elapsed>0.7:
+            world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
+            check('ending_waits_for_fade',gm.get_current_phase()==unreal.MordenGamePhase.ENDING and not gm.get_editor_property('EndScreenWidget'))
+            stage=31;stamp=now
+        elif stage == 31 and elapsed>2:
+            world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
+            check('end_screen_phase',gm.get_current_phase()==unreal.MordenGamePhase.END_SCREEN)
+            panel=gm.get_editor_property('EndScreenWidget')
+            check('end_screen_visible',panel and panel.is_in_viewport())
+            check('end_screen_cursor',unreal.GameplayStatics.get_player_controller(world,0).get_editor_property('show_mouse_cursor'))
+            gm.handle_ending_finished()
+            check('end_screen_unique',panel==gm.get_editor_property('EndScreenWidget'))
+            unreal.SystemLibrary.execute_console_command(world,'Shot SHOWUI filename='+str(root/'Saved/EndingScreen.png')+' -nosuffix')
+            stage=32;stamp=now
+        elif stage == 32 and elapsed>1:
+            world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
+            panel=gm.get_editor_property('EndScreenWidget')
+            panel.get_editor_property('RetryButton').on_clicked.broadcast()
             stage=4;stamp=now
         elif stage == 4 and elapsed > 3:
             world=editor.get_game_world()

@@ -81,6 +81,11 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category="Game Flow", meta=(ClampMin="0.0"))
 	float BossIntroDuration = 2.f;
 
+	//[임시 엔딩] 최종 영상 적용 전까지 암전 시간으로 종료 시점을 정한다.
+	UPROPERTY(EditDefaultsOnly, Category="Game Flow", meta=(ClampMin="0.0"))
+	float EndingFadeDuration = 2.f;
+
+	FTimerHandle EndingTimer;
 	FTimerHandle BossIntroTimer;
 	TWeakObjectPtr<class ACameraActor> IntroCamera;
 	TWeakObjectPtr<AActor> IntroPreviousView;
@@ -153,7 +158,7 @@ protected:
 	UUserWidget* RetryScreenWidget = nullptr;
 
 	//[생성된 종료 화면] 표시 중인 위젯을 보관하고 중복 생성을 막는다.
-	UPROPERTY(Transient)
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Game Flow|UI")
 	UUserWidget* EndScreenWidget = nullptr;
 
 	//[진행 상태] 현재 게임 단계. 상태 전환 기능은 이후에 구현한다.

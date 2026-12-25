@@ -59,6 +59,7 @@ void AProject_MordenGameMode::BeginPlay()
 void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	ClearBossIntro();
+	GetWorldTimerManager().ClearTimer(EndingTimer);
 	//[시작 화면 정리] 맵을 나갈 때 이전 화면과 조작 차단 상태를 정리한다.
 	if (IsValid(StartScreenWidget))
 	{
@@ -207,6 +208,19 @@ void AProject_MordenGameMode::SetCurrentPhase(EMordenGamePhase NewPhase)
 	if (CurrentPhase == EMordenGamePhase::BossIntro && NewPhase != CurrentPhase)
 	{
 		ClearBossIntro();
+	}
+
+	//[엔딩 중단] 다른 단계로 전환하면 남은 예약과 암전을 해제한다.
+	if (CurrentPhase == EMordenGamePhase::Ending && NewPhase != CurrentPhase)
+	{
+		GetWorldTimerManager().ClearTimer(EndingTimer);
+		if (NewPhase != EMordenGamePhase::EndScreen)
+		{
+			if (APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0))
+			{
+				Camera->StopCameraFade();
+			}
+		}
 	}
 
 	//[진행 상태 변경] 전달받은 새 단계를 현재 상태에 저장한다.
@@ -459,12 +473,29 @@ void AProject_MordenGameMode::HandleBossDefeated()
 		Player->GetCharacterMovement()->StopMovementImmediately();
 		Player->GetCharacterMovement()->DisableMovement();
 	}
+
+	//[전투 화면 정리] 암전 시작과 동시에 체력바와 안내를 제거한다.
+	if (IsValid(GameHUDWidget))
+	{
+		GameHUDWidget->RemoveFromParent();
+		GameHUDWidget = nullptr;
+	}
+
+	//[임시 엔딩 연출] 현재 전투 장면을 검게 전환하고 종료 화면 뒤에도 암전을 유지한다.
+	APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	if (!IsValid(Camera) || EndingFadeDuration <= 0.f)
+	{
+		HandleEndingFinished();
+		return;
+	}
+	Camera->StartCameraFade(0.f, 1.f, EndingFadeDuration, FLinearColor::Black, false, true);
+	GetWorldTimerManager().SetTimer(EndingTimer, this, &AProject_MordenGameMode::HandleEndingFinished, EndingFadeDuration);
 }
 
 void AProject_MordenGameMode::HandleEndingFinished()
 {
 	//[종료 화면 조건] 엔딩 단계에서 한 번만 생성한다.
-	if (CurrentPhase != EMordenGamePhase::Ending || IsValid(EndScreenWidget) || !EndScreenWidgetClass)
+	if (CurrentPhase != EMordenGamePhase::Ending || IsValid(EndScreenWidget))
 	{
 		return;
 	}
@@ -477,22 +508,22 @@ void AProject_MordenGameMode::HandleEndingFinished()
 	}
 
 	//[종료 화면 생성] 생성에 성공한 경우에만 다음 처리를 진행한다.
-	EndScreenWidget = CreateWidget<UUserWidget>(PlayerController, EndScreenWidgetClass);
+	if (EndScreenWidgetClass)
+	{
+		EndScreenWidget = CreateWidget<UUserWidget>(PlayerController, EndScreenWidgetClass);
+	}
 
 	if (!IsValid(EndScreenWidget))
 	{
+		//[화면 오류 복구] 위젯 설정이 누락돼도 암전 상태에 갇히지 않게 한다.
+		UE_LOG(LogTemp, Error, TEXT("EndScreenWidget creation failed. Restarting arena."));
+		RestartCurrentLevel();
 		return;
-	}
-
-	//[기존 HUD 정리] 종료 화면에 체력바 등이 남지 않도록 제거한다.
-	if (IsValid(GameHUDWidget))
-	{
-		GameHUDWidget->RemoveFromParent();
-		GameHUDWidget = nullptr;
 	}
 
 	//[종료 화면 표시] 게임 완료 단계로 전환하고 화면을 표시한다.
 	SetCurrentPhase(EMordenGamePhase::EndScreen);
+	EndScreenWidget->SetIsFocusable(true);
 	EndScreenWidget->AddToViewport(100);
 
 	//[화면 조작] 마우스로 종료 화면을 조작하게 한다.

@@ -27,4 +27,6 @@ Development Editor 빌드, 실제 PIE의 버튼 클릭 델리게이트·시작 �
 
 test_play.py는 PythonScriptPlugin과 EditorScriptingUtilities를 활성화한 저장된 별도 편집기 세션에서 py 명령으로 실행한다. 시험 후 편집기가 자동 종료된다. Saved/start_flow_play.json과 Saved/StartScreen.png를 생성한다.
 
-커밋과 푸시는 사용자 확인 후 별도로 진행한다.
+## 보스 처치 및 종료 화면
+
+시험에서는 전투 단계로 전환한 뒤 보스에게 치명 피해를 적용한다. HUD 제거와 이동 정지, 기본 2초 암전 대기, WBP_EndScreen 표시 및 중복 호출 방지를 검사한다. Saved/EndingScreen.png를 캡처하고 다시 시작 버튼 이벤트로 첫 패링 복귀를 확인한다. 실제 검 탈취와 엔딩 영상은 추후 연결한다.
