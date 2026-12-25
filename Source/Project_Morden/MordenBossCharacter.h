@@ -85,9 +85,9 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Dash")
 	EMordenDashState CurrentDashState = EMordenDashState::None;
 
-	//[돌진 예고 시간] 예고 동작을 보여줄 임시 시간.
+	//[돌진 예고 시간] 신규 예고 클립 길이에 맞춘 시험값.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.0", UIMin="0.01"))
-	float DashTelegraphDuration = 1.f;
+	float DashTelegraphDuration = 2.75f;
 
 	//[돌진 직전 대기] 예고가 끝난 뒤 실제 돌진 전까지 기다릴 임시 시간.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
