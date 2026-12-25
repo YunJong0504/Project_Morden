@@ -915,7 +915,12 @@ void AMordenBossCharacter::FinishDash()
 
     if (CurrentDashState == EMordenDashState::Dashing)
     {
-        if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance())) { Motion->FastCloth(false); }
+        if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+        {
+            Motion->FastCloth(false);
+            //[돌진 중단] 회수로 넘어가지 않는 경우에만 일격의 마지막 자세를 해제한다.
+            Motion->Montage_Stop(0.1f, Motion->Clip(TEXT("Strike")));
+        }
     }
 
     //[돌진 이동 종료] 이동 속도와 남아 있는 입력을 정리한다.
