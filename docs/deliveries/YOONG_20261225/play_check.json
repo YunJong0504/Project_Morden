@@ -1,0 +1,20 @@
+{
+  "map": "L_Morden_Main_20261225",
+  "phase": "<MordenGamePhase.FIRST_PARRY: 2>",
+  "player": [
+    1550.0,
+    0.0,
+    92.15036821365356
+  ],
+  "boss_count": 1,
+  "hud": true,
+  "speed": 0.4000000059604645,
+  "boss": [
+    1850.0,
+    0.0,
+    137.0
+  ],
+  "player_hp": 90.0,
+  "boss_hp": 300.0,
+  "ok": true
+}

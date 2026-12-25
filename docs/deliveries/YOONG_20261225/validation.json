@@ -1,0 +1,30 @@
+{
+  "failed": [],
+  "loaded": 2008,
+  "maps": {
+    "/Game/YOONG/Maps/L_Arena_Art_20261215": 771,
+    "/Game/YOONG/Maps/L_Arena_Blockout": 4,
+    "/Game/YOONG/Maps/L_Arena_HfProps_20261215": 159,
+    "/Game/YOONG/Maps/L_Env_Sky_20261216_color": 68,
+    "/Game/YOONG/Maps/L_Env_Sky_Tut_20261214_bg": 22,
+    "/Game/YOONG/Maps/L_Main_20261216_torch": 3133,
+    "/Game/YOONG/Maps/L_Tutorial_Assembly_20261216_torch": 1913,
+    "/Game/ProjectMorden/Maps/L_Morden_Main": 688
+  },
+  "bp": [
+    "/Game/YOONG/Arena/Backdrop/BP_BackdropISM",
+    "/Game/YOONG/Characters/Boss/BP_Morden_M1a",
+    "/Game/YOONG/Characters/Player/BP_Player_M1a",
+    "/Game/YOONG/Tutorial/Boulder_v01/BP_Tut_FallingBoulder",
+    "/Game/YOONG/Tutorial/Wall_v01/BP_StoneISM_Container",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_BossName",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Credits",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Death",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_KeyGuide",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Loading",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_PlayerHealth",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Title",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Victory",
+    "/Game/YOONG/_Test/VFX_Torch_20261216/BP_TorchFire"
+  ]
+}
