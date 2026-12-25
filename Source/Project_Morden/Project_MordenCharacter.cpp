@@ -1047,10 +1047,10 @@ void AProject_MordenCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool 
 	FinishAction(EMordenActionState::Attacking);
 }
 
-void AProject_MordenCharacter::OnHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted)
+void AProject_MordenCharacter::OnHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted, uint32 Sequence)
 {
-	//[피격 종료 확인] 지정한 피격 몽타주의 종료 신호만 처리한다.
-	if (Montage != HitReactMontage)
+	//[피격 종료 확인] 이전 피격이 늦게 끝나도 현재 피격을 종료하지 않는다.
+	if (Sequence != HitReactSequence || Montage != HitReactMontage)
 	{
 		return;
 	}
@@ -1247,15 +1247,14 @@ void AProject_MordenCharacter::BeginHitReaction(AActor* DamageCauser)
 
 	if (AnimInstance && HitReactMontage)
 	{
-		//[연속 피격] 이전 피격의 종료 신호가 새 피격을 종료하지 않도록 해제한다.
-		FOnMontageEnded EmptyDelegate;
-		AnimInstance->Montage_SetEndDelegate(EmptyDelegate, HitReactMontage);
+		//[연속 피격] 이전 재생의 종료 신호가 도착하기 전에 새 번호를 발급한다.
+		const uint32 Sequence = ++HitReactSequence;
 
 		//[피격 재생] 재생에 성공하면 실제 종료 신호를 연결한다.
 		if (AnimInstance->Montage_Play(HitReactMontage) > 0.f)
 		{
 			FOnMontageEnded EndDelegate;
-			EndDelegate.BindUObject(this, &AProject_MordenCharacter::OnHitReactMontageEnded);
+			EndDelegate.BindUObject(this, &AProject_MordenCharacter::OnHitReactMontageEnded, Sequence);
 
 			AnimInstance->Montage_SetEndDelegate(EndDelegate, HitReactMontage);
 		}

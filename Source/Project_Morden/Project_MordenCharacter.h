@@ -153,7 +153,10 @@ protected:
 	void StopAttackMovement();
 
 	//[피격 종료] 피격 몽타주가 끝나면 피격 상태 종료를 요청한다.
-	void OnHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted);
+	void OnHitReactMontageEnded(UAnimMontage* Montage, bool bInterrupted, uint32 Sequence);
+
+	//[피격 재생 번호] 같은 몽타주를 연속으로 재생한 경우에도 종료 신호를 구분한다.
+	uint32 HitReactSequence = 0;
 
 	//[공통 피격 반응] 기존 행동을 정리하고 피격 동작과 후퇴를 시작한다.
 	void BeginHitReaction(AActor* DamageCauser);

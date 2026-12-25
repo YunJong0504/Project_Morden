@@ -1,0 +1,154 @@
+{
+  "checks": [
+    "isolated",
+    "initial_hp",
+    "Attack_started_2",
+    "active_attack_damage",
+    "active_attack_windows_closed",
+    "active_attack_reaction",
+    "active_attack_locked",
+    "active_attack_idle",
+    "active_attack_movement",
+    "Attack_started_9",
+    "windup_damage",
+    "windup_windows_closed",
+    "windup_reaction",
+    "advance_cancelled",
+    "windup_locked",
+    "windup_idle",
+    "windup_movement",
+    "Parry_started_17",
+    "parry_open",
+    "window_duration",
+    "failed_parry_locked",
+    "failed_parry_duration",
+    "Parry_started_22",
+    "open_before_unblockable",
+    "unblockable_damage",
+    "unblockable_windows_closed",
+    "unblockable_reaction",
+    "unblockable_locked",
+    "unblockable_idle",
+    "unblockable_movement",
+    "Parry_started_30",
+    "miss_before_hit",
+    "missed_parry_damage",
+    "missed_parry_windows_closed",
+    "missed_parry_reaction",
+    "missed_parry_locked",
+    "missed_parry_idle",
+    "missed_parry_movement",
+    "Roll_started_38",
+    "roll_start_damage",
+    "roll_start_windows_closed",
+    "roll_start_reaction",
+    "roll_move_damage",
+    "roll_move_windows_closed",
+    "roll_move_reaction",
+    "roll_recovery_damage",
+    "roll_recovery_windows_closed",
+    "roll_recovery_reaction",
+    "roll_end_damage",
+    "roll_end_windows_closed",
+    "roll_end_reaction",
+    "roll_duration",
+    "roll_distance",
+    "speed_restored",
+    "after_roll_damage",
+    "after_roll_windows_closed",
+    "after_roll_reaction",
+    "after_roll_locked",
+    "after_roll_idle",
+    "after_roll_movement",
+    "cooldown_locked",
+    "Roll_started_61",
+    "continuous_immunity",
+    "cooldown_recovered",
+    "Attack_started_64",
+    "next_attack_clean",
+    "repeat_first_damage",
+    "repeat_first_windows_closed",
+    "repeat_first_reaction",
+    "repeat_second_damage",
+    "repeat_second_windows_closed",
+    "repeat_second_reaction",
+    "repeat_still_locked",
+    "Parry_started_73",
+    "repeat_parry_restored",
+    "final_idle"
+  ],
+  "errors": [],
+  "samples": {
+    "active_attack": [
+      0.758,
+      80.0,
+      "<MordenActionState.HIT_REACT: 4>"
+    ],
+    "active_attack_recovery": 0.534,
+    "windup": [
+      1.417,
+      70.0,
+      "<MordenActionState.HIT_REACT: 4>"
+    ],
+    "windup_recovery": 0.433,
+    "window": 0.2,
+    "failed_parry": 1.0,
+    "unblockable": [
+      3.017,
+      60.0,
+      "<MordenActionState.HIT_REACT: 4>"
+    ],
+    "unblockable_recovery": 0.533,
+    "missed_parry": [
+      3.809,
+      50.0,
+      "<MordenActionState.HIT_REACT: 4>"
+    ],
+    "missed_parry_recovery": 0.533,
+    "roll_start": [
+      4.401,
+      50.0,
+      "<MordenActionState.ROLLING: 2>"
+    ],
+    "roll_move": [
+      4.601,
+      50.0,
+      "<MordenActionState.ROLLING: 2>"
+    ],
+    "roll_recovery": [
+      4.867,
+      50.0,
+      "<MordenActionState.ROLLING: 2>"
+    ],
+    "roll_end": [
+      4.926,
+      50.0,
+      "<MordenActionState.ROLLING: 2>"
+    ],
+    "roll": [
+      0.55,
+      225.06
+    ],
+    "after_roll": [
+      4.951,
+      40.0,
+      "<MordenActionState.HIT_REACT: 4>"
+    ],
+    "after_roll_recovery": 0.533,
+    "continuous_roll": [
+      66,
+      0.542
+    ],
+    "repeat_first": [
+      11.595,
+      30.0,
+      "<MordenActionState.HIT_REACT: 4>"
+    ],
+    "repeat_second": [
+      11.895,
+      20.0,
+      "<MordenActionState.HIT_REACT: 4>"
+    ]
+  },
+  "success": true
+}
