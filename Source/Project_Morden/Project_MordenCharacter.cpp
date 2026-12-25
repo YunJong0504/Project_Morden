@@ -314,6 +314,29 @@ void AProject_MordenCharacter::StartCrouch()
 	Crouch();
 }
 
+void AProject_MordenCharacter::OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
+{
+	Super::OnStartCrouch(HalfHeightAdjust, ScaledHalfHeightAdjust);
+
+	//[앉기 기록] 입력 요청이 아닌 실제 캡슐 전환 성공 시점에 기록한다.
+	if (!IsPlayerControlled()) { return; }
+	auto* Mode = GetWorld()->GetAuthGameMode<AProject_MordenGameMode>();
+	if (!Mode || Mode->GetCurrentPhase() != EMordenGamePhase::Tutorial) { return; }
+	Mode->RecordTutorialCrouch();
+
+	//[출구 안에서 앉기] 먼저 진입한 경우 다시 밖으로 나갔다 들어올 필요가 없다.
+	TArray<AActor*> Overlaps;
+	GetOverlappingActors(Overlaps, AMordenTutorialCheckpoint::StaticClass());
+	for (auto* Actor : Overlaps)
+	{
+		if (CastChecked<AMordenTutorialCheckpoint>(Actor)->Lesson == EMordenLesson::Crouch)
+		{
+			Mode->CompleteLesson(EMordenLesson::Crouch);
+			break;
+		}
+	}
+}
+
 void AProject_MordenCharacter::StopCrouch()
 {
 	//[앉기 입력 해제] C키를 놓은 상태를 저장한다.

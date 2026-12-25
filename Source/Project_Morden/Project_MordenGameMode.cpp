@@ -698,6 +698,14 @@ void AProject_MordenGameMode::ClearBossIntro()
 	IntroPreviousView.Reset();
 }
 
+void AProject_MordenGameMode::RecordTutorialCrouch()
+{
+	if (bGuidedTutorial && CurrentPhase == EMordenGamePhase::Tutorial && CurrentLesson == EMordenLesson::Crouch)
+	{
+		bCrouchedDuringLesson = true;
+	}
+}
+
 void AProject_MordenGameMode::CompleteLesson(EMordenLesson Completed)
 {
 	if (!bGuidedTutorial || CurrentPhase != EMordenGamePhase::Tutorial)
@@ -714,7 +722,14 @@ void AProject_MordenGameMode::CompleteLesson(EMordenLesson Completed)
 	{
 		return;
 	}
+	//[앉기 통과] 돌 틈을 벗어나 일어선 뒤에도 이번 구간에서 실제로 앉았던 기록을 인정한다.
+	if (Completed == EMordenLesson::Crouch && !bCrouchedDuringLesson) { return; }
 	CurrentLesson = static_cast<EMordenLesson>(static_cast<uint8>(CurrentLesson) + 1);
+	if (CurrentLesson == EMordenLesson::Crouch)
+	{
+		const auto* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
+		bCrouchedDuringLesson = Player && Player->bIsCrouched;
+	}
 	if (CurrentLesson == EMordenLesson::Attack && bVineCleared)
 	{
 		CurrentLesson = EMordenLesson::Gate;

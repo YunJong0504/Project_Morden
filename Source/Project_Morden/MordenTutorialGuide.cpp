@@ -68,11 +68,6 @@ void AMordenTutorialCheckpoint::NotifyActorBeginOverlap(AActor* OtherActor)
 	{
 		return;
 	}
-	//[앉기 출구] 실제로 몸을 낮춘 상태로 통과했는지 확인한다.
-	if (Lesson == EMordenLesson::Crouch && !Player->bIsCrouched)
-	{
-		return;
-	}
 	if (auto* Mode = GetWorld()->GetAuthGameMode<AProject_MordenGameMode>())
 	{
 		Mode->CompleteLesson(Lesson);

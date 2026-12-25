@@ -112,6 +112,7 @@ protected:
 
 	//[앉기 시작] C 키를 누르면 앉기를 요청한다.
 	void StartCrouch();
+	virtual void OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
 
 	//[앉기 종료] C 키를 놓으면 일어서기를 요청한다.
 	void StopCrouch();
