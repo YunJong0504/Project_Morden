@@ -25,7 +25,7 @@ def tick(dt):
     try:
         now = time.monotonic()
         elapsed = now - stamp
-        if now - started > 100:
+        if now - started > 180:
             raise RuntimeError('Test timeout at stage '+str(stage))
         if stage == 0 and elapsed > 2:
             assert unreal.EditorLoadingAndSavingUtils.load_map('/Game/ProjectMorden/Maps/Tests/'+test_map)
@@ -155,10 +155,73 @@ def tick(dt):
             check('slow_motion_0_4',abs(unreal.GameplayStatics.get_global_time_dilation(world)-0.4)<0.001)
             player.set_actor_location(unreal.Vector(-650,0,100),True,False)
             check('gate_blocks_exit',player.get_actor_location().x > -250,str(player.get_actor_location()))
-            gm.set_current_phase(unreal.MordenGamePhase.COMBAT)
-            player.set_actor_location(unreal.Vector(500,0,100),False,True)
-            player.set_actor_location(unreal.Vector(0,0,100),False,True)
-            stage=3;stamp=now
+            stage=50;stamp=now
+        elif 50 <= stage <= 56:
+            world=editor.get_game_world()
+            if not world:return
+            gm=unreal.GameplayStatics.get_game_mode(world)
+            player=unreal.GameplayStatics.get_player_character(world,0)
+            pc=unreal.GameplayStatics.get_player_controller(world,0)
+            if not gm or not player or not pc:return
+            boss=unreal.GameplayStatics.get_actor_of_class(world,unreal.load_class(None,'/Script/Project_Morden.MordenBossCharacter'))
+            phase=gm.get_current_phase()
+            phases=unreal.MordenGamePhase
+            hp=player.get_editor_property('CurrentHealth')
+            speed=unreal.GameplayStatics.get_global_time_dilation(world)
+            if elapsed>45:
+                raise RuntimeError(f'stage={stage} phase={phase} hp={hp} player={player.get_actor_location()} boss={boss.get_actor_location()}')
+            # First attack left unanswered, then combat death after a successful retry.
+            if stage in (50,54):
+                if phase!=phases.RETRY_SCREEN:return
+                widgets=[w for w in unreal.ObjectIterator(unreal.UserWidget) if w.get_class()==gm.get_editor_property('RetryScreenWidgetClass') and w.is_in_viewport()]
+                if not widgets:return
+                label='miss' if stage==50 else 'death'
+                check(label+'_health',hp==(60 if stage==50 else 0),str(hp))
+                result[label+'_hp']=hp
+                check(label+'_retry_panel',len(widgets)==1 and widgets[0].is_in_viewport())
+                check(label+'_hud_removed',not gm.get_editor_property('GameHUDWidget'))
+                check(label+'_cursor',pc.get_editor_property('show_mouse_cursor'))
+                check(label+'_speed',abs(speed-1)<0.001)
+                widgets[0].get_editor_property('RetryButton').on_clicked.broadcast()
+                stage+=1;stamp=now
+            elif stage in (51,55) and elapsed>1:
+                label='miss' if stage==51 else 'death'
+                check(label+'_checkpoint',phase==phases.FIRST_PARRY and player.get_actor_location().x>250)
+                check(label+'_reset',hp==90 and boss.get_editor_property('CurrentHealth')==300)
+                check(label+'_input',not pc.get_editor_property('show_mouse_cursor') and not pc.is_move_input_ignored())
+                check(label+'_hud',gm.get_editor_property('GameHUDWidget').is_in_viewport() and not gm.get_editor_property('TutorialGuide'))
+                check(label+'_slow',abs(speed-0.4)<0.001)
+                stage+=1;stamp=now
+            # Drive the real Enhanced Input binding during the attack montage.
+            elif stage in (52,56):
+                if phase==phases.RETRY_SCREEN:raise AssertionError(f'Parry missed at stage {stage}, hp={hp}')
+                if player.get_editor_property('bIsParryWindowActive'):
+                    result['window_'+str(stage)]=True
+                if phase==phases.COMBAT:
+                    check('parry_window_'+str(stage),result.get('window_'+str(stage)))
+                    check('parry_success_'+str(stage),boss.get_editor_property('bIsParryReacting') and hp==90)
+                    check('parry_speed_'+str(stage),abs(speed-1)<0.001)
+                    if stage==52:
+                        stage=53
+                    else:
+                        player.set_actor_location(unreal.Vector(0,0,100),False,True)
+                        stage=3
+                    stamp=now
+                    return
+                if boss.get_editor_property('bIsAttacking') and 'input_'+str(stage) not in result:
+                    anim=boss.mesh.get_anim_instance()
+                    pos=anim.montage_get_position(boss.get_editor_property('AttackMontage'))
+                    if pos<0.95:return
+                    subs=[sub for sub in unreal.ObjectIterator(unreal.EnhancedInputLocalPlayerSubsystem) if sub.get_outer().get_name().startswith('LocalPlayer_')]
+                    check('input_subsystem_'+str(stage),len(subs)==1,str(subs))
+                    action=unreal.load_asset('/Game/ProjectMorden/Input/Actions/IA_Parry')
+                    subs[0].inject_input_vector_for_action(action,unreal.Vector(1,0,0),[],[])
+                    result['input_'+str(stage)]=pos
+            elif stage==53 and elapsed>0.35:
+                for expected in (60,30,0):
+                    unreal.GameplayStatics.apply_damage(player,30,boss.get_controller(),boss,unreal.DamageType)
+                    check('combat_hp_'+str(expected),player.get_editor_property('CurrentHealth')==expected)
+                stage=54;stamp=now
         elif stage == 3 and elapsed > 1:
             world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
             check('duplicate_entry_ignored',gm.get_current_phase()==unreal.MordenGamePhase.COMBAT)
