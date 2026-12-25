@@ -85,7 +85,6 @@ void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	ClearBossIntro();
 	GetWorldTimerManager().ClearTimer(PresentationTimer);
-	GetWorldTimerManager().ClearTimer(FirstParryRelease);
 	if (Presentation) { Presentation->Close(); }
 	GetWorldTimerManager().ClearTimer(EndingTimer);
 	//[시작 화면 정리] 맵을 나갈 때 이전 화면과 조작 차단 상태를 정리한다.
@@ -453,28 +452,12 @@ void AProject_MordenGameMode::HandleFirstParrySuccess()
 		return;
 	}
 
-	//[첫 패링 연출] 일반 패링과 분리해 첫 성공 때만 조작과 보스의 다음 행동을 보류한다.
+	//[첫 패링 성공] 즉시 정상 속도로 돌아가 일반 패링의 히트스톱과 찌르기 입력 예약을 그대로 사용한다.
+	SetCurrentPhase(EMordenGamePhase::Combat);
 	if (Presentation)
 	{
-		auto* PC = UGameplayStatics::GetPlayerController(this, 0);
-		if (PC && PC->GetPawn())
-		{
-			PC->GetPawn()->DisableInput(PC);
-			UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
-			GetWorldTimerManager().SetTimer(FirstParryRelease, FTimerDelegate::CreateWeakLambda(this, [this]()
-			{
-				if (CurrentPhase != EMordenGamePhase::FirstParry || bIsPlayerDeathSequenceActive) { return; }
-				auto* Controller = UGameplayStatics::GetPlayerController(this, 0);
-				if (Controller && Controller->GetPawn()) { Controller->GetPawn()->EnableInput(Controller); }
-				SetCurrentPhase(EMordenGamePhase::Combat);
-				Presentation->Banner(TEXT("BossName"), 3.5f);
-			}), 1.1f, false);
-			return;
-		}
+		Presentation->Banner(TEXT("BossName"), 3.5f);
 	}
-
-	//[전투 시작] 기존 패링 반응과 강화 기회는 유지한다.
-	SetCurrentPhase(EMordenGamePhase::Combat);
 }
 
 void AProject_MordenGameMode::HandleFirstParryFailure()

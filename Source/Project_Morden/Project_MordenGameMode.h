@@ -38,7 +38,6 @@ public:
 	UPROPERTY(Transient)
 	TObjectPtr<class UMordenPresentation> Presentation;
 	FTimerHandle PresentationTimer;
-	FTimerHandle FirstParryRelease;
 	void UpdatePresentation();
 
 	/** Constructor */
