@@ -22,6 +22,19 @@ void AProject_MordenGameMode::BeginPlay()
 	//[게임 안내 표시] 게임 시작 시 HUD를 한 번 생성한다.
 	CreateGameHUD();
 
+	//[튜토리얼 시작] 전용 시작 지점이 있고 재도전이 아니면 입구 진입을 기다린다.
+	if (!UGameplayStatics::HasOption(OptionsString, TEXT("MordenArenaRetry")))
+	{
+		for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
+		{
+			if (IsValid(*It) && It->PlayerStartTag == FName(TEXT("MordenTutorialStart")))
+			{
+				SetCurrentPhase(EMordenGamePhase::Tutorial);
+				return;
+			}
+		}
+	}
+
 	//[메인 맵 시작] 전용 시작 지점이 있으면 첫 패링 단계로 시작한다.
 	for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
 	{
@@ -52,6 +65,18 @@ void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 AActor* AProject_MordenGameMode::ChoosePlayerStart_Implementation(AController* Player)
 {
+	//[튜토리얼 시작 지점] 첫 진입은 튜토리얼, 재도전은 기존 아레나 지점을 사용한다.
+	if (!UGameplayStatics::HasOption(OptionsString, TEXT("MordenArenaRetry")))
+	{
+		for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
+		{
+			if (IsValid(*It) && It->PlayerStartTag == FName(TEXT("MordenTutorialStart")))
+			{
+				return *It;
+			}
+		}
+	}
+
 	//[전용 시작 지점 검색] 우리 맵에 배치한 태그 지점을 우선 선택한다.
 	for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
 	{
@@ -140,8 +165,8 @@ void AProject_MordenGameMode::RestartCurrentLevel()
 		}
 	}
 
-	//[맵 재시작] 현재 맵을 다시 불러와 배치된 초기 상태로 시작한다.
-	UGameplayStatics::OpenLevel(this, FName(*CurrentLevelName), true);
+	//[맵 재시작] 처음의 튜토리얼을 반복하지 않고 아레나의 첫 패링부터 재도전한다.
+	UGameplayStatics::OpenLevel(this, FName(*CurrentLevelName), true, TEXT("MordenArenaRetry=1"));
 }
 
 void AProject_MordenGameMode::HandlePlayerDeath()

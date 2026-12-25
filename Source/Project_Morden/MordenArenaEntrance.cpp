@@ -1,0 +1,104 @@
+#include "MordenArenaEntrance.h"
+#include "Components/BoxComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "Project_MordenCharacter.h"
+#include "Project_MordenGameMode.h"
+#include "TimerManager.h"
+
+AMordenArenaEntrance::AMordenArenaEntrance()
+{
+	//[입구 갱신] 겹침 이벤트로 처리하므로 매 프레임 갱신하지 않는다.
+	PrimaryActorTick.bCanEverTick = false;
+
+	//[입구 감지 범위] 전체 크기 2m x 4m x 3m의 상자를 루트로 지정한다.
+	TriggerBox = CreateDefaultSubobject<UBoxComponent>(TEXT("TriggerBox"));
+	SetRootComponent(TriggerBox);
+	TriggerBox->InitBoxExtent(FVector(100.f, 200.f, 150.f));
+
+	//[입구 충돌 설정] 다른 채널은 무시하고 Pawn의 겹침만 감지한다.
+	TriggerBox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	TriggerBox->SetCollisionResponseToAllChannels(ECR_Ignore);
+	TriggerBox->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+	TriggerBox->SetGenerateOverlapEvents(true);
+
+	//[입구 차단 범위] 로컬 +X를 입장 방향으로 삼고 감지 범위 뒤에 차단벽을 둔다.
+	EntranceBlocker = CreateDefaultSubobject<UBoxComponent>(TEXT("EntranceBlocker"));
+	EntranceBlocker->SetupAttachment(TriggerBox);
+	EntranceBlocker->InitBoxExtent(FVector(25.f, 200.f, 150.f));
+	EntranceBlocker->SetRelativeLocation(FVector(-250.f, 0.f, 0.f));
+
+	//[입구 차단 설정] 처음에는 열어 두며 카메라와 검 판정은 막지 않는다.
+	EntranceBlocker->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	EntranceBlocker->SetCollisionResponseToAllChannels(ECR_Ignore);
+	EntranceBlocker->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
+	EntranceBlocker->SetGenerateOverlapEvents(false);
+}
+
+void AMordenArenaEntrance::BeginPlay()
+{
+	Super::BeginPlay();
+
+	//[입구 겹침 연결] 진입한 대상과 현재 진행 단계를 검사한다.
+	TriggerBox->OnComponentBeginOverlap.AddDynamic(this, &AMordenArenaEntrance::OnTriggerBeginOverlap);
+
+	//[입구 초기 확인 예약] 게임모드와 플레이어의 시작 처리가 끝난 뒤 확인한다.
+	GetWorldTimerManager().SetTimerForNextTick(this, &AMordenArenaEntrance::InitializeEntrance);
+}
+
+void AMordenArenaEntrance::InitializeEntrance()
+{
+	//[재도전 봉쇄 복원] 첫 패링이나 전투에서 시작하면 입구를 닫아 둔다.
+	const AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+	if (IsValid(GameMode) && (GameMode->GetCurrentPhase() == EMordenGamePhase::FirstParry
+		|| GameMode->GetCurrentPhase() == EMordenGamePhase::Combat))
+	{
+		CloseEntrance();
+		return;
+	}
+
+	//[초기 겹침 확인] 시작할 때 이미 감지 범위 안에 있어도 진입을 처리한다.
+	TArray<AActor*> OverlappingActors;
+	TriggerBox->GetOverlappingActors(OverlappingActors, AProject_MordenCharacter::StaticClass());
+	for (AActor* Actor : OverlappingActors)
+	{
+		TryActivateEntrance(Actor);
+	}
+}
+
+void AMordenArenaEntrance::OnTriggerBeginOverlap(UPrimitiveComponent* OverlappedComponent,
+	AActor* OtherActor, UPrimitiveComponent* OtherComp,
+	int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	TryActivateEntrance(OtherActor);
+}
+
+void AMordenArenaEntrance::TryActivateEntrance(AActor* OtherActor)
+{
+	//[입구 발동 조건] 플레이어가 처음 진입했을 때만 처리한다.
+	const AProject_MordenCharacter* Player = Cast<AProject_MordenCharacter>(OtherActor);
+	if (bHasTriggered || !IsValid(Player) || !Player->IsPlayerControlled())
+	{
+		return;
+	}
+
+	//[입구 진행 확인] 튜토리얼 단계에서만 첫 패링을 시작할 수 있다.
+	AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+	if (!IsValid(GameMode) || GameMode->GetCurrentPhase() != EMordenGamePhase::Tutorial)
+	{
+		return;
+	}
+
+	//[입구 봉쇄 처리] 첫 패링 전환 전에 중복 진입과 퇴장을 막는다.
+	CloseEntrance();
+
+	//[첫 패링 시작] 기존 진행 상태 함수를 통해 첫 패링과 슬로모션을 시작한다.
+	GameMode->SetCurrentPhase(EMordenGamePhase::FirstParry);
+}
+
+void AMordenArenaEntrance::CloseEntrance()
+{
+	//[입구 발동 기록] 다른 컴포넌트의 겹침이나 재진입으로 다시 전환하지 않는다.
+	bHasTriggered = true;
+	TriggerBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	EntranceBlocker->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+}

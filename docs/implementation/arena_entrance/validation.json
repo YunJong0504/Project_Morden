@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "tutorial_start",
+    "tutorial_spawn",
+    "boss_waits_in_tutorial",
+    "initial_gate_open",
+    "entry_first_parry",
+    "entry_recorded",
+    "boss_activates_after_entry",
+    "slow_motion_0_4",
+    "gate_blocks_exit",
+    "duplicate_entry_ignored",
+    "normal_speed_restored",
+    "retry_first_parry",
+    "retry_arena_spawn",
+    "retry_gate_closed",
+    "pie_stopped",
+    "existing_main_first_parry",
+    "existing_main_player_spawn",
+    "existing_main_pie_stopped"
+  ],
+  "errors": [],
+  "success": true
+}
