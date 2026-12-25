@@ -35,7 +35,7 @@ V = u.Vector
 
 def run():
     yield from sleep(2)
-    for case in ('east','west','north','south','wall','hit','roll'):
+    for case in ('east','west','north','south','wall','open','hit','roll'):
         arena=case in ('east','west','north','south')
         if case=='east':
             assert u.EditorLoadingAndSavingUtils.load_map('/Game/ProjectMorden/Maps/L_Morden_Main')
@@ -115,6 +115,7 @@ def run():
         verify('wait_damage',damage()==10 and bhp()==280)
         if case=='wall':move(p,-1200,0)
         if arena:move(p,0,0)
+        if case=='open':move(p,-1250,0)
         t=clock()
         yield from until(D.DASHING)
         data['wait']=round(clock()-t,3)
@@ -146,7 +147,10 @@ def run():
             yield
         data.update(duration=round(clock()-t,3),hp_changes=changes,distance=round((loc()-start).length(),2))
         verify('recovery',phase()==D.RECOVERY)
-        verify('duration',abs(clock()-t-0.8)<0.05)
+        verify('duration',abs(clock()-t-1.283)<0.05)
+        if case=='open':
+            verify('distance',abs(data['distance']-920)<2,data)
+            verify('clear_path',not changes and hp()==90)
         verify('speed',abs(b.character_movement.max_walk_speed-speed)<0.1)
         verify('vulnerable_again',damage()==10 and bhp()==270)
         if arena or case=='wall':

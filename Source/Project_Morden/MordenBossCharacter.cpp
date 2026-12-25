@@ -703,6 +703,52 @@ void AMordenBossCharacter::StartDash()
     DashStateTimeRemaining = FMath::Max(DashTelegraphDuration, 0.01f);
 }
 
+//[돌진 거리표] 전달본 02 부록 표 3의 일격 시각과 누적 거리(cm)를 사용한다.
+void AMordenBossCharacter::ApplyDashStep(float DeltaTime)
+{
+    if (DeltaTime <= 0.f)
+    {
+        return;
+    }
+
+    static constexpr float Times[] = {0.f, .017f, .033f, .050f, .433f, .483f, .533f, .600f, .667f, .750f, .883f};
+    static constexpr float Distances[] = {0.f, 26.f, 48.f, 67.5f, 486.1f, 520.3f, 537.5f, 553.2f, 562.2f, 566.4f, 566.7f};
+    static_assert(UE_ARRAY_COUNT(Times) == UE_ARRAY_COUNT(Distances));
+    const float Duration = FMath::Max(DashDuration, 0.01f);
+    const float RunDistance = DashDistance - Distances[UE_ARRAY_COUNT(Distances) - 1];
+    const auto DistanceAt = [this, Duration, RunDistance](float Elapsed)
+    {
+        const float Time = FMath::Clamp(Elapsed / Duration, 0.f, 1.f) * 1.283f;
+        if (Time <= 0.4f)
+        {
+            //[달리기] 기본 353.3cm를 이동하며 마지막 속도가 1000cm/s가 되도록 등가속한다.
+            const float Alpha = Time / 0.4f;
+            const float EndSlope = FMath::Min(DashSpeed * Duration * (0.4f / 1.283f), 2.f * RunDistance);
+            return Alpha * (RunDistance + (EndSlope - RunDistance) * (Alpha - 1.f));
+        }
+        const float StrikeTime = Time - 0.4f;
+        for (int32 Index = 1; Index < UE_ARRAY_COUNT(Times); ++Index)
+        {
+            if (StrikeTime <= Times[Index])
+            {
+                const float Alpha = (StrikeTime - Times[Index - 1]) / (Times[Index] - Times[Index - 1]);
+                return RunDistance + FMath::Lerp(Distances[Index - 1], Distances[Index], Alpha);
+            }
+        }
+        return DashDistance;
+    };
+
+    //[프레임 이동] 벽에 막혀 이동하지 못한 거리를 이후 프레임에 더하지 않는다.
+    const float Elapsed = Duration - DashStateTimeRemaining;
+    const float Speed = FMath::Max(0.f, DistanceAt(Elapsed + DeltaTime) - DistanceAt(Elapsed)) / DeltaTime;
+    UCharacterMovementComponent* Movement = GetCharacterMovement();
+    Movement->MaxWalkSpeed = Speed;
+    Movement->Velocity.X = DashDirection.X * Speed;
+    Movement->Velocity.Y = DashDirection.Y * Speed;
+    AddMovementInput(DashDirection, 1.f);
+    DashStateTimeRemaining = FMath::Max(0.f, DashStateTimeRemaining - DeltaTime);
+}
+
 void AMordenBossCharacter::UpdateDash(float DeltaTime)
 {
     //[돌진 미진행] 돌진 중이 아니면 처리하지 않는다.
@@ -737,7 +783,11 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
     if (CurrentDashState == EMordenDashState::Dashing)
     {
         UpdateDashTrace();
-        AddMovementInput(DashDirection, 1.f);
+        if (DashStateTimeRemaining > 0.f)
+        {
+            ApplyDashStep(DeltaTime);
+            return;
+        }
     }
 
     //[단계 시간 갱신] 현재 단계의 남은 시간을 줄인다.
@@ -762,18 +812,13 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
     //[돌진 시작] 대기가 끝나면 미리 확정한 방향으로 돌진한다.
     if (CurrentDashState == EMordenDashState::Waiting)
     {
-        //[돌진 속도 적용] 수직 속도는 유지하고 수평 속도를 설정한다.
-        const float AppliedDashSpeed = FMath::Max(DashSpeed, 1.f);
-        GetCharacterMovement()->MaxWalkSpeed = AppliedDashSpeed;
-        GetCharacterMovement()->Velocity.X = DashDirection.X * AppliedDashSpeed;
-        GetCharacterMovement()->Velocity.Y = DashDirection.Y * AppliedDashSpeed;
-
         //[돌진 판정 준비] 이전 타격 기록을 비우고 검사 시작 위치를 저장한다.
         HitActorsThisAttack.Reset();
         PreviousDashTraceLocation = GetActorLocation();
 
         CurrentDashState = EMordenDashState::Dashing;
         DashStateTimeRemaining = FMath::Max(DashDuration, 0.01f);
+        ApplyDashStep(DeltaTime);
         return;
     }
 

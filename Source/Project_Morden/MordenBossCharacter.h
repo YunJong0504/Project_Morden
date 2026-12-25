@@ -101,13 +101,19 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Dash")
 	FVector DashDirection = FVector::ZeroVector;
 
-	//[돌진 속도] 실제 돌진 이동에 사용할 임시 속도.
+	//[돌진 속도] 달리기 끝의 속도. 마지막 일격은 거리표를 따른다.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="1.0", UIMin="1.0"))
 	float DashSpeed = 1000.f;
 
-	//[돌진 지속 시간] 정해진 방향으로 돌진을 유지할 임시 시간.
+	//[돌진 지속 시간] 달리기 0.4초와 일격 0.883초를 합친 시간.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
-	float DashDuration = 0.8f;
+	float DashDuration = 1.283f;
+
+	//[전체 돌진 거리] 마지막 일격 566.7cm를 포함한 목표 거리.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="766.7"))
+	float DashDistance = 920.f;
+
+	void ApplyDashStep(float DeltaTime);
 
 	//[돌진 회수 시간] 돌진 종료 후 움직이지 않고 회수하는 임시 시간.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Dash", meta=(ClampMin="0.01", UIMin="0.01"))
