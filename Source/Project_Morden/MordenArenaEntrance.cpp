@@ -92,7 +92,7 @@ void AMordenArenaEntrance::TryActivateEntrance(AActor* OtherActor)
 
 	//[입구 진행 확인] 튜토리얼 단계에서만 첫 패링을 시작할 수 있다.
 	AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
-	if (!IsValid(GameMode) || GameMode->GetCurrentPhase() != EMordenGamePhase::Tutorial)
+	if (!IsValid(GameMode) || GameMode->GetCurrentPhase() != EMordenGamePhase::Tutorial || !GameMode->CanEnterArena())
 	{
 		return;
 	}

@@ -1,9 +1,10 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 
 #include "MordenTutorialVine.h"
 #include "Components/StaticMeshComponent.h"
 #include "Project_MordenCharacter.h"
+#include "Project_MordenGameMode.h"
 
 // Sets default values
 AMordenTutorialVine::AMordenTutorialVine()
@@ -72,6 +73,11 @@ float AMordenTutorialVine::TakeDamage(float DamageAmount, const FDamageEvent& Da
 	if (RemainingHits == 0)
 	{
 		SetActorEnableCollision(false);
+		//[공격 안내 완료] 실제로 통행이 열리는 순간에만 알린다.
+		if (auto* Mode = GetWorld()->GetAuthGameMode<AProject_MordenGameMode>())
+		{
+			Mode->CompleteLesson(EMordenLesson::Attack);
+		}
 		FallStartRotation = GetActorQuat();
 		FallElapsedTime = 0.f;
 		SetActorTickEnabled(true);

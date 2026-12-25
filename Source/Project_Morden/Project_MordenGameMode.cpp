@@ -149,6 +149,21 @@ void AProject_MordenGameMode::StartTutorial()
 	SetCurrentPhase(EMordenGamePhase::Tutorial);
 	CreateGameHUD();
 
+	//[구간 안내 시작] 통과 지점이 없는 기존 연습 맵은 바로 입장할 수 있다.
+	bGuidedTutorial = UGameplayStatics::GetActorOfClass(this, AMordenTutorialCheckpoint::StaticClass()) != nullptr;
+	if (bGuidedTutorial)
+	{
+		CurrentLesson = EMordenLesson::Move;
+		bVineCleared = false;
+		TutorialGuide = CreateWidget<UMordenTutorialGuide>(Controller, UMordenTutorialGuide::StaticClass());
+		if (TutorialGuide)
+		{
+			TutorialGuide->AddToViewport(20);
+			TutorialGuide->SetVisibility(ESlateVisibility::HitTestInvisible);
+			TutorialGuide->ShowLesson(CurrentLesson);
+		}
+	}
+
 	//[튜토리얼 조작 복구] 메뉴에서 누른 키를 비우고 게임 입력으로 전환한다.
 	Controller->FlushPressedKeys();
 	Controller->SetIgnoreMoveInput(false);
@@ -221,6 +236,13 @@ void AProject_MordenGameMode::SetCurrentPhase(EMordenGamePhase NewPhase)
 				Camera->StopCameraFade();
 			}
 		}
+	}
+
+	//[기본 안내 종료] 보스 등장 및 재도전 화면에 조작 안내를 남기지 않는다.
+	if (NewPhase != EMordenGamePhase::Tutorial && TutorialGuide)
+	{
+		TutorialGuide->RemoveFromParent();
+		TutorialGuide = nullptr;
 	}
 
 	//[진행 상태 변경] 전달받은 새 단계를 현재 상태에 저장한다.
@@ -617,4 +639,38 @@ void AProject_MordenGameMode::ClearBossIntro()
 	}
 	IntroCamera.Reset();
 	IntroPreviousView.Reset();
+}
+
+void AProject_MordenGameMode::CompleteLesson(EMordenLesson Completed)
+{
+	if (!bGuidedTutorial || CurrentPhase != EMordenGamePhase::Tutorial)
+	{
+		return;
+	}
+
+	//[넝쿨 기록] 출구에 닿기 전에 넝쿨을 제거해도 진행이 막히지 않는다.
+	if (Completed == EMordenLesson::Attack)
+	{
+		bVineCleared = true;
+	}
+	if (Completed != CurrentLesson || CurrentLesson == EMordenLesson::Gate)
+	{
+		return;
+	}
+	CurrentLesson = static_cast<EMordenLesson>(static_cast<uint8>(CurrentLesson) + 1);
+	if (CurrentLesson == EMordenLesson::Attack && bVineCleared)
+	{
+		CurrentLesson = EMordenLesson::Gate;
+	}
+	if (TutorialGuide)
+	{
+		TutorialGuide->ShowLesson(CurrentLesson);
+	}
+	if (CanEnterArena())
+	{
+		for (TActorIterator<AMordenArenaEntrance> It(GetWorld()); It; ++It)
+		{
+			It->RefreshEntranceState();
+		}
+	}
 }

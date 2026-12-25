@@ -6,6 +6,7 @@
 #include "GameFramework/GameModeBase.h"
 #include "TimerManager.h"
 #include "Components/SlateWrapperTypes.h"
+#include "MordenTutorialGuide.h"
 #include "Project_MordenGameMode.generated.h"
 
 class UUserWidget;
@@ -76,7 +77,19 @@ public:
 	//[보스 등장] 입구 봉쇄 직후에만 연출을 시작한다.
 	void StartBossIntro();
 
+	void CompleteLesson(EMordenLesson Completed);
+	bool CanEnterArena() const { return !bGuidedTutorial || CurrentLesson == EMordenLesson::Gate; }
+
 protected:
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Tutorial")
+	TObjectPtr<UMordenTutorialGuide> TutorialGuide;
+
+	UPROPERTY(BlueprintReadOnly, Category="Tutorial")
+	EMordenLesson CurrentLesson = EMordenLesson::Move;
+
+	bool bGuidedTutorial = false;
+	bool bVineCleared = false;
+
 	//[임시 연출 길이] 0초이면 즉시 첫 패링으로 진행한다.
 	UPROPERTY(EditDefaultsOnly, Category="Game Flow", meta=(ClampMin="0.0"))
 	float BossIntroDuration = 2.f;

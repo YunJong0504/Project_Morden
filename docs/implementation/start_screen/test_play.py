@@ -4,6 +4,8 @@ root = pathlib.Path(unreal.Paths.project_dir())
 level = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 editor = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 result = {'checks':[], 'errors':[]}
+guided = unreal.SystemLibrary.parse_param(unreal.SystemLibrary.get_command_line(), 'TestTutorial')
+test_map = 'L_Tutorial_Test' if guided else 'L_ArenaEntrance_Test'
 stage = 0
 stamp = time.monotonic()
 started = stamp
@@ -26,7 +28,7 @@ def tick(dt):
         if now - started > 100:
             raise RuntimeError('Test timeout at stage '+str(stage))
         if stage == 0 and elapsed > 2:
-            assert unreal.EditorLoadingAndSavingUtils.load_map('/Game/ProjectMorden/Maps/Tests/L_ArenaEntrance_Test')
+            assert unreal.EditorLoadingAndSavingUtils.load_map('/Game/ProjectMorden/Maps/Tests/'+test_map)
             level.editor_request_begin_play()
             stage = 1; stamp = now
         elif stage == 1 and elapsed > 2:
@@ -65,11 +67,67 @@ def tick(dt):
             check('tutorial_spawn', player.get_actor_location().x < -600, str(player.get_actor_location()))
             boss=unreal.GameplayStatics.get_actor_of_class(world,unreal.load_class(None,'/Script/Project_Morden.MordenBossCharacter'))
             check('boss_waits_in_tutorial',boss and abs(boss.get_actor_location().x-1100)<1)
+            if guided:
+                check('guide_visible',gm.get_editor_property('TutorialGuide').is_in_viewport())
+                check('move_lesson',gm.get_editor_property('CurrentLesson')==unreal.MordenLesson.MOVE)
+                unreal.SystemLibrary.execute_console_command(world,'Shot SHOWUI filename='+str(root/'Saved/TutorialHint.png')+' -nosuffix')
+                stage=40;stamp=now
+                return
             player.character_movement.disable_movement()
             entrance = unreal.GameplayStatics.get_actor_of_class(world,unreal.load_class(None,'/Script/Project_Morden.MordenArenaEntrance'))
             check('initial_gate_open', not entrance.has_triggered_entrance())
             player.set_actor_location(unreal.Vector(0,0,100),False,True)
             stage=2;stamp=now
+        elif 40 <= stage <= 46:
+            world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
+            player=unreal.GameplayStatics.get_player_character(world,0)
+            pc=unreal.GameplayStatics.get_player_controller(world,0)
+            def go(x,sweep=False):
+                player.set_actor_location(unreal.Vector(x,0,player.get_actor_location().z),sweep,True)
+            def lesson():
+                return gm.get_editor_property('CurrentLesson')
+            if stage==40 and elapsed>0.6:
+                go(0)
+                check('early_gate_blocked',gm.get_current_phase()==unreal.MordenGamePhase.TUTORIAL)
+                go(-3000)
+                check('out_of_order_ignored',lesson()==unreal.MordenLesson.MOVE)
+                go(-3650)
+                check('jump_hint',lesson()==unreal.MordenLesson.JUMP)
+                go(-3320)
+                go(-3000,True)
+                check('column_blocks_walk',player.get_actor_location().x < -3200)
+                player.jump()
+                stage=41;stamp=now
+            elif stage==41 and elapsed>0.32:
+                go(-3000,True)
+                check('jump_pass',lesson()==unreal.MordenLesson.CROUCH,str(player.get_actor_location()))
+                stage=42;stamp=now
+            elif stage==42 and elapsed>0.85:
+                go(-2440,True)
+                check('passage_blocks_standing',player.get_actor_location().x < -2675)
+                player.crouch()
+                stage=43;stamp=now
+            elif stage==43 and elapsed>0.35:
+                go(-2370,True)
+                check('crouch_pass',lesson()==unreal.MordenLesson.ROLL,str(player.get_actor_location()))
+                player.un_crouch()
+                go(-1500)
+                stage=44;stamp=now
+            elif stage==44 and elapsed>2.6:
+                check('rockfall_knockback',player.get_actor_location().x < -1510,str(player.get_actor_location()))
+                check('rockfall_no_damage',player.get_editor_property('CurrentHealth')==90)
+                check('rockfall_no_restart',lesson()==unreal.MordenLesson.ROLL)
+                go(-1050)
+                check('attack_hint',lesson()==unreal.MordenLesson.ATTACK)
+                vine=unreal.GameplayStatics.get_actor_of_class(world,unreal.MordenTutorialVine)
+                unreal.GameplayStatics.apply_damage(vine,10,pc,player,unreal.DamageType)
+                check('one_hit_not_enough',lesson()==unreal.MordenLesson.ATTACK)
+                unreal.GameplayStatics.apply_damage(vine,10,pc,player,unreal.DamageType)
+                check('gate_hint',lesson()==unreal.MordenLesson.GATE)
+                go(-750)
+                go(0,True)
+                check('guide_removed',not gm.get_editor_property('TutorialGuide'))
+                stage=2;stamp=now
         elif stage == 2 and elapsed > 0.65:
             # BossIntro
             world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
