@@ -9,31 +9,34 @@
 #include "GameFramework/PlayerStart.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "MordenStartScreen.h"
+#include "MordenArenaEntrance.h"
 
 AProject_MordenGameMode::AProject_MordenGameMode()
 {
-	// stub
+	//[기본 시작 화면] 별도 위젯 에셋이 없어도 시작 화면을 사용할 수 있게 한다.
+	StartScreenWidgetClass = UMordenStartScreen::StaticClass();
 }
 
 void AProject_MordenGameMode::BeginPlay()
 {
 	Super::BeginPlay();
 
-	//[게임 안내 표시] 게임 시작 시 HUD를 한 번 생성한다.
-	CreateGameHUD();
-
-	//[튜토리얼 시작] 전용 시작 지점이 있고 재도전이 아니면 입구 진입을 기다린다.
+	//[튜토리얼 시작 화면] 전용 시작 지점이 있고 재도전이 아니면 시작 버튼을 기다린다.
 	if (!UGameplayStatics::HasOption(OptionsString, TEXT("MordenArenaRetry")))
 	{
 		for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
 		{
 			if (IsValid(*It) && It->PlayerStartTag == FName(TEXT("MordenTutorialStart")))
 			{
-				SetCurrentPhase(EMordenGamePhase::Tutorial);
+				ShowStartScreen();
 				return;
 			}
 		}
 	}
+
+	//[재도전과 연습 HUD] 시작 화면을 생략하는 경로는 바로 안내를 표시한다.
+	CreateGameHUD();
 
 	//[메인 맵 시작] 전용 시작 지점이 있으면 첫 패링 단계로 시작한다.
 	for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
@@ -53,6 +56,19 @@ void AProject_MordenGameMode::BeginPlay()
 
 void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	//[시작 화면 정리] 맵을 나갈 때 이전 화면과 조작 차단 상태를 정리한다.
+	if (IsValid(StartScreenWidget))
+	{
+		UGameplayStatics::SetGamePaused(this, false);
+		StartScreenWidget->RemoveFromParent();
+		StartScreenWidget = nullptr;
+		if (APlayerController* Controller = UGameplayStatics::GetPlayerController(this, 0))
+		{
+			Controller->SetIgnoreMoveInput(false);
+			Controller->SetIgnoreLookInput(false);
+		}
+	}
+
 	//[종료 예약 정리] 사망·재도전 전환 예약을 제거한다.
 	GetWorldTimerManager().ClearTimer(PlayerDeathSequenceTimerHandle);
 	bIsPlayerDeathSequenceActive = false;
@@ -61,6 +77,90 @@ void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 
 	Super::EndPlay(EndPlayReason);
+}
+
+void AProject_MordenGameMode::ShowStartScreen()
+{
+	//[시작 화면 조건] 컨트롤러가 준비된 뒤 한 번만 생성한다.
+	APlayerController* Controller = UGameplayStatics::GetPlayerController(this, 0);
+	if (!IsValid(Controller) || IsValid(StartScreenWidget))
+	{
+		return;
+	}
+
+	//[시작 화면 생성] 지정이 비어 있으면 기본 시작 화면을 사용한다.
+	UClass* WidgetClass = StartScreenWidgetClass ? StartScreenWidgetClass.Get() : UMordenStartScreen::StaticClass();
+	StartScreenWidget = CreateWidget<UUserWidget>(Controller, WidgetClass);
+	if (!IsValid(StartScreenWidget))
+	{
+		UE_LOG(LogTemp, Error, TEXT("시작 화면을 생성하지 못했습니다."));
+		return;
+	}
+
+	SetCurrentPhase(EMordenGamePhase::StartScreen);
+	StartScreenWidget->SetIsFocusable(true);
+	StartScreenWidget->AddToViewport(100);
+
+	//[게임 조작 차단] 화면 뒤에서 이동하거나 공격하지 못하게 한다.
+	if (ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0))
+	{
+		Player->DisableInput(Controller);
+		Player->ConsumeMovementInputVector();
+		Player->StopJumping();
+		Player->GetCharacterMovement()->StopMovementImmediately();
+	}
+	Controller->SetIgnoreMoveInput(true);
+	Controller->SetIgnoreLookInput(true);
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(StartScreenWidget->TakeWidget());
+	Controller->SetInputMode(InputMode);
+	Controller->bShowMouseCursor = true;
+
+	if (UMordenStartScreen* Screen = Cast<UMordenStartScreen>(StartScreenWidget))
+	{
+		Screen->FocusStartButton();
+	}
+
+	//[시작 대기] 시작 버튼을 누르기 전에는 낙석과 타이머 등 게임 진행도 멈춘다.
+	UGameplayStatics::SetGamePaused(this, true);
+}
+
+void AProject_MordenGameMode::StartTutorial()
+{
+	//[시작 중복 차단] 시작 화면에서 한 번만 튜토리얼로 전환한다.
+	if (CurrentPhase != EMordenGamePhase::StartScreen || !IsValid(StartScreenWidget))
+	{
+		return;
+	}
+	APlayerController* Controller = UGameplayStatics::GetPlayerController(this, 0);
+	if (!IsValid(Controller))
+	{
+		return;
+	}
+
+	//[시작 화면 제거] 화면과 클릭 요청을 정리한 뒤 게임 안내를 표시한다.
+	UGameplayStatics::SetGamePaused(this, false);
+	StartScreenWidget->RemoveFromParent();
+	StartScreenWidget = nullptr;
+	SetCurrentPhase(EMordenGamePhase::Tutorial);
+	CreateGameHUD();
+
+	//[튜토리얼 조작 복구] 메뉴에서 누른 키를 비우고 게임 입력으로 전환한다.
+	Controller->FlushPressedKeys();
+	Controller->SetIgnoreMoveInput(false);
+	Controller->SetIgnoreLookInput(false);
+	if (APawn* Player = Controller->GetPawn())
+	{
+		Player->EnableInput(Controller);
+	}
+	Controller->SetInputMode(FInputModeGameOnly());
+	Controller->bShowMouseCursor = false;
+
+	//[입구 초기 겹침 복구] 시작 화면 중 입구 안에 있었다면 시작 후 한 번 처리한다.
+	for (TActorIterator<AMordenArenaEntrance> It(GetWorld()); It; ++It)
+	{
+		It->RefreshEntranceState();
+	}
 }
 
 AActor* AProject_MordenGameMode::ChoosePlayerStart_Implementation(AController* Player)

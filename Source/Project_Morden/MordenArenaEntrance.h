@@ -19,6 +19,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Tutorial|ArenaEntrance")
 	bool HasTriggeredEntrance() const { return bHasTriggered; }
 
+	//[입구 상태 갱신] 시작 화면에서 게임으로 전환한 뒤 초기 겹침을 다시 확인한다.
+	void RefreshEntranceState();
+
 protected:
 	//[입구 시작] 감지 범위의 겹침 이벤트를 연결한다.
 	virtual void BeginPlay() override;

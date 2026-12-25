@@ -65,6 +65,15 @@ void AMordenArenaEntrance::InitializeEntrance()
 	}
 }
 
+void AMordenArenaEntrance::RefreshEntranceState()
+{
+	//[이미 진입한 입구 제외] 화면 전환으로 완료한 입장이 다시 처리되지 않게 한다.
+	if (!bHasTriggered)
+	{
+		InitializeEntrance();
+	}
+}
+
 void AMordenArenaEntrance::OnTriggerBeginOverlap(UPrimitiveComponent* OverlappedComponent,
 	AActor* OtherActor, UPrimitiveComponent* OtherComp,
 	int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)

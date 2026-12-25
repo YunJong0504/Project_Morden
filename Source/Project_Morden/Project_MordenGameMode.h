@@ -50,6 +50,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Game Flow")
 	void RestartCurrentLevel();
 
+	//[게임 시작] 시작 화면을 제거하고 튜토리얼 조작을 활성화한다.
+	UFUNCTION(BlueprintCallable, Category = "Game Flow")
+	void StartTutorial();
+
 	//[플레이어 사망 처리] 사망 연출 후 재도전 화면으로 전환을 준비한다.
 	UFUNCTION(BlueprintCallable, Category="Game Flow")
 	void HandlePlayerDeath();
@@ -76,6 +80,17 @@ protected:
 
 	//[게임 안내 화면 생성] HUD를 생성해 화면에 한 번만 표시한다.
 	void CreateGameHUD();
+
+	//[시작 화면 표시] 게임 조작을 차단하고 게임 시작 버튼을 표시한다.
+	void ShowStartScreen();
+
+	//[시작 화면 종류] 게임 시작 시 사용할 위젯 클래스를 지정한다.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Game Flow|UI")
+	TSubclassOf<UUserWidget> StartScreenWidgetClass;
+
+	//[생성된 시작 화면] 표시 중인 화면을 보관하고 중복 생성을 막는다.
+	UPROPERTY(Transient, BlueprintReadOnly, Category = "Game Flow|UI")
+	UUserWidget* StartScreenWidget = nullptr;
 
 	//[사망 연출 대기 종료] 대기가 끝나면 재도전 화면 단계로 전환한다.
 	void FinishPlayerDeathSequence();
@@ -114,7 +129,7 @@ protected:
 	TSubclassOf<UUserWidget> GameHUDWidgetClass;
 
 	//[생성된 게임 안내 화면] 표시 중인 HUD를 보관한다.
-	UPROPERTY(Transient)
+	UPROPERTY(Transient, BlueprintReadOnly, Category = "Game Flow|UI")
 	UUserWidget* GameHUDWidget = nullptr;
 
 	//[생성된 재도전 화면] 표시 중인 위젯을 보관하고 중복 생성을 막는다.

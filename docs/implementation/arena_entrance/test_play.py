@@ -35,6 +35,10 @@ def tick(dt):
             gm = unreal.GameplayStatics.get_game_mode(world)
             player = unreal.GameplayStatics.get_player_character(world,0)
             if not gm or not player: return
+            if gm.get_current_phase() == unreal.MordenGamePhase.START_SCREEN:
+                screen=gm.get_editor_property('StartScreenWidget')
+                assert screen and screen.is_in_viewport()
+                screen.get_editor_property('StartButton').on_clicked.broadcast()
             check('tutorial_start', gm.get_current_phase() == unreal.MordenGamePhase.TUTORIAL)
             check('tutorial_spawn', player.get_actor_location().x < -600, str(player.get_actor_location()))
             boss=unreal.GameplayStatics.get_actor_of_class(world,unreal.load_class(None,'/Script/Project_Morden.MordenBossCharacter'))
