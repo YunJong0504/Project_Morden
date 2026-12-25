@@ -1,0 +1,50 @@
+{
+  "checks": [
+    "hit_reset",
+    "hit_grant",
+    "hit_consumed",
+    "hit_damage",
+    "hit_cleared",
+    "hit_multiple_frames",
+    "hit_normal_selected",
+    "hit_normal_damage",
+    "miss_reset",
+    "miss_grant",
+    "miss_consumed",
+    "miss_damage",
+    "miss_cleared",
+    "miss_multiple_frames",
+    "miss_still_reacting",
+    "miss_normal_selected",
+    "miss_normal_damage",
+    "expire_reset",
+    "expire_grant",
+    "expire_expired",
+    "expire_normal_selected",
+    "expire_normal_damage",
+    "interrupt_reset",
+    "interrupt_grant",
+    "interrupt_consumed",
+    "interrupt_cancel",
+    "interrupt_damage",
+    "interrupt_cleared",
+    "interrupt_normal_selected",
+    "interrupt_normal_damage"
+  ],
+  "errors": [],
+  "samples": {
+    "hit": [
+      270.0,
+      51
+    ],
+    "miss": [
+      300.0,
+      66
+    ],
+    "interrupt": [
+      300.0,
+      0
+    ]
+  },
+  "success": true
+}
