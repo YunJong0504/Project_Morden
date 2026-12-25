@@ -70,10 +70,26 @@ def tick(dt):
             check('initial_gate_open', not entrance.has_triggered_entrance())
             player.set_actor_location(unreal.Vector(0,0,100),False,True)
             stage=2;stamp=now
-        elif stage == 2 and elapsed > 1:
+        elif stage == 2 and elapsed > 0.65:
+            # BossIntro
+            world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
+            pc=unreal.GameplayStatics.get_player_controller(world,0)
+            boss=unreal.GameplayStatics.get_actor_of_class(world,unreal.load_class(None,'/Script/Project_Morden.MordenBossCharacter'))
+            check('intro_phase',gm.get_current_phase()==unreal.MordenGamePhase.BOSS_INTRO)
+            check('intro_camera',isinstance(pc.get_view_target(),unreal.CameraActor))
+            check('intro_input',pc.is_move_input_ignored() and pc.is_look_input_ignored())
+            check('intro_speed',abs(unreal.GameplayStatics.get_global_time_dilation(world)-1)<0.001)
+            check('intro_boss_wait',abs(boss.get_actor_location().x-1100)<1)
+            check('intro_hud_hidden',not gm.get_editor_property('GameHUDWidget').is_visible())
+            stage=20;stamp=now
+        elif stage == 20 and elapsed > 2.6:
             world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
             player=unreal.GameplayStatics.get_player_character(world,0)
             entrance=unreal.GameplayStatics.get_actor_of_class(world,unreal.load_class(None,'/Script/Project_Morden.MordenArenaEntrance'))
+            pc=unreal.GameplayStatics.get_player_controller(world,0)
+            check('intro_view_restored',pc.get_view_target()==player)
+            check('intro_input_restored',not pc.is_move_input_ignored() and not pc.is_look_input_ignored())
+            check('intro_hud_restored',gm.get_editor_property('GameHUDWidget').is_visible())
             check('entry_first_parry',gm.get_current_phase()==unreal.MordenGamePhase.FIRST_PARRY)
             check('entry_recorded',entrance.has_triggered_entrance())
             boss=unreal.GameplayStatics.get_actor_of_class(world,unreal.load_class(None,'/Script/Project_Morden.MordenBossCharacter'))

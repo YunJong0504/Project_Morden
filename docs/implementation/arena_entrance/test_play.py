@@ -48,7 +48,7 @@ def tick(dt):
             check('initial_gate_open', not entrance.has_triggered_entrance())
             player.set_actor_location(unreal.Vector(0,0,100),False,True)
             stage=2;stamp=now
-        elif stage == 2 and elapsed > 1:
+        elif stage == 2 and elapsed > 3.3:  # BossIntro
             world=editor.get_game_world();gm=unreal.GameplayStatics.get_game_mode(world)
             player=unreal.GameplayStatics.get_player_character(world,0)
             entrance=unreal.GameplayStatics.get_actor_of_class(world,unreal.load_class(None,'/Script/Project_Morden.MordenArenaEntrance'))

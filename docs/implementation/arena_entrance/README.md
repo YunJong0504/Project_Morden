@@ -3,7 +3,8 @@
 ## 구현 범위
 
 - MordenArenaEntrance의 TriggerBox가 플레이어만 감지한다.
-- Tutorial 단계에서 한 번만 발동해 FirstParry 및 기존 0.4배 슬로모션으로 전환한다.
+- Tutorial 단계에서 한 번만 발동해 BossIntro 임시 카메라를 재생하고 FirstParry 및 기존 0.4배 슬로모션으로 전환한다.
+- BossIntroDuration 기본값은 2초이며 0초 또는 보스 미배치 시 연출을 생략한다. 최종 영상은 추후 연결한다.
 - 진입 후 EntranceBlocker가 Pawn 통행을 막는다. 카메라·Visibility 채널은 무시한다.
 - 재도전은 MordenArenaRetry=1 옵션으로 같은 맵을 다시 열고 아레나 시작 지점을 선택한다. 입구 봉쇄도 복원한다.
 - 기존 튜토리얼 태그가 없는 맵은 종전처럼 아레나 첫 패링 또는 연습 전투로 시작한다.

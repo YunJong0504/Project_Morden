@@ -1,10 +1,11 @@
-﻿// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #pragma once
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "TimerManager.h"
+#include "Components/SlateWrapperTypes.h"
 #include "Project_MordenGameMode.generated.h"
 
 class UUserWidget;
@@ -19,7 +20,8 @@ enum class EMordenGamePhase : uint8
 	Combat,      // 보스 전투
 	RetryScreen, // 첫 패링 실패.전투 사망 후 재도전 화면
 	Ending,      // 보스 처치.검 탈취.엔딩 연출
-	EndScreen    // 게임 완료 후 종료 화면
+	EndScreen,   // 게임 완료 후 종료 화면
+	BossIntro    // 입구 봉쇄 후 보스 등장 연출
 };
 
 /**
@@ -71,7 +73,21 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Game Flow")
 	void HandleEndingFinished();
 
+	//[보스 등장] 입구 봉쇄 직후에만 연출을 시작한다.
+	void StartBossIntro();
+
 protected:
+	//[임시 연출 길이] 0초이면 즉시 첫 패링으로 진행한다.
+	UPROPERTY(EditDefaultsOnly, Category="Game Flow", meta=(ClampMin="0.0"))
+	float BossIntroDuration = 2.f;
+
+	FTimerHandle BossIntroTimer;
+	TWeakObjectPtr<class ACameraActor> IntroCamera;
+	TWeakObjectPtr<AActor> IntroPreviousView;
+	ESlateVisibility IntroHUDVisibility = ESlateVisibility::Visible;
+	void FinishBossIntro();
+	void ClearBossIntro();
+
 	//[게임 시작] 맵에 맞느 초기 진행 단계를 준비한다.
 	virtual void BeginPlay() override;
 

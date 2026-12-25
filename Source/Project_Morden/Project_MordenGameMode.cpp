@@ -1,4 +1,4 @@
-﻿// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Project_MordenGameMode.h"
 #include "Kismet/GameplayStatics.h"
@@ -11,6 +11,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "MordenStartScreen.h"
 #include "MordenArenaEntrance.h"
+#include "MordenBossCharacter.h"
+#include "Camera/CameraActor.h"
 
 AProject_MordenGameMode::AProject_MordenGameMode()
 {
@@ -56,6 +58,7 @@ void AProject_MordenGameMode::BeginPlay()
 
 void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	ClearBossIntro();
 	//[시작 화면 정리] 맵을 나갈 때 이전 화면과 조작 차단 상태를 정리한다.
 	if (IsValid(StartScreenWidget))
 	{
@@ -201,6 +204,11 @@ EMordenGamePhase AProject_MordenGameMode::GetCurrentPhase() const
 
 void AProject_MordenGameMode::SetCurrentPhase(EMordenGamePhase NewPhase)
 {
+	if (CurrentPhase == EMordenGamePhase::BossIntro && NewPhase != CurrentPhase)
+	{
+		ClearBossIntro();
+	}
+
 	//[진행 상태 변경] 전달받은 새 단계를 현재 상태에 저장한다.
 	CurrentPhase = NewPhase;
 
@@ -492,4 +500,90 @@ void AProject_MordenGameMode::HandleEndingFinished()
 	InputMode.SetWidgetToFocus(EndScreenWidget->TakeWidget());
 	PlayerController->SetInputMode(InputMode);
 	PlayerController->bShowMouseCursor = true;
+}
+
+void AProject_MordenGameMode::StartBossIntro()
+{
+	if (CurrentPhase != EMordenGamePhase::Tutorial || bIsPlayerDeathSequenceActive)
+	{
+		return;
+	}
+
+	//[임시 구도] 보스 정면에서 살짝 비껴 선 위치로 카메라를 옮긴다.
+	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
+	AActor* Boss = UGameplayStatics::GetActorOfClass(this, AMordenBossCharacter::StaticClass());
+	if (IsValid(PC) && PC->GetPawn() && IsValid(Boss) && BossIntroDuration > 0.f)
+	{
+		const FVector Target = Boss->GetActorLocation() + FVector::UpVector * 35.f;
+		const FVector Eye = Target + Boss->GetActorForwardVector() * 340.f
+			+ Boss->GetActorRightVector() * 85.f - FVector::UpVector * 55.f;
+		IntroCamera = GetWorld()->SpawnActor<ACameraActor>(Eye, (Target - Eye).Rotation());
+	}
+
+	//[연출 생략] 카메라를 만들 수 없어도 진행을 막지 않는다.
+	if (!IntroCamera.IsValid())
+	{
+		SetCurrentPhase(EMordenGamePhase::FirstParry);
+		return;
+	}
+
+	SetCurrentPhase(EMordenGamePhase::BossIntro);
+	IntroPreviousView = PC->GetViewTarget();
+	PC->SetViewTargetWithBlend(IntroCamera.Get(), FMath::Min(0.35f, BossIntroDuration * 0.3f), VTBlend_Cubic);
+	PC->SetIgnoreMoveInput(true);
+	PC->SetIgnoreLookInput(true);
+	PC->GetPawn()->DisableInput(PC);
+	if (ACharacter* Player = PC->GetCharacter())
+	{
+		Player->ConsumeMovementInputVector();
+		Player->StopJumping();
+		Player->GetCharacterMovement()->StopMovementImmediately();
+	}
+	if (IsValid(GameHUDWidget))
+	{
+		IntroHUDVisibility = GameHUDWidget->GetVisibility();
+		GameHUDWidget->SetVisibility(ESlateVisibility::Collapsed);
+	}
+	GetWorldTimerManager().SetTimer(BossIntroTimer, this, &AProject_MordenGameMode::FinishBossIntro, BossIntroDuration);
+}
+
+void AProject_MordenGameMode::FinishBossIntro()
+{
+	//[진행 보호] 사망이나 재도전으로 전환한 상태를 덮어쓰지 않는다.
+	if (CurrentPhase == EMordenGamePhase::BossIntro && !bIsPlayerDeathSequenceActive)
+	{
+		SetCurrentPhase(EMordenGamePhase::FirstParry);
+	}
+}
+
+void AProject_MordenGameMode::ClearBossIntro()
+{
+	if (CurrentPhase != EMordenGamePhase::BossIntro)
+	{
+		return;
+	}
+
+	//[연출 종료] 정상 종료와 중간 전환에서 같은 방식으로 복구한다.
+	GetWorldTimerManager().ClearTimer(BossIntroTimer);
+	if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))
+	{
+		PC->SetViewTarget(IntroPreviousView.IsValid() ? IntroPreviousView.Get() : PC->GetPawn());
+		PC->SetIgnoreMoveInput(false);
+		PC->SetIgnoreLookInput(false);
+		PC->FlushPressedKeys();
+		if (PC->GetPawn() && !bIsPlayerDeathSequenceActive)
+		{
+			PC->GetPawn()->EnableInput(PC);
+		}
+	}
+	if (IsValid(GameHUDWidget))
+	{
+		GameHUDWidget->SetVisibility(IntroHUDVisibility);
+	}
+	if (IntroCamera.IsValid())
+	{
+		IntroCamera->Destroy();
+	}
+	IntroCamera.Reset();
+	IntroPreviousView.Reset();
 }

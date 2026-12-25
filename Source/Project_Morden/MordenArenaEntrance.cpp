@@ -100,8 +100,8 @@ void AMordenArenaEntrance::TryActivateEntrance(AActor* OtherActor)
 	//[입구 봉쇄 처리] 첫 패링 전환 전에 중복 진입과 퇴장을 막는다.
 	CloseEntrance();
 
-	//[첫 패링 시작] 기존 진행 상태 함수를 통해 첫 패링과 슬로모션을 시작한다.
-	GameMode->SetCurrentPhase(EMordenGamePhase::FirstParry);
+	//[보스 등장] 연출이 끝나면 첫 패링을 시작한다.
+	GameMode->StartBossIntro();
 }
 
 void AMordenArenaEntrance::CloseEntrance()
