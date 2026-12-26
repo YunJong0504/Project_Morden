@@ -1,4 +1,4 @@
-"""PIE input-only tutorial route. Exits editor."""
+"""PIE input-only tutorial route. Add -FullRun to play through victory. Exits editor."""
 import unreal as u, time, traceback
 ed=u.get_editor_subsystem(u.UnrealEditorSubsystem)
 le=u.get_editor_subsystem(u.LevelEditorSubsystem)
@@ -204,6 +204,55 @@ def run():
  yield from until(lambda:b.get_editor_property('CurrentHealth')==270,2)
  assert abs(g.get_global_time_dilation(w)-1)<.01
  ui(-1)
+ if '-FullRun' in u.SystemLibrary.get_command_line():
+  boss_hp=lambda:b.get_editor_property('CurrentHealth')
+  previous=300
+  dash_start=None
+  queued=True
+  deadline=time.monotonic()+160
+  while True:
+   if boss_hp()!=previous:
+    log('counter',hp(),boss_hp())
+    assert previous-boss_hp()==30
+    previous=boss_hp()
+    if previous==0:break
+   assert hp()>0 and phase()==P.COMBAT and time.monotonic()<deadline
+   if b.get_editor_property('CurrentDashState')==u.MordenDashState.DASHING:
+    if dash_start is None:
+     dash_start=clock()
+     rolled=False
+    if not rolled and clock()-dash_start>=.62 and state()==S.IDLE:
+     press('Roll')
+     log('roll',hp())
+     rolled=True
+   else:
+    dash_start=None
+   opportunity=p.get_editor_property('bHasEmpoweredThrustOpportunity')
+   if opportunity and not queued:
+    press('Attack')
+    log('thrust',hp())
+   queued=opportunity
+   montage=anim.get_current_active_montage()
+   if b.get_editor_property('bIsAttacking') and montage and state()==S.IDLE and .85<=anim.montage_get_position(montage)<.94:
+    press('Parry')
+    log('parry',hp())
+   yield
+  yield from until(lambda:phase()==P.ENDING,2)
+  log('ending',phase(),hp())
+  assert not m.get_editor_property('EndScreenWidget')
+  yield from wait(.8)
+  origin=pos()
+  press('Roll')
+  for _ in range(12):
+   steer(1,0)
+   yield
+  yield from until(lambda:phase()==P.END_SCREEN,10)
+  assert (pos()-origin).length()<1
+  ui(-1)
+  panel=m.get_editor_property('EndScreenWidget')
+  assert panel and panel.is_in_viewport() and pc.get_editor_property('show_mouse_cursor')
+  assert [a for a in u.ObjectIterator(u.UserWidget) if a.get_class()==panel.get_class() and a.is_in_viewport()]==[panel]
+  log('end_screen',phase(),'locked','unique','cursor')
  log('PASS',hp(),b.get_editor_property('CurrentHealth'))
 def runner():
  try:yield from run()
