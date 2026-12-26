@@ -44,6 +44,13 @@ def run():
  sample('idle')
  # Compare standing mesh Z with the initial idle separately from jump recovery.
  idle=clip(p)
+ mesh_z=lambda:p.mesh.get_editor_property('relative_location').z
+ standing_z=mesh_z()
+ initial_z=pos().z
+ baseline=[p.mesh.get_socket_location(k).z-pos().z for k in ('foot_l','foot_r')]
+ def check_height():
+  assert abs(mesh_z()-standing_z)<.1, (standing_z,mesh_z())
+  assert all(abs(p.mesh.get_socket_location(k).z-pos().z-z)<1 for k,z in zip(('foot_l','foot_r'),baseline))
  for i in range(3):
   end=clock()+.4
   while clock()<end:
@@ -53,6 +60,8 @@ def run():
   yield from until(lambda:clip(p)==idle,2)
   yield from wait(.4)
   sample('stand_'+str(i+1))
+  check_height()
+  assert abs(pos().z-initial_z)<.1
  move=u.load_asset('/Game/ProjectMorden/Input/Actions/IA_Move')
  for low,moving in ((False,True),(True,False),(True,True)):
   end=clock()+.35
@@ -65,7 +74,7 @@ def run():
  yield from until(lambda:clip(p)==idle,2)
  yield from wait(.6)
  sample('stand')
- baseline=[p.mesh.get_socket_location(k).z-pos().z for k in ('foot_l','foot_r')]
+ check_height()
  for delay in (None,.12,.34,.55,'stop'):
   press('Jump')
   yield from until(lambda:p.character_movement.is_falling(),1)
@@ -86,7 +95,7 @@ def run():
   yield from until(lambda:clip(p)==idle,2)
   yield from wait(.25)
   sample('ground')
-  assert all(abs(p.mesh.get_socket_location(k).z-pos().z-z)<3 for k,z in zip(('foot_l','foot_r'),baseline))
+  check_height()
  for key in ('Attack','Roll','Parry'):
   press(key)
   yield from wait(.15)

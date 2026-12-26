@@ -215,6 +215,27 @@ void AProject_MordenCharacter::DoLook(float Yaw, float Pitch)
 	}
 }
 
+void AProject_MordenCharacter::OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
+{
+	Super::OnEndCrouch(HalfHeightAdjust, ScaledHalfHeightAdjust);
+	RestoreMotionMeshHeight(0.f);
+}
+
+void AProject_MordenCharacter::RestoreMotionMeshHeight(float HeightAdjust)
+{
+	//[높이 복원] 엔진이 설정한 클래스 기본 높이를 교체된 메시의 기준 높이로 보정한다.
+	USkeletalMeshComponent* Body = GetMesh();
+	if (!MotionStandingMeshZ.IsSet() || !Body)
+	{
+		return;
+	}
+
+	FVector Location = Body->GetRelativeLocation();
+	Location.Z = MotionStandingMeshZ.GetValue() + HeightAdjust;
+	Body->SetRelativeLocation(Location);
+	CacheInitialMeshOffset(Location, Body->GetRelativeRotation());
+}
+
 void AProject_MordenCharacter::DoJumpStart()
 {
 	//[점프 제한] 피격·사망 또는 일어서기 준비 중이면 점프를 막는다.
@@ -254,6 +275,9 @@ void AProject_MordenCharacter::BeginPlay()
 	//[12월 전달본] 전투 상태와 입력 처리는 그대로 두고 재생할 동작만 교체한다.
 	if (auto* Motion = UMordenMotion::Apply(this, false))
 	{
+		//[기립 기준] 에셋 적용 직후의 상대 높이를 보관한다.
+		MotionStandingMeshZ = GetMesh()->GetRelativeLocation().Z;
+		RestoreMotionMeshHeight(0.f);
 		AttackMontage = Motion->Clip(TEXT("Attack"));
 		EmpoweredThrustMontage = Motion->Clip(TEXT("Thrust"));
 		ParryMontage = Motion->Clip(TEXT("Parry"));
@@ -317,6 +341,7 @@ void AProject_MordenCharacter::StartCrouch()
 void AProject_MordenCharacter::OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
 {
 	Super::OnStartCrouch(HalfHeightAdjust, ScaledHalfHeightAdjust);
+	RestoreMotionMeshHeight(HalfHeightAdjust);
 
 	//[앉기 기록] 입력 요청이 아닌 실제 캡슐 전환 성공 시점에 기록한다.
 	if (!IsPlayerControlled()) { return; }

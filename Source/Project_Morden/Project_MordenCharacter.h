@@ -340,6 +340,11 @@ protected:
 	//[체력 초기화] 게임 시작 시 현재 체력을 최대 체력으로 설정한다.
 	virtual void BeginPlay() override;
 
+	//[앉기 높이] 런타임에 교체한 메시의 기립 높이를 기준으로 캡슐 높이 변화를 보정한다.
+	virtual void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
+	void RestoreMotionMeshHeight(float HeightAdjust);
+	TOptional<double> MotionStandingMeshZ;
+
 	//[플레이 종료 정리] 히트스톱 예약과 대상 보스의 정지를 해제한다.
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReaseon) override;
 
