@@ -107,6 +107,10 @@ def run(dash,distance,side,defense):
  contact=[]
  hits=[]
  pressed=False
+ roll_test=defense in ('RecoveryRoll','ExpiredRoll')
+ input_time=.69 if dash else .85
+ if roll_test:
+  input_time=(.88 if dash else .99)-(.55 if defense=='RecoveryRoll' else .78)
  recovery=None
  acted=False
  valid_samples=0
@@ -118,8 +122,8 @@ def run(dash,distance,side,defense):
   if dash and state()==D.RECOVERY and recovery is None:recovery=elapsed
   mont=anim.get_current_active_montage()
   pos=anim.montage_get_position(mont) if mont else -1
-  if defense and not pressed and elapsed>=(.69 if dash else .85):
-   press(defense)
+  if defense and not pressed and elapsed>=input_time:
+   press('Roll' if roll_test else defense)
    pressed=True
   action=p.get_current_action_state()
   if action in (u.MordenActionState.PARRYING,u.MordenActionState.ROLLING):acted=True
@@ -144,7 +148,10 @@ def run(dash,distance,side,defense):
   assert not hits or hits[0][0]<recovery
  if defense:
   assert acted
-  assert hp()==(60 if dash and defense=='Parry' else 90)
+  if roll_test:
+   assert contact and (contact[0]-input_time)>.4
+   assert hp()==(90 if defense=='RecoveryRoll' else 60)
+  else:assert hp()==(60 if dash and defense=='Parry' else 90)
   if defense=='Parry':assert row[-1]==(not dash)
  else:
   assert valid_samples and bool(contact)==bool(hits)
@@ -169,12 +176,14 @@ def runner():
     yield from wait(.4)
    u.log('RETREAT PASS')
    cases=[]
+  if '-BossRoll' in u.SystemLibrary.get_command_line():
+   cases=[(d,1355 if d else 444,0,key) for d in (False,True) for key in ('RecoveryRoll','ExpiredRoll')]
   rows=[]
   for case in cases:
    rows.append((yield from run(*case)))
    le.editor_request_end_play()
    yield from wait(.4)
-  for d in (('basic','dash') if rows else ()):
+  for d in (('basic','dash') if any(not r[3] for r in rows) else ()):
    assert {r[8] for r in rows if r[0]==d and not r[3]}=={60,90}
   u.log('BOSSCASE PASS')
  except Exception:
