@@ -86,6 +86,7 @@ void AMordenBossCharacter::Tick(float DeltaTime)
         GetCharacterMovement()->StopMovementImmediately();
         ConsumeMovementInputVector();
         bIsAttackWindowActive = false;
+        RetreatRemaining = 0.f;
         return;
     }
 
@@ -222,13 +223,23 @@ void AMordenBossCharacter::StartAttack()
         return;
     }
 
-    //[애니메이션 확인] 메시의 애니메이션 인스턴스를 가져온다.
-    UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
-
-    if (!AnimInstance)
+    //[근접 평타] 1.4m 이내라면 공격을 예약하고 먼저 거리를 확보한다.
+    if (RetreatRemaining > 0.f) { return; }
+    if (TargetPlayer.IsValid() && FVector::DistSquared2D(GetActorLocation(), TargetPlayer->GetActorLocation()) <= FMath::Square(140.f))
     {
+        RetreatRemaining = 0.8f;
+        bIsAttackWindowActive = false;
+        GetCharacterMovement()->StopMovementImmediately();
+        ConsumeMovementInputVector();
         return;
     }
+    PlayBasicAttack();
+}
+
+void AMordenBossCharacter::PlayBasicAttack()
+{
+    UAnimInstance* AnimInstance = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+    if (!AnimInstance || !AttackMontage) { return; }
 
     //[공격 판정 준비] 새 공격은 판정이 꺼진 상태로 시작한다.
     bIsAttackWindowActive = false;
@@ -608,6 +619,13 @@ void AMordenBossCharacter::UpdateApproach(float DeltaTime)
 
     SetActorRotation(NewRotation);
 
+    //[평타 후퇴] 플레이어를 바라보며 이동 컴포넌트의 벽 충돌과 바닥 처리를 사용한다.
+    if (RetreatRemaining > 0.f)
+    {
+        AddMovementInput(-ApproachDirection, 1.f);
+        return;
+    }
+
     //[접근 종료] 지정한 거리 안에서는 이동을 멈춘다.
     if (ToPlayer.SizeSquared() <= FMath::Square(ApproachStopDistance))
     {
@@ -628,6 +646,7 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
         || !TargetPlayer.IsValid()
         || TargetPlayer->GetCurrentActionState() == EMordenActionState::Dead)
     {
+        RetreatRemaining = 0.f;
         return;
     }
 
@@ -641,7 +660,7 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
     }
 
     //[돌진 우선 선택] 행동 후 대기가 끝나면 평타보다 돌진을 먼저 확인한다.
-    UpdateAutoDash();
+    if (RetreatRemaining <= 0.f) { UpdateAutoDash(); }
 
     //[평타 중복 방지] 돌진 예고가 시작됐다면 평타는 시작하지 않는다.
     if (CurrentDashState != EMordenDashState::None)
@@ -656,6 +675,7 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
     //[공격 거리 검사] 평타 거리 밖이면 접근을 계속한다.
     if (ToPlayer.SizeSquared() > FMath::Square(AttackStartDistance))
     {
+        RetreatRemaining = 0.f;
         return;
     }
 
@@ -671,8 +691,22 @@ void AMordenBossCharacter::UpdateAutoAttack(float DeltaTime)
 
         if (AngleToPlayer > FMath::Clamp(AttackStartAngle, 0.f, 180.f))
         {
+            RetreatRemaining = 0.f;
             return;
         }
+    }
+
+    //[후퇴 종료] 2m를 확보하면 공격한다. 벽이나 추격으로 막혀도 한 번만 후퇴한다.
+    if (RetreatRemaining > 0.f)
+    {
+        RetreatRemaining = FMath::Max(0.f, RetreatRemaining - DeltaTime);
+        if (RetreatRemaining > 0.f && ToPlayer.SizeSquared() < FMath::Square(200.f)) { return; }
+
+        RetreatRemaining = 0.f;
+        GetCharacterMovement()->StopMovementImmediately();
+        ConsumeMovementInputVector();
+        PlayBasicAttack();
+        return;
     }
 
     //[평타 시작] 기존 공격 함수로 몽타주를 재생한다.
@@ -742,6 +776,7 @@ void AMordenBossCharacter::StartDash()
     //[기존 속도 보관] 돌진 종료·중단 후 돌아갈 보행 속도를 저장한다.
     SavedWalkSpeedBeforeDash = GetCharacterMovement()->MaxWalkSpeed;
 
+    RetreatRemaining = 0.f;
     CurrentDashState = EMordenDashState::Telegraph;
         if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
         {

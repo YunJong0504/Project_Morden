@@ -170,6 +170,10 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|AI")
 	float AttackWaitRemaining = 0.f;
 
+	//[평타 거리 확보] 후퇴 중에만 남은 시간을 유지한다.
+	float RetreatRemaining = 0.f;
+	void PlayBasicAttack();
+
 	//[보스 체력] 임시 전투 테스트에 사용할 최대 체력.
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat", meta=(ClampMin="1.0", UIMin="1.0"))
 	float MaxHealth = 300.f;
