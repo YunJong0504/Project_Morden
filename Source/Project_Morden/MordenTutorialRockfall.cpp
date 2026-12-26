@@ -22,10 +22,10 @@ AMordenTutorialRockfall::AMordenTutorialRockfall()
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bStartWithTickEnabled = false;
 
-	//[낙석 발동 범위] 반경 6m의 구체를 만들고 액터의 루트로 지정한다.
+	//[낙석 발동 범위] 반경 5m의 구체를 만들고 액터의 루트로 지정한다.
 	TriggerSphere = CreateDefaultSubobject<USphereComponent>(TEXT("TriggerSphere"));
 	SetRootComponent(TriggerSphere);
-	TriggerSphere->InitSphereRadius(600.f);
+	TriggerSphere->InitSphereRadius(500.f);
 
 	//[낙석 감지 설정] 통행을 막지 않고 Pawn 채널의 겹침만 감지한다.
 	TriggerSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);

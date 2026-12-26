@@ -20,6 +20,10 @@ def run():
  cls=u.load_asset('/Game/YOONG/Tutorial/Boulder_v01/BP_Tut_FallingBoulder').generated_class()
  rocks=lambda: sorted(g.get_all_actors_of_class(w,cls),key=lambda a:a.get_actor_location().y)
  assert len(rocks())==3
+ triggers=g.get_all_actors_of_class(w,u.MordenTutorialRockfall)
+ radii=[actor.get_component_by_class(u.SphereComponent).get_scaled_sphere_radius() for actor in triggers]
+ log("trigger radii",radii)
+ assert len(radii)==3 and all(abs(r-500)<.01 for r in radii)
  clock=lambda:g.get_time_seconds(w)
  for i,a in enumerate(rocks()):
   mesh=a.get_component_by_class(u.StaticMeshComponent)
