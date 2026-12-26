@@ -68,12 +68,18 @@ def run():
   log('waypoint',x,y)
  log('start',pc.get_control_rotation().yaw)
  check(L.MOVE,0)
+ skip='-TutorialSkip' in u.SystemLibrary.get_command_line()
  yield from walk(-10019,-5310)
+ if skip:
+  press('Roll')
+  yield from until(lambda:state()==S.ROLLING,1)
+  yield from until(lambda:state()==S.IDLE,1)
+  log('early_roll',lesson())
+  check(L.MOVE,0)
  yield from walk(-10180,-4470)
  check(L.JUMP,1)
  for x,y in [(-10360,-3860),(-10100,-2280),(-9650,-1550),(-9070,-1090),(-8350,-970),(-7840,-1010),(-7300,-1225)]:
   yield from walk(x,y)
- skip='-TutorialSkip' in u.SystemLibrary.get_command_line()
  if skip:
   deadline=clock()+2
   while pos().x<-7000 and clock()<deadline:
@@ -112,13 +118,25 @@ def run():
   yield from until(lambda:state()==S.ROLLING,1)
   yield from until(lambda:state()==S.IDLE,1)
   log('rolled',rocks(),hp())
+  check(L.ROLL,3)
  yield from walk(-4700,-3510)
  yield from walk(-4800,-2860)
  yield from walk(-4710,-2410)
- check(L.ATTACK,4)
  if skip:
-  log('no_roll_pass',rocks(),len(hurt))
-  return
+  yield from wait(.2)
+  check(L.ROLL,3)
+  log('exit_waiting',rocks(),len(hurt))
+  press('Attack')
+  yield from until(lambda:state()==S.ATTACKING,1)
+  press('Roll')
+  yield from until(lambda:state()==S.IDLE,3)
+  check(L.ROLL,3)
+  log('blocked_roll_ignored',lesson())
+  press('Roll')
+  yield from until(lambda:state()==S.ROLLING,1)
+  yield from until(lambda:state()==S.IDLE,1)
+  log('late_roll',lesson())
+ check(L.ATTACK,4)
  yield from walk(-4650,-1400)
  yield from walk(-4480,-410)
  yield from walk(-4080,0)

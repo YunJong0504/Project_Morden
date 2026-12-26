@@ -689,6 +689,18 @@ void AProject_MordenGameMode::RecordTutorialCrouch()
 	}
 }
 
+void AProject_MordenGameMode::RecordTutorialRoll()
+{
+	if (!bGuidedTutorial || CurrentPhase != EMordenGamePhase::Tutorial || CurrentLesson != EMordenLesson::Roll)
+	{
+		return;
+	}
+
+	//[구르기 기록] 출구에 먼저 도착했어도 다시 통과할 필요 없이 진행한다.
+	bRolledDuringLesson = true;
+	if (bReachedRollExit) { CompleteLesson(EMordenLesson::Roll); }
+}
+
 void AProject_MordenGameMode::CompleteLesson(EMordenLesson Completed)
 {
 	if (!bGuidedTutorial || CurrentPhase != EMordenGamePhase::Tutorial)
@@ -707,11 +719,23 @@ void AProject_MordenGameMode::CompleteLesson(EMordenLesson Completed)
 	}
 	//[앉기 통과] 돌 틈을 벗어나 일어선 뒤에도 이번 구간에서 실제로 앉았던 기록을 인정한다.
 	if (Completed == EMordenLesson::Crouch && !bCrouchedDuringLesson) { return; }
+	//[구르기 통과] 낙석 피격 여부와 무관하게 구르기와 출구 도달을 모두 확인한다.
+	if (Completed == EMordenLesson::Roll)
+	{
+		bReachedRollExit = true;
+		if (!bRolledDuringLesson) { return; }
+	}
+
 	CurrentLesson = static_cast<EMordenLesson>(static_cast<uint8>(CurrentLesson) + 1);
 	if (CurrentLesson == EMordenLesson::Crouch)
 	{
 		const auto* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
 		bCrouchedDuringLesson = Player && Player->bIsCrouched;
+	}
+	if (CurrentLesson == EMordenLesson::Roll)
+	{
+		bRolledDuringLesson = false;
+		bReachedRollExit = false;
 	}
 	if (CurrentLesson == EMordenLesson::Attack && bVineCleared)
 	{

@@ -532,6 +532,15 @@ void AProject_MordenCharacter::StartRoll()
 
 	GetCharacterMovement()->ApplyRootMotionSource(RollMovement);
 
+	//[튜토리얼 구르기] 행동 제한과 재사용 대기 검사를 통과한 실제 구르기만 기록한다.
+	if (IsPlayerControlled())
+	{
+		if (auto* Mode = GetWorld()->GetAuthGameMode<AProject_MordenGameMode>())
+		{
+			Mode->RecordTutorialRoll();
+		}
+	}
+
 	//[임시 구르기 종료] 설정한 시간이 지나면 구르기 상태를 끝낸다.
 	ScheduleActionTestEnd(EMordenActionState::Rolling, FMath::Max(RollDuration, 0.01f));
 

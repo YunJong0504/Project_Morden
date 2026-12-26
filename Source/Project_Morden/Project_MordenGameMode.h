@@ -84,6 +84,7 @@ public:
 
 	void CompleteLesson(EMordenLesson Completed);
 	void RecordTutorialCrouch();
+	void RecordTutorialRoll();
 	bool CanEnterArena() const { return !bGuidedTutorial || CurrentLesson == EMordenLesson::Gate; }
 
 protected:
@@ -96,6 +97,8 @@ protected:
 	bool bGuidedTutorial = false;
 	bool bVineCleared = false;
 	bool bCrouchedDuringLesson = false;
+	bool bRolledDuringLesson = false;
+	bool bReachedRollExit = false;
 
 	//[임시 연출 길이] 0초이면 즉시 첫 패링으로 진행한다.
 	UPROPERTY(EditDefaultsOnly, Category="Game Flow", meta=(ClampMin="0.0"))
