@@ -553,18 +553,25 @@ void AProject_MordenCharacter::StartAttackMovement()
 	//[기존 이동 정리] 이전 공격의 전진 효과를 제거한다.
 	StopAttackMovement();
 
-	//[전진 방향 고정] 시작할 때 바라보는 수평 방향을 사용한다.
-	FVector Displacement = GetActorForwardVector().GetSafeNormal2D() * FMath::Max(AttackMovementDistance, 0.f);
-	if (bIsCurrentAttackEmpowered && CurrentEmpoweredAttackTarget.IsValid() && Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+	//[찌르기 거리] 가까우면 제자리에서 공격하고, 부족한 거리만 최대 전진 거리까지 이동한다.
+	const auto* Boss = CurrentEmpoweredAttackTarget.Get();
+	if (!bIsCurrentAttackEmpowered || !IsValid(Boss)) { return; }
+
+	const FVector ToBoss = Boss->GetActorLocation() - GetActorLocation();
+	const FVector Direction = ToBoss.GetSafeNormal2D();
+	if (Direction.IsNearlyZero()) { return; }
+
+	//[검 정렬] 기존 정면 206cm, 측면 22cm의 배치에서 사용하던 검 각도를 회전으로만 보정한다.
+	constexpr float StandOff = 206.f;
+	if (Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
 	{
-		//[찌르기 정렬] 기존 전진 거리 이내에서만 이동 보정한다. 충돌과 바닥 처리는 이동 컴포넌트에 맡긴다.
-		const auto* Boss = CurrentEmpoweredAttackTarget.Get();
-		const FVector Target = Boss->GetActorLocation() + Boss->GetActorForwardVector() * 206.f - Boss->GetActorRightVector() * 22.f;
-		Displacement = Target - GetActorLocation();
-		Displacement.Z = 0;
-		if (Displacement.Size() > AttackMovementDistance) { return; }
-		SetActorRotation(FRotator(0, Boss->GetActorRotation().Yaw + 180.f - 21.f, 0));
+		const float BladeOffset = 21.f - FMath::RadiansToDegrees(FMath::Atan2(22.f, StandOff));
+		SetActorRotation(FRotator(0.f, Direction.Rotation().Yaw - BladeOffset, 0.f));
 	}
+
+	const float Distance = FMath::Clamp(static_cast<float>(ToBoss.Size2D()) - StandOff, 0.f, FMath::Max(AttackMovementDistance, 0.f));
+	if (Distance <= KINDA_SMALL_NUMBER) { return; }
+	const FVector Displacement = Direction * Distance;
 	const float MoveDuration = FMath::Max(AttackMovementDuration, 0.01f);
 
 	//[전진 이동 설정] 공통 거리와 시간으로 이동 속도를 계산한다.

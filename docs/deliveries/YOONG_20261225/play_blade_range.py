@@ -80,7 +80,10 @@ def run(thrust,distance):
   yield
  u.log('BLADE '+str((thrust,distance,round(initial,1),round(peak,1),round(signed,1),contact[:1],hits,hp())))
  assert len(hits)<=1 and hp() in (300,270 if thrust else 290)
- assert peak<=71 if thrust else peak<1
+ # The player must stay still at close range and advance directly toward the boss otherwise.
+ expected=min(70,max(0,initial-206)) if thrust else 0
+ assert abs(peak-expected)<1 and abs(signed-expected)<1, (distance,peak,signed,expected)
+ if thrust and distance<=272:assert hp()==270
  assert bool(contact)==bool(hits), (contact,hits)
  if hits:assert abs(contact[0]-hits[0][0])<.05
  return hp()
@@ -89,7 +92,7 @@ def runner():
   yield from wait(1)
   for thrust in (False,True):
    results=[]
-   for distance in ([120,150,180,200,205,210,215,220,260,320] if not thrust else [120,140,180,210,250,270,272,273,280,320]):
+   for distance in ([120,150,180,200,205,210,215,220,260,320] if not thrust else [120,140,180,205,206,207,210,250,270,272,273,275,276,277,280,300,320,400]):
     results.append((yield from run(thrust,distance)))
     le.editor_request_end_play()
     yield from wait(.6)
