@@ -1,0 +1,105 @@
+death_case,game_s,event,player_montage,boss_montage,action,falling,foot_l_rel_cm,foot_r_rel_cm,hp,mesh_rel_cm,actor_z_cm
+player,0.5,idle,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-79.0,-79.0,90.0,-92.0,1292.15
+player,1.31,stand_1,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,90.0,-89.0,1292.15
+player,2.13,stand_2,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,90.0,-89.0,1292.15
+player,2.94,stand_3,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,90.0,-89.0,1292.15
+player,3.29,walk,AnimMontage_1,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-45.2,-76.1,90.0,-89.0,1292.15
+player,3.64,crouch,AnimMontage_2,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-46.2,-42.8,90.0,-59.0,1262.15
+player,3.99,low_walk,AnimMontage_3,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-45.4,-39.3,90.0,-59.0,1262.15
+player,4.63,stand,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,90.0,-89.0,1292.15
+player,4.99,air_None,AnimMontage_5,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-58.5,-36.4,90.0,-89.0,1352.14
+player,5.34,touch,AnimMontage_6,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-71.7,-71.6,90.0,-89.0,1292.15
+player,5.34,free,AnimMontage_6,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-71.7,-71.6,90.0,-89.0,1292.15
+player,6.06,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,90.0,-89.0,1292.15
+player,6.19,air_0.12,AnimMontage_4,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-64.8,-76.7,90.0,-89.0,1327.37
+player,6.19,hit,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,True,-64.8,-76.7,89.0,-89.0,1327.37
+player,6.47,touch,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,False,-75.8,-76.0,89.0,-89.0,1292.15
+player,7.69,free,-,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,89.0,-89.0,1292.15
+player,8.42,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,89.0,-89.0,1292.15
+player,8.77,air_0.34,AnimMontage_5,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-57.2,-37.1,89.0,-89.0,1352.18
+player,8.77,hit,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,True,-57.2,-37.1,88.0,-89.0,1352.18
+player,9.13,touch,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,False,-70.7,-76.0,88.0,-89.0,1292.15
+player,10.27,free,-,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,88.0,-89.0,1292.15
+player,11.0,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,88.0,-89.0,1292.15
+player,11.56,air_0.55,AnimMontage_5,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-70.9,-69.2,88.0,-89.0,1330.9
+player,11.56,hit,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,True,-70.9,-69.2,87.0,-89.0,1330.9
+player,11.85,touch,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,False,-75.6,-76.0,87.0,-89.0,1292.15
+player,13.06,free,-,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,1292.15
+player,13.79,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,1292.15
+player,14.2,air_stop,AnimMontage_5,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-63.1,-47.9,87.0,-89.0,1350.51
+player,14.5,touch,AnimMontage_6,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-64.1,-58.6,87.0,-89.0,1292.15
+player,14.5,free,AnimMontage_6,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-64.1,-58.6,87.0,-89.0,1292.15
+player,15.24,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,1292.15
+player,15.39,Attack,AnimMontage_8,AnimMontage_14,<MordenActionState.ATTACKING: 1>,False,-75.9,-76.0,87.0,-89.0,1292.15
+player,16.44,return,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,1292.15
+player,16.59,Roll,AnimMontage_7,AnimMontage_14,<MordenActionState.ROLLING: 2>,False,-69.4,-51.8,87.0,-89.0,1292.15
+player,17.13,return,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-75.8,87.0,-89.0,1292.15
+player,17.29,Parry,AnimMontage_9,AnimMontage_14,<MordenActionState.PARRYING: 3>,False,-76.0,-76.0,87.0,-89.0,1292.15
+player,18.14,return,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,1292.15
+player,19.0,slam,AnimMontage_0,AnimMontage_16,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,92.15
+player,19.14,parried,AnimMontage_10,AnimMontage_17,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,92.15
+player,19.63,thrust,AnimMontage_11,AnimMontage_17,<MordenActionState.ATTACKING: 1>,False,-76.0,-76.0,87.0,-89.0,92.15
+player,19.87,boss_hit,AnimMontage_11,AnimMontage_18,<MordenActionState.ATTACKING: 1>,False,-70.7,-70.8,87.0,-89.0,92.15
+player,23.3,<MordenDashState.TELEGRAPH: 1>,AnimMontage_0,AnimMontage_20,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,92.15
+player,26.05,<MordenDashState.WAITING: 2>,AnimMontage_0,AnimMontage_20,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,92.15
+player,26.2,<MordenDashState.DASHING: 3>,AnimMontage_0,AnimMontage_21,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,92.15
+player,26.6,<MordenDashState.DASHING: 3>,AnimMontage_0,AnimMontage_22,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,-89.0,92.15
+player,27.11,<MordenDashState.DASHING: 3>,AnimMontage_12,AnimMontage_22,<MordenActionState.HIT_REACT: 4>,False,-76.0,-76.0,57.0,-89.0,92.15
+player,27.48,<MordenDashState.RECOVERY: 4>,AnimMontage_12,AnimMontage_23,<MordenActionState.HIT_REACT: 4>,False,-69.8,-76.0,57.0,-89.0,92.15
+player,28.51,<MordenDashState.RECOVERY: 4>,-,AnimMontage_23,<MordenActionState.HIT_REACT: 4>,False,-75.9,-76.0,57.0,-89.0,92.15
+player,28.58,<MordenDashState.RECOVERY: 4>,-,-,<MordenActionState.HIT_REACT: 4>,False,-76.0,-76.0,57.0,-89.0,92.15
+player,28.62,<MordenDashState.RECOVERY: 4>,AnimMontage_0,-,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,57.0,-89.0,92.15
+player,28.68,after_dash,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,57.0,-89.0,92.15
+player,29.08,death,AnimMontage_13,AnimMontage_14,<MordenActionState.DEAD: 5>,False,-69.9,-74.3,0.0,-89.0,92.15
+player,29.08,PASS,AnimMontage_13,AnimMontage_14,<MordenActionState.DEAD: 5>,False,-69.9,-74.3,0.0,-89.0,92.15
+boss,0.5,idle,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-79.0,-79.0,90.0,,
+boss,0.85,walk,AnimMontage_1,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-48.2,-79.1,90.0,,
+boss,1.2,crouch,AnimMontage_2,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-46.2,-42.8,90.0,,
+boss,1.55,low_walk,AnimMontage_3,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-45.4,-39.3,90.0,,
+boss,2.2,stand,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,90.0,,
+boss,2.56,air_None,AnimMontage_5,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-58.5,-36.4,90.0,,
+boss,2.91,touch,AnimMontage_6,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-71.7,-71.6,90.0,,
+boss,2.91,free,AnimMontage_6,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-71.7,-71.6,90.0,,
+boss,3.64,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,90.0,,
+boss,3.78,air_0.12,AnimMontage_4,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-61.6,-73.9,90.0,,
+boss,3.78,hit,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,True,-61.6,-73.9,89.0,,
+boss,4.06,touch,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,False,-75.8,-76.0,89.0,,
+boss,5.28,free,-,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,89.0,,
+boss,6.02,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,89.0,,
+boss,6.38,air_0.34,AnimMontage_5,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-58.5,-36.4,89.0,,
+boss,6.38,hit,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,True,-58.5,-36.4,88.0,,
+boss,6.74,touch,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,False,-70.7,-76.0,88.0,,
+boss,7.88,free,-,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,88.0,,
+boss,8.61,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,88.0,,
+boss,9.17,air_0.55,AnimMontage_5,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-70.9,-69.2,88.0,,
+boss,9.17,hit,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,True,-70.9,-69.2,87.0,,
+boss,9.46,touch,AnimMontage_12,AnimMontage_14,<MordenActionState.HIT_REACT: 4>,False,-75.6,-76.0,87.0,,
+boss,10.67,free,-,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,11.4,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,11.81,air_stop,AnimMontage_5,AnimMontage_14,<MordenActionState.IDLE: 0>,True,-63.1,-47.9,87.0,,
+boss,12.11,touch,AnimMontage_6,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-64.1,-58.6,87.0,,
+boss,12.11,free,AnimMontage_6,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-64.1,-58.6,87.0,,
+boss,12.84,ground,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,13.0,Attack,AnimMontage_8,AnimMontage_14,<MordenActionState.ATTACKING: 1>,False,-75.9,-76.0,87.0,,
+boss,14.04,return,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,14.2,Roll,AnimMontage_7,AnimMontage_14,<MordenActionState.ROLLING: 2>,False,-69.4,-51.8,87.0,,
+boss,14.74,return,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-75.8,87.0,,
+boss,14.89,Parry,AnimMontage_9,AnimMontage_14,<MordenActionState.PARRYING: 3>,False,-76.0,-76.0,87.0,,
+boss,15.75,return,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,16.61,slam,AnimMontage_0,AnimMontage_16,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,16.75,parried,AnimMontage_10,AnimMontage_17,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,17.24,thrust,AnimMontage_11,AnimMontage_17,<MordenActionState.ATTACKING: 1>,False,-76.0,-76.0,87.0,,
+boss,17.47,boss_hit,AnimMontage_11,AnimMontage_18,<MordenActionState.ATTACKING: 1>,False,-70.7,-70.8,87.0,,
+boss,20.91,<MordenDashState.TELEGRAPH: 1>,AnimMontage_0,AnimMontage_20,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,23.66,<MordenDashState.WAITING: 2>,AnimMontage_0,AnimMontage_20,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,23.81,<MordenDashState.DASHING: 3>,AnimMontage_0,AnimMontage_21,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,24.21,<MordenDashState.DASHING: 3>,AnimMontage_0,AnimMontage_22,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,87.0,,
+boss,24.72,<MordenDashState.DASHING: 3>,AnimMontage_12,AnimMontage_22,<MordenActionState.HIT_REACT: 4>,False,-76.0,-76.0,57.0,,
+boss,25.09,<MordenDashState.RECOVERY: 4>,AnimMontage_12,AnimMontage_23,<MordenActionState.HIT_REACT: 4>,False,-69.8,-76.0,57.0,,
+boss,26.12,<MordenDashState.RECOVERY: 4>,-,AnimMontage_23,<MordenActionState.HIT_REACT: 4>,False,-75.9,-76.0,57.0,,
+boss,26.19,<MordenDashState.RECOVERY: 4>,-,-,<MordenActionState.HIT_REACT: 4>,False,-76.0,-76.0,57.0,,
+boss,26.22,<MordenDashState.RECOVERY: 4>,AnimMontage_0,-,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,57.0,,
+boss,26.29,after_dash,AnimMontage_0,AnimMontage_14,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,57.0,,
+boss,26.6,boss_death,AnimMontage_0,AnimMontage_19,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,57.0,,
+boss,31.1,boss_hold,AnimMontage_0,AnimMontage_19,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,57.0,,
+boss,31.1,PASS,AnimMontage_0,AnimMontage_19,<MordenActionState.IDLE: 0>,False,-76.0,-76.0,57.0,,
