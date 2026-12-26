@@ -26,6 +26,24 @@ def run(case):
  sub,=[a for a in u.ObjectIterator(u.EnhancedInputLocalPlayerSubsystem) if a.get_outer().get_name().startswith('LocalPlayer_')]
  def press(key):
   sub.inject_input_vector_for_action(u.load_asset('/Game/ProjectMorden/Input/Actions/IA_'+key),V(1,0,0),[],[])
+ if case=='basic':
+  p.set_actor_location_and_rotation(V(500,0,99),u.Rotator(),False,True)
+  p.character_movement.stop_movement_immediately()
+  m.set_current_phase(P.COMBAT)
+  yield from wait(.15)
+  origin=p.get_actor_location()
+  press('Attack')
+  yield from until(lambda:p.get_current_action_state()==u.MordenActionState.ATTACKING,1)
+  peak=0
+  deadline=g.get_time_seconds(w)+3
+  while p.get_current_action_state()==u.MordenActionState.ATTACKING:
+   delta=p.get_actor_location()-origin
+   peak=max(peak,(delta.x**2+delta.y**2)**.5)
+   assert g.get_time_seconds(w)<deadline
+   yield
+  u.log('RIPOSTE basic peak cm '+str(peak))
+  assert peak<1 and p.get_current_action_state()==u.MordenActionState.IDLE
+  return
  p.set_actor_location_and_rotation(V(1631,0,99),u.Rotator(),False,True)
  p.character_movement.stop_movement_immediately()
  m.set_current_phase(P.COMBAT if case=='normal' else P.FIRST_PARRY)
@@ -54,7 +72,7 @@ def run(case):
 def runner():
  try:
   yield from wait(1)
-  for case in ('first','normal','repeat','no_input'):
+  for case in ('basic','first','normal','repeat','no_input'):
    yield from run(case)
    le.editor_request_end_play()
    yield from wait(1)

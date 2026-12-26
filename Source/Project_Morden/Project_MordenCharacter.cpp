@@ -691,8 +691,11 @@ void AProject_MordenCharacter::StartAttack()
 
 	AnimInstance->Montage_SetEndDelegate(EndDelegate, ActiveAttackMontage);
 
-	//[공격 전진 시작] 몽타주 재생에 성공하면 시작 방향으로 전진한다.
-	StartAttackMovement();
+	//[공격 전진 시작] 일반 평타는 제자리에서 공격하고 강화 찌르기만 전진한다.
+	if (bIsCurrentAttackEmpowered)
+	{
+		StartAttackMovement();
+	}
 }
 
 void AProject_MordenCharacter::StartParry()

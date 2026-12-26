@@ -147,7 +147,7 @@ protected:
 	//[공격 종료] 몽타주가 정상 종료되거나 중단되면 공격 상태 종료를 요청한다.
 	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
-	//[공격 전진] 이번 공격의 전진 이동을 적용한다.
+	//[공격 전진] 강화 찌르기에만 전진 이동을 적용한다.
 	void StartAttackMovement();
 
 	//[공격 전진 정리] 남은 공격 전진 이동 효과를 제거한다.
@@ -403,7 +403,7 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Animation")
 	UAnimMontage* EmpoweredThrustMontage = nullptr;
 
-	//[공격 전진 거리] 일반 평타와 강화 찌르기의 목표 전진 거리(cm).
+	//[공격 전진 거리] 강화 찌르기의 목표 전진 거리(cm).
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|AttackMovement", meta=(ClampMin="0.0", UIMin="0.0"))
 	float AttackMovementDistance = 70.f;
 
