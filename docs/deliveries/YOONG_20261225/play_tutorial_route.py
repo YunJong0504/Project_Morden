@@ -1,0 +1,199 @@
+"""PIE input-only tutorial route. Exits editor."""
+import unreal as u, time, traceback
+ed=u.get_editor_subsystem(u.UnrealEditorSubsystem)
+le=u.get_editor_subsystem(u.LevelEditorSubsystem)
+g=u.GameplayStatics
+V=u.Vector
+P=u.MordenGamePhase
+def wait(s):
+ end=time.monotonic()+s
+ while time.monotonic()<end: yield
+def until(test,limit=8):
+ end=time.monotonic()+limit
+ while not test():
+  assert time.monotonic()<end, 'timeout'
+  yield
+def run():
+ le.editor_request_begin_play()
+ yield from until(lambda:ed.get_game_world() and g.get_player_character(ed.get_game_world(),0))
+ yield from wait(.5)
+ w=ed.get_game_world()
+ p=g.get_player_character(w,0)
+ b=g.get_actor_of_class(w,u.MordenBossCharacter)
+ m=g.get_game_mode(w)
+ assert m.get_current_phase()==P.START_SCREEN and m.get_editor_property('StartScreenWidget').is_in_viewport()
+ m.get_editor_property('StartScreenWidget').get_editor_property('StartButton').on_clicked.broadcast()
+ yield from wait(.5)
+ sub,=[a for a in u.ObjectIterator(u.EnhancedInputLocalPlayerSubsystem) if a.get_outer().get_name().startswith('LocalPlayer_')]
+ def press(key):
+  sub.inject_input_vector_for_action(u.load_asset('/Game/ProjectMorden/Input/Actions/IA_'+key),V(1,0,0),[],[])
+ import math
+ L=u.MordenLesson
+ S=u.MordenActionState
+ pc=g.get_player_controller(w,0)
+ pos=p.get_actor_location
+ state=p.get_current_action_state
+ lesson=lambda:m.get_editor_property('CurrentLesson')
+ phase=m.get_current_phase
+ hp=lambda:p.get_editor_property('CurrentHealth')
+ clock=lambda:g.get_time_seconds(w)
+ def log(*args):u.log('ROUTE '+str((round(clock(),2),tuple(round(i) for i in pos().to_tuple()),*args)))
+ def ui(index):
+  guides=[v for v in u.ObjectIterator(u.UserWidget) if v.get_name().startswith('WBP_KeyGuide_C_') and v.is_in_viewport() and v.is_visible()]
+  if index<0:
+   assert not guides
+   return
+  guide,=guides
+  switch,=[c for c in u.ObjectIterator(u.WidgetSwitcher) if guide.get_path_name() in c.get_path_name() and c.get_name()=='Switcher']
+  assert switch.get_active_widget_index()==index
+ def check(stage,index):
+  log('stage',lesson(),index,hp())
+  assert phase()==P.TUTORIAL and lesson()==stage and hp()==90
+  ui(index)
+ def steer(dx,dy):
+  rel=math.atan2(dy,dx)-math.radians(pc.get_control_rotation().yaw)
+  sub.inject_input_vector_for_action(move,V(math.sin(rel),math.cos(rel),0),[],[])
+ move=u.load_asset('/Game/ProjectMorden/Input/Actions/IA_Move')
+ hurt=[]
+ def walk(x,y,r=45,low=False):
+  deadline=clock()+math.hypot(x-pos().x,y-pos().y)/(120 if low else 250)+2
+  while math.hypot(x-pos().x,y-pos().y)>r:
+   if clock()>deadline:
+    log('blocked',x,y,state(),lesson(),p.get_actor_rotation().yaw)
+    raise AssertionError('route')
+   if state()==S.HIT_REACT and not hurt:log('rock_hit',hp());hurt.append(clock())
+   if low:press('Crouch')
+   steer(x-pos().x,y-pos().y)
+   yield
+  log('waypoint',x,y)
+ log('start',pc.get_control_rotation().yaw)
+ check(L.MOVE,0)
+ yield from walk(-10019,-5310)
+ yield from walk(-10180,-4470)
+ check(L.JUMP,1)
+ for x,y in [(-10360,-3860),(-10100,-2280),(-9650,-1550),(-9070,-1090),(-8350,-970),(-7840,-1010),(-7300,-1225)]:
+  yield from walk(x,y)
+ skip='-TutorialSkip' in u.SystemLibrary.get_command_line()
+ if skip:
+  deadline=clock()+2
+  while pos().x<-7000 and clock()<deadline:
+   steer(-6800-pos().x,-1720-pos().y)
+   yield
+  log('walk_only',lesson(),pos().x<-7000)
+ if not skip or pos().x<-7000:
+  press('Jump')
+  yield from walk(-7220,-1285,24) if not skip else wait(.2)
+  log('jump',p.character_movement.is_falling())
+  assert p.character_movement.is_falling()
+ yield from walk(-6780,-1760)
+ check(L.CROUCH,2)
+ for point in [(-6540,-2250),(-6380,-2900),(-6265,-4010)]:
+  yield from walk(*point)
+ if skip:
+  deadline=clock()+2.1
+  while clock()<deadline and pos().y>-4610:
+   steer(.21,-.978)
+   yield
+  log('standing',lesson())
+  check(L.CROUCH,2)
+ yield from walk(-6185,-4580,25,True)
+ assert p.get_editor_property('bIsCrouched')
+ yield from walk(-6070,-4870)
+ check(L.ROLL,3)
+ for point in [(-5690,-5340),(-5310,-5300),(-4950,-4830)]:
+  yield from walk(*point)
+ cls=u.load_asset('/Game/YOONG/Tutorial/Boulder_v01/BP_Tut_FallingBoulder').generated_class()
+ rocks=lambda:len(g.get_all_actors_of_class(w,cls))
+ log('rocks',rocks())
+ assert rocks()==3
+ yield from walk(-4930,-4300)
+ if not skip:
+  press('Roll')
+  yield from until(lambda:state()==S.ROLLING,1)
+  yield from until(lambda:state()==S.IDLE,1)
+  log('rolled',rocks(),hp())
+ yield from walk(-4700,-3510)
+ yield from walk(-4800,-2860)
+ yield from walk(-4710,-2410)
+ check(L.ATTACK,4)
+ if skip:
+  log('no_roll_pass',rocks(),len(hurt))
+  return
+ yield from walk(-4650,-1400)
+ yield from walk(-4480,-410)
+ yield from walk(-4080,0)
+ yield from walk(-3450,0,22)
+ yield from wait(.3)
+ press('Attack')
+ yield from until(lambda:state()==S.ATTACKING,1)
+ pts=[c for c in p.get_components_by_class(u.SceneComponent) if 'Trace' in c.get_name()]
+ far=[]
+ started=clock()
+ while state()==S.ATTACKING:
+  assert clock()-started<3
+  anim=p.mesh.get_anim_instance()
+  if .47<=anim.montage_get_position(anim.get_current_active_montage())<=.52:
+   far.extend(c.get_world_location().x for c in pts)
+  yield
+ vine,=g.get_all_actors_of_class(w,u.MordenTutorialVine)
+ center,ext=vine.get_actor_bounds(True)
+ log('far_swing',max(far),center.x-ext.x)
+ assert max(far)+5<center.x-ext.x
+ check(L.ATTACK,4)
+ yield from walk(-3390,0,16)
+ yield from wait(.3)
+ log('vine',rocks(),p.get_actor_rotation().yaw)
+ assert rocks()==0
+ for i in range(2):
+  press('Attack')
+  yield from until(lambda:state()==S.ATTACKING,1)
+  samples=[]
+  pts=[c for c in p.get_components_by_class(u.SceneComponent) if 'Trace' in c.get_name()]
+  anim=p.mesh.get_anim_instance()
+  started=clock()
+  while state()==S.ATTACKING:
+   assert clock()-started<3
+   t=anim.montage_get_position(anim.get_current_active_montage())
+   if .47<=t<=.52:samples.extend(c.get_world_location().x for c in pts)
+   yield
+  log('blade_x',max(samples))
+  yield from wait(.15)
+  log('swing',i+1,lesson())
+  if not i:
+   check(L.ATTACK,4)
+   assert vine in g.get_all_actors_of_class(w,u.MordenTutorialVine)
+ check(L.GATE,-1)
+ assert m.get_editor_property('TutorialGuide').is_visible()
+ yield from until(lambda:not g.get_all_actors_of_class(w,u.MordenTutorialVine),2)
+ deadline=clock()+3
+ while phase()==P.TUTORIAL:
+  assert clock()<deadline
+  steer(1,0)
+  yield
+ log('intro',phase())
+ assert phase()==P.BOSS_INTRO and abs(pos().x-1631)<10
+ yield from until(lambda:phase()==P.FIRST_PARRY)
+ yield from wait(.22)
+ log('first_parry',phase(),g.get_global_time_dilation(w))
+ ui(5)
+ assert abs(g.get_global_time_dilation(w)-.4)<.01
+ anim=b.mesh.get_anim_instance()
+ yield from until(lambda:b.get_editor_property('bIsAttacking') and anim.montage_get_position(anim.get_current_active_montage())>.85)
+ press('Parry')
+ yield from until(lambda:phase()==P.COMBAT,2)
+ assert hp()==90 and p.get_editor_property('bHasEmpoweredThrustOpportunity')
+ press('Attack')
+ yield from until(lambda:b.get_editor_property('CurrentHealth')==270,2)
+ assert abs(g.get_global_time_dilation(w)-1)<.01
+ ui(-1)
+ log('PASS',hp(),b.get_editor_property('CurrentHealth'))
+def runner():
+ try:yield from run()
+ except Exception:u.log_error('ROUTE '+traceback.format_exc())
+ le.editor_request_end_play()
+ yield from wait(1)
+ u.unregister_slate_post_tick_callback(handle)
+ u.SystemLibrary.quit_editor()
+it=runner()
+def tick(dt):next(it,None)
+handle=u.register_slate_post_tick_callback(tick)
