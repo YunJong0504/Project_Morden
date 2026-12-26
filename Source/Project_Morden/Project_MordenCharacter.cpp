@@ -1402,7 +1402,11 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 	//[플레이어 사망] 체력이 소진되면 피해 이벤트를 알리기 전에 사망 상태로 전환한다.
 	if (CurrentHealth <= 0.f)
 	{
+		//[사망 시 강화 기회 정리] 보스의 패링 반응 종료를 기다리지 않고 기회와 대상 참조를 해제한다.
+		bHasEmpoweredThrustOpportunity = false;
+		EmpoweredThrustTarget.Reset();
 		SetActionState(EMordenActionState::Dead);
+		check(!bHasEmpoweredThrustOpportunity && !EmpoweredThrustTarget.IsValid() && !CurrentEmpoweredAttackTarget.IsValid());
 
 		//[사망 행동 정리] 예약된 행동 종료와 이전 타격 기록을 제거한다.
 		GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);

@@ -1,8 +1,8 @@
 case,empowered_flag_after_death_s,retry_count,retry_rate,player_hp,boss_hp,action,phase,rate,ai_attacking
-three_hits,,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
+three_hits,0,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
 miss,,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
-hitstop,2.671,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
-thrust,,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
-dash,,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
-cooldown,,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
-sword,,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
+hitstop,0,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
+thrust,0,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
+dash,0,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
+cooldown,0,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes
+sword,0,1,1.0,90.0,300.0,Idle,FirstParry,0.4,yes

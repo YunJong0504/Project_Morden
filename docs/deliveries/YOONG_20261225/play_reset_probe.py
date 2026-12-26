@@ -43,20 +43,16 @@ def restart(label,dead=True):
  if dead:
   log('death',label,hp(),state(),rate(),flags(),dash())
   assert hp()==0 and state()==S.DEAD and abs(rate()-1)<.01
+  # No tick or second damage call may clear the opportunity for us.
+  assert not flags()
   assert hit(30)==0
-  assert not [k for k in flags() if k!='bHasEmpoweredThrustOpportunity']
-  if buff():
-   start=g.get_time_seconds(w)
-   while buff() and phase()!=P.RETRY_SCREEN:
-    assert g.get_time_seconds(w)-start<6
-    yield
-   log('residual',label,g.get_time_seconds(w)-start,buff(),phase())
   press('Attack')
   yield from wait(.25)
-  assert state()==S.DEAD and hp()==0
+  assert state()==S.DEAD and hp()==0 and not flags()
  yield from until(lambda:phase()==P.RETRY_SCREEN and retry(),12)
  yield from wait(.15)
  log('panel',label,len(retry()),rate(),hp(),pc.get_editor_property('show_mouse_cursor'),flags(),dash())
+ assert not flags()
  assert len(retry())==1 and pc.get_editor_property('show_mouse_cursor') and abs(rate()-1)<.01
  assert not m.get_editor_property('GameHUDWidget')
  retry()[0].get_editor_property('RetryButton').on_clicked.broadcast()
