@@ -1,0 +1,13 @@
+FileVersion:2
+Type:Static
+Guid:7c7c4d8f-6277-4b50-a3da-49f09bd9aefd
+ParentGuid:00000000-0000-0000-0000-000000000000
+
+/Game/ProjectMorden/UI/Presentation/Widgets/WBP_BossName.WBP_BossName
+/Game/ProjectMorden/UI/Presentation/Widgets/WBP_Credits.WBP_Credits
+/Game/ProjectMorden/UI/Presentation/Widgets/WBP_Death.WBP_Death
+/Game/ProjectMorden/UI/Presentation/Widgets/WBP_KeyGuide.WBP_KeyGuide
+/Game/ProjectMorden/UI/Presentation/Widgets/WBP_Loading.WBP_Loading
+/Game/ProjectMorden/UI/Presentation/Widgets/WBP_PlayerHealth.WBP_PlayerHealth
+/Game/ProjectMorden/UI/Presentation/Widgets/WBP_Title.WBP_Title
+/Game/ProjectMorden/UI/Presentation/Widgets/WBP_Victory.WBP_Victory

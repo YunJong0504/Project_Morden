@@ -66,18 +66,15 @@ void UMordenMotion::DestroyAnimInstanceProxy(FAnimInstanceProxy* Proxy) { delete
 
 UMordenMotion* UMordenMotion::Apply(ACharacter* Owner, bool bBoss)
 {
-    if (!Owner->GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main_20261225")))
+    if (!Owner->GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main")))
     {
         return nullptr;
     }
 
-    const FString Root = TEXT("/Game/ProjectMorden/YOONG/");
-    auto* Body = Asset<USkeletalMesh>(Root + TEXT("_Test/Final_20261225/") +
-        (bBoss ? TEXT("SK_Morden_v5_withMetal_r2") : TEXT("SK_Park_v06")));
-    auto* Sword = Asset<UStaticMesh>(Root + (bBoss ? TEXT("_Test/Wave_20261222/KingSword_v32/SM_KingSword_v32")
-        : TEXT("_Test/Park_S187/Sword_v13/SM_PlayerGreatsword_c6_v13")));
-    auto* Rig = LoadClass<ACharacter>(nullptr, bBoss ? TEXT("/Game/ProjectMorden/YOONG/Characters/Boss/BP_Morden_M1a.BP_Morden_M1a_C")
-        : TEXT("/Game/ProjectMorden/YOONG/Characters/Player/BP_Player_M1a.BP_Player_M1a_C"));
+    auto* Body = Asset<USkeletalMesh>(bBoss ? TEXT("/Game/ProjectMorden/Characters/Boss/Meshes/SK_Morden") : TEXT("/Game/ProjectMorden/Characters/Player/Meshes/SK_Player"));
+    auto* Sword = Asset<UStaticMesh>(bBoss ? TEXT("/Game/ProjectMorden/Weapons/Boss/SM_MordenSword") : TEXT("/Game/ProjectMorden/Weapons/Player/SM_PlayerSword"));
+    auto* Rig = LoadClass<ACharacter>(nullptr, bBoss ? TEXT("/Game/ProjectMorden/Characters/Boss/BP_MordenRig.BP_MordenRig_C")
+        : TEXT("/Game/ProjectMorden/Characters/Player/BP_PlayerRig.BP_PlayerRig_C"));
     if (!ensure(Body && Sword && Rig && (Body->FindSocket(TEXT("weapon_r")) || Body->GetRefSkeleton().FindBoneIndex(TEXT("weapon_r")) != INDEX_NONE)))
     {
         return nullptr;
@@ -87,10 +84,6 @@ UMordenMotion* UMordenMotion::Apply(ACharacter* Owner, bool bBoss)
     auto Add = [&](FName Key, const TCHAR* Name, bool Loop = false, bool Hold = false)
     {
         FString Path(Name);
-        if (!Path.StartsWith(TEXT("/Game/")))
-        {
-            Path = Root + TEXT("_Test/S172_20261224/") + Path;
-        }
         auto* Sequence = Asset<UAnimSequence>(Path);
         if (!ensure(Sequence && Sequence->GetSkeleton() == Body->GetSkeleton())) { return false; }
         auto* Montage = UAnimMontage::CreateSlotAnimationAsDynamicMontage(Sequence, Slot,
@@ -101,31 +94,31 @@ UMordenMotion* UMordenMotion::Apply(ACharacter* Owner, bool bBoss)
         return true;
     };
     const bool Ready = bBoss ?
-        Add(TEXT("Idle"), TEXT("/Game/ProjectMorden/YOONG/_Test/Wave_20261222/Morden/A_Boss_Idle_Combat_v18_s58_s91"), true)
-        && Add(TEXT("Move"), TEXT("A_Boss_Walk_Fwd_s94_v8_s109_v6_s136_v2_s91"), true)
-        && Add(TEXT("Attack"), TEXT("A_Boss_Slam_s59v8b_s116_v1_s91"))
-        && Add(TEXT("Parry"), TEXT("A_Boss_Parried_v36_s86v2_s105_v1_s91"))
-        && Add(TEXT("Hit"), TEXT("A_Boss_Hit_Thrust_v17_s87v3_s105_v1_s91"))
-        && Add(TEXT("Death"), TEXT("A_Boss_Death_s61v31b_s139_v17_s91"), false, true)
-        && Add(TEXT("Tell"), TEXT("A_Boss_Dash_Tell_s47v8b_s41b_s98_v8_s91"), false, true)
-        && Add(TEXT("Run"), TEXT("A_Boss_Dash_Run_S155_v6"), true)
+        Add(TEXT("Idle"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Idle"), true)
+        && Add(TEXT("Move"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Move"), true)
+        && Add(TEXT("Attack"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Attack"))
+        && Add(TEXT("Parry"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Parry"))
+        && Add(TEXT("Hit"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Hit"))
+        && Add(TEXT("Death"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Death"), false, true)
+        && Add(TEXT("Tell"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Tell"), false, true)
+        && Add(TEXT("Run"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Run"), true)
         //[돌진 일격] 회수 시작까지 검을 바닥에 둬서 대기 자세가 중간에 섞이지 않게 한다.
-        && Add(TEXT("Strike"), TEXT("A_Boss_Dash_Strike_S155_v24"), false, true)
-        && Add(TEXT("Recover"), TEXT("A_Boss_Dash_Recover_S155_v10"))
-        : Add(TEXT("Idle"), TEXT("/Game/ProjectMorden/YOONG/_Test/Wave_20261222/Park/A_P01_Idle_rtg08_bl05_ft_wr01"), true)
-        && Add(TEXT("Move"), TEXT("A_P02_Move38_s89_v2"), true)
-        && Add(TEXT("Crouch"), TEXT("/Game/ProjectMorden/YOONG/_Test/Wave_20261222/Park/A_P04_CrouchIdle_s78_v2"), true)
-        && Add(TEXT("LowMove"), TEXT("A_P05_CrouchWalk_s78_v2b"), true)
-        && Add(TEXT("Jump"), TEXT("A_P08_JumpStart_s72_v2_s103_v2"))
-        && Add(TEXT("Air"), TEXT("A_P09_JumpAir_s72_v2_s103_v2"), false, true)
-        && Add(TEXT("Land"), TEXT("A_P10_JumpLand_s72_v2_s103_v2"))
-        && Add(TEXT("Roll"), TEXT("/Game/ProjectMorden/Animations/December/A_P11_Roll_225_ai3d_s43_v03_s103_v2_fin"))
-        && Add(TEXT("Attack"), TEXT("A_P12_Attack1_ai3d_s54_v29b_s101_v2"))
-        && Add(TEXT("Parry"), TEXT("A_P15_Parry_v42_s50_a15_s106_v2"))
-        && Add(TEXT("Recoil"), TEXT("/Game/ProjectMorden/Animations/December/A_Park_ParryRecoil_S155_tail11"))
-        && Add(TEXT("Thrust"), TEXT("/Game/ProjectMorden/Animations/December/A_P17_Thrust_s39_a10f_fin_s101_v2"))
-        && Add(TEXT("Hit"), TEXT("/Game/ProjectMorden/Animations/December/A_P19_HitFront_ai3d_rc02_ft_s49x_s112_v1"))
-        && Add(TEXT("Death"), TEXT("/Game/ProjectMorden/Animations/December/A_P21_Death_v66_s60"), false, true);
+        && Add(TEXT("Strike"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Strike"), false, true)
+        && Add(TEXT("Recover"), TEXT("/Game/ProjectMorden/Animations/Boss/A_Boss_Recover"))
+        : Add(TEXT("Idle"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Idle"), true)
+        && Add(TEXT("Move"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Move"), true)
+        && Add(TEXT("Crouch"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Crouch"), true)
+        && Add(TEXT("LowMove"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_LowMove"), true)
+        && Add(TEXT("Jump"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Jump"))
+        && Add(TEXT("Air"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Air"), false, true)
+        && Add(TEXT("Land"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Land"))
+        && Add(TEXT("Roll"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Roll"))
+        && Add(TEXT("Attack"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Attack"))
+        && Add(TEXT("Parry"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Parry"))
+        && Add(TEXT("Recoil"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Recoil"))
+        && Add(TEXT("Thrust"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Thrust"))
+        && Add(TEXT("Hit"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Hit"))
+        && Add(TEXT("Death"), TEXT("/Game/ProjectMorden/Animations/Player/A_Player_Death"), false, true);
     if (!Ready) { return nullptr; }
 
     //[메시 교체] 기존 캡슐과 전투 코드를 유지하고 보스의 기존 1.5배 확대만 메시에서 상쇄한다.
@@ -182,8 +175,8 @@ UMordenMotion* UMordenMotion::Apply(ACharacter* Owner, bool bBoss)
         {
             Anim->Outfits.Add(Part->GetFName(), Cast<UChaosClothAsset>(Part->GetAsset()));
         }
-        Anim->Outfits.Add(TEXT("Cloak_Cloth_dash"), Asset<UChaosClothAsset>(Root + TEXT("_Test/Cloak_20261225/S207_r1/CA_S207_v6_dash")));
-        Anim->Outfits.Add(TEXT("Tabard_Cloth_dash"), Asset<UChaosClothAsset>(Root + TEXT("_Test/Cloak_20261225/S197/CA_S197_v2_dash")));
+        Anim->Outfits.Add(TEXT("Cloak_Cloth_dash"), Asset<UChaosClothAsset>(TEXT("/Game/ProjectMorden/Characters/Boss/Cloth/S207_r1/CA_S207_v6_dash")));
+        Anim->Outfits.Add(TEXT("Tabard_Cloth_dash"), Asset<UChaosClothAsset>(TEXT("/Game/ProjectMorden/Characters/Boss/Cloth/S197/CA_S197_v2_dash")));
     }
     Anim->UpdateMovement(Owner);
     return Anim;

@@ -1,4 +1,4 @@
-"""PIE regression on L_Morden_Main_20261225. Exits the editor when done."""
+"""PIE regression on L_Morden_Main. Exits the editor when done."""
 import unreal as u, time, traceback
 ed=u.get_editor_subsystem(u.UnrealEditorSubsystem)
 le=u.get_editor_subsystem(u.LevelEditorSubsystem)

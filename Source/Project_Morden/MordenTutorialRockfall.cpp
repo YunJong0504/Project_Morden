@@ -48,7 +48,7 @@ void AMordenTutorialRockfall::BeginPlay()
 void AMordenTutorialRockfall::BindBoulder()
 {
 	//[돌 연결] 레벨이 달라도 수평 위치가 일치하는 원본 돌만 찾는다.
-	UClass* Class = LoadClass<AActor>(nullptr, TEXT("/Game/ProjectMorden/YOONG/Tutorial/Boulder_v01/BP_Tut_FallingBoulder.BP_Tut_FallingBoulder_C"));
+	UClass* Class = LoadClass<AActor>(nullptr, TEXT("/Game/ProjectMorden/Tutorial/Boulder_v01/BP_Tut_FallingBoulder.BP_Tut_FallingBoulder_C"));
 	if (!Class) { return; }
 	for (TActorIterator<AActor> It(GetWorld(), Class); It; ++It)
 	{
@@ -130,7 +130,7 @@ void AMordenTutorialRockfall::OnTriggerBeginOverlap(UPrimitiveComponent* Overlap
 	//[낙석 예고 표시] 착지 판정 범위를 예고 시간 동안 노란색으로 표시한다.
 	if (ActorHasTag(TEXT("MordenBoulder")))
 	{
-		auto* FX = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ProjectMorden/YOONG/VFX/Env/Rockfall/NS_Env_Rockfall_Warn_v06.NS_Env_Rockfall_Warn_v06"));
+		auto* FX = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ProjectMorden/VFX/Env/Rockfall/NS_Env_Rockfall_Warn_v06.NS_Env_Rockfall_Warn_v06"));
 		if (FX) { WarningFX = UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, FX, ImpactPoint); }
 		if (WarningSound.IsValid()) { WarningSound->Play(); }
 		if (Boulder.IsValid())
@@ -154,7 +154,7 @@ void AMordenTutorialRockfall::HandleRockfallImpact()
 	//[낙석 착지 표시] 실제로 검사하는 범위를 빨간색으로 표시한다.
 	if (ActorHasTag(TEXT("MordenBoulder")))
 	{
-		auto* FX = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ProjectMorden/YOONG/VFX/Env/Rockfall/NS_Env_Rockfall_Impact_v07.NS_Env_Rockfall_Impact_v07"));
+		auto* FX = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ProjectMorden/VFX/Env/Rockfall/NS_Env_Rockfall_Impact_v07.NS_Env_Rockfall_Impact_v07"));
 		if (FX) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, FX, ImpactPoint); }
 		if (ImpactSound.IsValid()) { ImpactSound->Play(); }
 		if (Boulder.IsValid())

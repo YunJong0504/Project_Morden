@@ -68,7 +68,7 @@ TSharedRef<SWidget> UMordenStartScreen::RebuildWidget()
 		StartButton->AddChild(ButtonText);
 
 		//[타이틀 연결] 새 화면을 불러오지 못하면 기존 시작 버튼을 사용한다.
-		if (GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main_20261225")))
+		if (GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main")))
 		{
 			TitleArt = UMordenPresentation::Create(GetOwningPlayer(), TEXT("Title"));
 			if (TitleArt)

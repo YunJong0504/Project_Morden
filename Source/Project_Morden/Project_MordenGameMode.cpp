@@ -25,7 +25,7 @@ void AProject_MordenGameMode::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main_20261225")))
+	if (GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main")))
 	{
 		Presentation = NewObject<UMordenPresentation>(this);
 		Presentation->Start(UGameplayStatics::GetPlayerController(this, 0));

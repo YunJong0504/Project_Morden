@@ -1,0 +1,11 @@
+FileVersion:2
+Type:Static
+Guid:79b36993-0abc-4e30-b0f4-497b1b8d59a5
+ParentGuid:00000000-0000-0000-0000-000000000000
+
+/Game/ProjectMorden/Maps/L_Arena_Art.L_Arena_Art
+/Game/ProjectMorden/Maps/L_Arena_Blockout.L_Arena_Blockout
+/Game/ProjectMorden/Maps/L_Arena_Props.L_Arena_Props
+/Game/ProjectMorden/Maps/L_Arena_Sky.L_Arena_Sky
+/Game/ProjectMorden/Maps/L_Tutorial_Sky.L_Tutorial_Sky
+/Game/ProjectMorden/Maps/L_Tutorial.L_Tutorial

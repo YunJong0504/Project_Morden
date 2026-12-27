@@ -352,7 +352,7 @@ void AMordenBossCharacter::UpdateAttackTrace()
             if (auto* Motion = Cast<UMordenMotion>(Player->GetMesh()->GetAnimInstance()))
             {
                 Motion->Play(TEXT("Recoil"));
-                auto* Spark = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ProjectMorden/YOONG/VFX/Combat/Player/NS_Player_ParrySpark_v03.NS_Player_ParrySpark_v03"));
+                auto* Spark = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ProjectMorden/VFX/Combat/Player/NS_Player_ParrySpark_v03.NS_Player_ParrySpark_v03"));
                 if (Spark) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, Spark, Hit.ImpactPoint); }
             }
             ReactToParry(Player);
@@ -362,7 +362,7 @@ void AMordenBossCharacter::UpdateAttackTrace()
         if (UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass()) > 0.f
             && Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
         {
-            auto* Sound = LoadObject<USoundBase>(nullptr, TEXT("/Game/ProjectMorden/YOONG/Audio/Temp/SW_E9_ParkHit_S260.SW_E9_ParkHit_S260"));
+            auto* Sound = LoadObject<USoundBase>(nullptr, TEXT("/Game/ProjectMorden/Audio/Temp/SW_E9_ParkHit_S260.SW_E9_ParkHit_S260"));
             if (Sound) { UGameplayStatics::PlaySoundAtLocation(this, Sound, Hit.ImpactPoint); }
         }
     }

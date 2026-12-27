@@ -20,8 +20,8 @@ def run():
  m=g.get_game_mode(w)
  for a in [p,b]:
   log(a.get_name(),a.mesh.skeletal_mesh_asset.get_name(),a.mesh.get_anim_instance(),a.get_actor_location().to_tuple(),[(c.get_name(),str(c.get_attach_socket_name())) for c in a.get_components_by_class(u.SceneComponent) if 'Sword' in c.get_name() or 'Cloth' in c.get_name()])
- assert p.mesh.skeletal_mesh_asset.get_name()=='SK_Park_v06'
- assert b.mesh.skeletal_mesh_asset.get_name()=='SK_Morden_v5_withMetal_r2'
+ assert p.mesh.skeletal_mesh_asset.get_name()=='SK_Player'
+ assert b.mesh.skeletal_mesh_asset.get_name()=='SK_Morden'
  assert m.get_current_phase()==u.MordenGamePhase.START_SCREEN
  screen=m.get_editor_property('StartScreenWidget')
  log('title',[a.get_name() for a in u.ObjectIterator(u.UserWidget) if 'WBP_Title_C_' in a.get_name()])

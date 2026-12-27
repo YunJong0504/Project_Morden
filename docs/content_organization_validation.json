@@ -1,0 +1,18 @@
+{
+  "packages": 2120,
+  "outside": [],
+  "missing": [],
+  "failed": [],
+  "maps": [
+    "/Game/ProjectMorden/Maps/L_Arena_Art",
+    "/Game/ProjectMorden/Maps/L_Arena_Blockout",
+    "/Game/ProjectMorden/Maps/L_Arena_Props",
+    "/Game/ProjectMorden/Maps/L_Arena_Sky",
+    "/Game/ProjectMorden/Maps/L_Morden_Gameplay",
+    "/Game/ProjectMorden/Maps/L_Morden_Main",
+    "/Game/ProjectMorden/Maps/L_Tutorial",
+    "/Game/ProjectMorden/Maps/L_Tutorial_Sky"
+  ],
+  "loaded": 2112,
+  "blueprints": 30
+}
