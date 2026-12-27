@@ -7,7 +7,7 @@
 
 UUserWidget* UMordenPresentation::Create(APlayerController* PC, const FString& Name)
 {
-    const FString Path = TEXT("/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_") + Name + TEXT(".WBP_") + Name + TEXT("_C");
+    const FString Path = TEXT("/Game/ProjectMorden/YOONG/_Test/UI_20261225_v13/Widgets/WBP_") + Name + TEXT(".WBP_") + Name + TEXT("_C");
     UClass* Class = LoadClass<UUserWidget>(nullptr, *Path);
     return PC && Class ? CreateWidget<UUserWidget>(PC, Class) : nullptr;
 }

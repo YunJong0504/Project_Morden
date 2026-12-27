@@ -2,7 +2,6 @@
 
 #include "Project_MordenCharacter.h"
 #include "MordenMotion.h"
-#include "Engine/Engine.h"
 #include "Engine/LocalPlayer.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -253,15 +252,6 @@ void AProject_MordenCharacter::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();
-}
-
-void AProject_MordenCharacter::ShowLearningMessage()
-{
-	//[C++ 연동 실습] 엔진이 유효할 때 확인 문구를 5초간 표시한다.
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Green, TEXT("C++ to Blueprint : OK"));
-	}
 }
 
 void AProject_MordenCharacter::BeginPlay()
@@ -566,14 +556,8 @@ void AProject_MordenCharacter::StartRoll()
 		}
 	}
 
-	//[임시 구르기 종료] 설정한 시간이 지나면 구르기 상태를 끝낸다.
-	ScheduleActionTestEnd(EMordenActionState::Rolling, FMath::Max(RollDuration, 0.01f));
-
-	//[구르기 입력 확인] 실제 구르기 구현 전에 입력 연결을 확인한다.
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Yellow, TEXT("Roll Input : OK"));
-	}
+	//[구르기 종료] 설정한 시간이 지나면 구르기 상태를 끝낸다.
+	ScheduleActionEnd(EMordenActionState::Rolling, FMath::Max(RollDuration, 0.01f));
 }
 
 void AProject_MordenCharacter::StartAttackMovement()
@@ -694,7 +678,7 @@ void AProject_MordenCharacter::StartAttack()
 	if (auto* Motion = Cast<UMordenMotion>(AnimInstance)) { Motion->ResetWindow(); }
 
 	// [공격 시작] 이전 임시 예약을 정리하고 공격 상태로 들어간다.
-	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+	GetWorldTimerManager().ClearTimer(ActionEndTimerHandle);
 
 	//[공격 기록 초기화] 새 공격을 시작할 때 이전에 맞힌 대상 기록을 비운다.
 	HitActorsThisAttack.Reset();
@@ -775,14 +759,8 @@ void AProject_MordenCharacter::StartParry()
 	//[패링 판정 예약] 지정한 시간이 지나면 성공 판정 구간만 닫는다.
 	GetWorldTimerManager().SetTimer(ParryWindowTimerHandle, this, &AProject_MordenCharacter::CloseParryWindow, FMath::Max(ParryWindowDuration, 0.01f), false);
 
-	//[임시 행동 테스트] 1초 뒤 패링 상태를 종료한다.
-	ScheduleActionTestEnd(EMordenActionState::Parrying, 1.f);
-
-	//[패링 입력 확인] 실제 패링 동작과 판정은 이후에 구현한다.
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Cyan, TEXT("Parry Input : OK"));
-	}
+	//[행동 종료] 1초 뒤 패링 상태를 종료한다.
+	ScheduleActionEnd(EMordenActionState::Parrying, 1.f);
 }
 
 void AProject_MordenCharacter::Tick(float DeltaTime)
@@ -829,12 +807,6 @@ void AProject_MordenCharacter::Tick(float DeltaTime)
 		}
 	}
 	UpdateSwordTrace();
-
-	//[개발용 측정] 활성화한 경우에만 점프 높이를 기록하고 출력한다.
-	if (bEnableJumpMeasurement)
-	{
-		UpdateJumpMeasurement();
-	}
 }
 
 void AProject_MordenCharacter::UpdateRollMovement(float DeltaTime)
@@ -934,44 +906,6 @@ void AProject_MordenCharacter::SetAutoCameraBlocked(bool bBlocked)
 
 	//[자동 카메라 재개] 차단 해재 후에도 대기 시간을 거쳐 부드럽게 재개한다.
 	TimeSinceLookInput = 0.f;
-}
-
-void AProject_MordenCharacter::UpdateJumpMeasurement()
-{
-	const float CurrentZ = GetActorLocation().Z;
-
-	if (GetCharacterMovement()->IsMovingOnGround())
-	{
-		if (bMeasuringJump)
-		{
-			//[점프 높이 측정] 착지하면 시작 위치 대비 최고 상승 높이를 출력한다.
-			const float JumpHeightCm = JumpPeakZ - JumpStartZ;
-
-			if (GEngine)
-			{
-				GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, FString::Printf(TEXT("Jump Height : %.2f cm"), JumpHeightCm));
-			}
-
-			bMeasuringJump = false;
-		}
-
-		//[점프 높이 측정] 다음 점프에 사용할 지면 높이를 갱신한다.
-		JumpStartZ = CurrentZ;
-		JumpPeakZ = CurrentZ;
-		return;
-	}
-
-	//[점프 높이 측정] 공중에서 위로 움직이기 시작하면 기록한다.
-	if (!bMeasuringJump && GetCharacterMovement()->IsFalling() && GetVelocity().Z > 0.f)
-	{
-		bMeasuringJump = true;
-	}
-
-	if (bMeasuringJump)
-	{
-		//[점프 높이 측정] 매 프레임 관측한 가장 높은 위치를 보존한다.
-		JumpPeakZ = FMath::Max(JumpPeakZ, CurrentZ);
-	}
 }
 
 void AProject_MordenCharacter::UpdateCameraFade()
@@ -1124,11 +1058,6 @@ bool AProject_MordenCharacter::TryParry()
 	CloseParryWindow();
 	GetWorldTimerManager().ClearTimer(ParryWindowTimerHandle);
 
-	//[패링 성공 확인] 보스 반응을 연결하기 전에 성공 여부를 표시한다.
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Cyan, TEXT("패링 성공"));
-	}
 
 	return true;
 }
@@ -1151,19 +1080,19 @@ void AProject_MordenCharacter::FinishAction(EMordenActionState FinishedState)
 	SetActionState(EMordenActionState::Idle);
 }
 
-void AProject_MordenCharacter::ScheduleActionTestEnd(EMordenActionState ActionState, float Duration)
+void AProject_MordenCharacter::ScheduleActionEnd(EMordenActionState ActionState, float Duration)
 {
-	//[임시 종료 예약] 이전 예약이 남아 있으면 취소한다.
-	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+	//[행동 종료 예약] 이전 예약이 남아 있으면 취소한다.
+	GetWorldTimerManager().ClearTimer(ActionEndTimerHandle);
 
-	//[임시 종료 처리] 캐릭터가 유효할 때만 기억해둔 행동의 종료를 요청한다.
+	//[행동 종료 처리] 캐릭터가 유효할 때만 기억해둔 행동의 종료를 요청한다.
 	const FTimerDelegate EndDelegate = FTimerDelegate::CreateWeakLambda(this, [this, ActionState]()
 		{
 			FinishAction(ActionState);
 		});
 
-	//[임시 종료 예약] 지정한 시간 뒤 한 번만 실행한다.
-	GetWorldTimerManager().SetTimer(ActionTestTimerHandle, EndDelegate, Duration, false);
+	//[행동 종료 예약] 지정한 시간 뒤 한 번만 실행한다.
+	GetWorldTimerManager().SetTimer(ActionEndTimerHandle, EndDelegate, Duration, false);
 }
 
 void AProject_MordenCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted)
@@ -1340,12 +1269,6 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 	{
 		EmpoweredHitBoss->ReactToEmpoweredThrust();
 	}
-
-	//[충돌 확인] 처음 맞힌 대상의 표시 이름만 출력한다.
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Yellow, UKismetSystemLibrary::GetDisplayName(HitActor));
-	}
 }
 
 void AProject_MordenCharacter::ReactToTutorialRockfall()
@@ -1377,7 +1300,7 @@ void AProject_MordenCharacter::BeginHitReaction(AActor* DamageCauser)
 	StartHitReactKnockback(DamageCauser);
 
 	//[피격 행동 정리] 이전 행동의 종료 예약과 타격 기록을 제거한다.
-	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+	GetWorldTimerManager().ClearTimer(ActionEndTimerHandle);
 	HitActorsThisAttack.Reset();
 
 	//[피격 공격 중단] 현재 재생 중인 일반·강화 공격을 멈춘다.
@@ -1443,7 +1366,7 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 		check(!bHasEmpoweredThrustOpportunity && !EmpoweredThrustTarget.IsValid() && !CurrentEmpoweredAttackTarget.IsValid());
 
 		//[사망 행동 정리] 예약된 행동 종료와 이전 타격 기록을 제거한다.
-		GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+		GetWorldTimerManager().ClearTimer(ActionEndTimerHandle);
 		HitActorsThisAttack.Reset();
 
 		//[사망 이동 정리] 저장된 이동 입력을 비우고 캐릭터 이동을 중지한다.
@@ -1487,11 +1410,6 @@ float AProject_MordenCharacter::TakeDamage(float DamageAmount, const FDamageEven
 	//[피해 알림] 부모의 기본 피해 처리와 블루프린트 이벤트를 실행한다.
 	Super::TakeDamage(AppliedDamage, DamageEvent, EventInstigator, DamageCauser);
 
-	//[체력 확인] 피해를 받은 뒤 남은 체력을 표시한다.
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Red, FString::Printf(TEXT("플레이어 체력: %.0f"), CurrentHealth));
-	}
 
 	//[피해 결과] 실제로 차감한 피해량을 반환한다.
 	return AppliedDamage;
@@ -1647,7 +1565,7 @@ void AProject_MordenCharacter::GrantEmpoweredThrustOpportunity(AMordenBossCharac
 	bHasEmpoweredThrustOpportunity = true;
 
 	//[패링 성공 후 조작] 기존 패링 종료 예약을 취소하고 반격을 시작할 수 있게 한다.
-	GetWorldTimerManager().ClearTimer(ActionTestTimerHandle);
+	GetWorldTimerManager().ClearTimer(ActionEndTimerHandle);
 	FinishAction(EMordenActionState::Parrying);
 
 	//[패링 성공 히트스톱] 반격 가능한 상태로 전환한 뒤 두 캐릭터를 잠시 멈춘다.

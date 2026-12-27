@@ -45,7 +45,7 @@ void AMordenArenaEntrance::BeginPlay()
 	Super::BeginPlay();
 	if (ActorHasTag(TEXT("MordenFogGate")))
 	{
-		auto* Fog = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/YOONG/VFX/Env/FogGate/NS_Env_FogGate_v07d.NS_Env_FogGate_v07d"));
+		auto* Fog = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ProjectMorden/YOONG/VFX/Env/FogGate/NS_Env_FogGate_v07d.NS_Env_FogGate_v07d"));
 		if (Fog) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, Fog, GetActorLocation() - FVector(0,0,150)); }
 	}
 

@@ -6,7 +6,6 @@
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
 #include "Sound/SoundBase.h"
-#include "Engine/Engine.h"
 #include "Components/CapsuleComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
@@ -125,7 +124,6 @@ void AMordenBossCharacter::Tick(float DeltaTime)
 void AMordenBossCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
-
 }
 
 float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
@@ -195,11 +193,6 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
     //[피해 알림] 부모의 기본 피해 처리와 블루프린트 이벤트를 실행한다.
     Super::TakeDamage(AppliedDamage, DamageEvent, EventInstigator, DamageCauser);
 
-    //[보스 체력 확인] 개발 테스트용으로 남은 체력과 사망 여부를 표시한다.
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Yellow, FString::Printf(TEXT("보스 체력: %.0f / 사망: %s"), CurrentHealth, bIsDead ? TEXT("참") : TEXT("거짓")));
-    }
 
     //[피해 결과] 실제로 차감한 피해량을 반환한다.
     return AppliedDamage;
@@ -359,7 +352,7 @@ void AMordenBossCharacter::UpdateAttackTrace()
             if (auto* Motion = Cast<UMordenMotion>(Player->GetMesh()->GetAnimInstance()))
             {
                 Motion->Play(TEXT("Recoil"));
-                auto* Spark = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/YOONG/VFX/Combat/Player/NS_Player_ParrySpark_v03.NS_Player_ParrySpark_v03"));
+                auto* Spark = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ProjectMorden/YOONG/VFX/Combat/Player/NS_Player_ParrySpark_v03.NS_Player_ParrySpark_v03"));
                 if (Spark) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, Spark, Hit.ImpactPoint); }
             }
             ReactToParry(Player);
@@ -369,7 +362,7 @@ void AMordenBossCharacter::UpdateAttackTrace()
         if (UGameplayStatics::ApplyDamage(HitActor, AttackDamage, GetController(), this, UDamageType::StaticClass()) > 0.f
             && Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
         {
-            auto* Sound = LoadObject<USoundBase>(nullptr, TEXT("/Game/YOONG/Audio/Temp/SW_E9_ParkHit_S260.SW_E9_ParkHit_S260"));
+            auto* Sound = LoadObject<USoundBase>(nullptr, TEXT("/Game/ProjectMorden/YOONG/Audio/Temp/SW_E9_ParkHit_S260.SW_E9_ParkHit_S260"));
             if (Sound) { UGameplayStatics::PlaySoundAtLocation(this, Sound, Hit.ImpactPoint); }
         }
     }

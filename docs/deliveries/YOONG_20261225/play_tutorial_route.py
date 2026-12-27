@@ -108,7 +108,7 @@ def run():
  check(L.ROLL,3)
  for point in [(-5690,-5340),(-5310,-5300),(-4950,-4830)]:
   yield from walk(*point)
- cls=u.load_asset('/Game/YOONG/Tutorial/Boulder_v01/BP_Tut_FallingBoulder').generated_class()
+ cls=u.load_asset('/Game/ProjectMorden/YOONG/Tutorial/Boulder_v01/BP_Tut_FallingBoulder').generated_class()
  rocks=lambda:len(g.get_all_actors_of_class(w,cls))
  log('rocks',rocks())
  assert rocks()==3

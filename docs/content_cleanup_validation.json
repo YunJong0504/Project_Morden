@@ -1,0 +1,18 @@
+{
+  "packages": 2153,
+  "outside": [],
+  "missing": [],
+  "failed": [],
+  "maps": [
+    "/Game/ProjectMorden/Maps/L_Morden_Gameplay_20261225",
+    "/Game/ProjectMorden/Maps/L_Morden_Main_20261225",
+    "/Game/ProjectMorden/YOONG/Maps/L_Arena_Art_20261215",
+    "/Game/ProjectMorden/YOONG/Maps/L_Arena_Blockout",
+    "/Game/ProjectMorden/YOONG/Maps/L_Arena_HfProps_20261215",
+    "/Game/ProjectMorden/YOONG/Maps/L_Env_Sky_20261216_color",
+    "/Game/ProjectMorden/YOONG/Maps/L_Env_Sky_Tut_20261214_bg",
+    "/Game/ProjectMorden/YOONG/Maps/L_Tutorial_Assembly_20261216_torch"
+  ],
+  "loaded": 2145,
+  "blueprints": 31
+}

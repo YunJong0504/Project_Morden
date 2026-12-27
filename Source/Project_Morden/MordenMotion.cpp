@@ -71,13 +71,13 @@ UMordenMotion* UMordenMotion::Apply(ACharacter* Owner, bool bBoss)
         return nullptr;
     }
 
-    const FString Root = TEXT("/Game/YOONG/");
+    const FString Root = TEXT("/Game/ProjectMorden/YOONG/");
     auto* Body = Asset<USkeletalMesh>(Root + TEXT("_Test/Final_20261225/") +
         (bBoss ? TEXT("SK_Morden_v5_withMetal_r2") : TEXT("SK_Park_v06")));
     auto* Sword = Asset<UStaticMesh>(Root + (bBoss ? TEXT("_Test/Wave_20261222/KingSword_v32/SM_KingSword_v32")
         : TEXT("_Test/Park_S187/Sword_v13/SM_PlayerGreatsword_c6_v13")));
-    auto* Rig = LoadClass<ACharacter>(nullptr, bBoss ? TEXT("/Game/YOONG/Characters/Boss/BP_Morden_M1a.BP_Morden_M1a_C")
-        : TEXT("/Game/YOONG/Characters/Player/BP_Player_M1a.BP_Player_M1a_C"));
+    auto* Rig = LoadClass<ACharacter>(nullptr, bBoss ? TEXT("/Game/ProjectMorden/YOONG/Characters/Boss/BP_Morden_M1a.BP_Morden_M1a_C")
+        : TEXT("/Game/ProjectMorden/YOONG/Characters/Player/BP_Player_M1a.BP_Player_M1a_C"));
     if (!ensure(Body && Sword && Rig && (Body->FindSocket(TEXT("weapon_r")) || Body->GetRefSkeleton().FindBoneIndex(TEXT("weapon_r")) != INDEX_NONE)))
     {
         return nullptr;
@@ -101,7 +101,7 @@ UMordenMotion* UMordenMotion::Apply(ACharacter* Owner, bool bBoss)
         return true;
     };
     const bool Ready = bBoss ?
-        Add(TEXT("Idle"), TEXT("/Game/YOONG/_Test/Wave_20261222/Morden/A_Boss_Idle_Combat_v18_s58_s91"), true)
+        Add(TEXT("Idle"), TEXT("/Game/ProjectMorden/YOONG/_Test/Wave_20261222/Morden/A_Boss_Idle_Combat_v18_s58_s91"), true)
         && Add(TEXT("Move"), TEXT("A_Boss_Walk_Fwd_s94_v8_s109_v6_s136_v2_s91"), true)
         && Add(TEXT("Attack"), TEXT("A_Boss_Slam_s59v8b_s116_v1_s91"))
         && Add(TEXT("Parry"), TEXT("A_Boss_Parried_v36_s86v2_s105_v1_s91"))
@@ -112,9 +112,9 @@ UMordenMotion* UMordenMotion::Apply(ACharacter* Owner, bool bBoss)
         //[돌진 일격] 회수 시작까지 검을 바닥에 둬서 대기 자세가 중간에 섞이지 않게 한다.
         && Add(TEXT("Strike"), TEXT("A_Boss_Dash_Strike_S155_v24"), false, true)
         && Add(TEXT("Recover"), TEXT("A_Boss_Dash_Recover_S155_v10"))
-        : Add(TEXT("Idle"), TEXT("/Game/YOONG/_Test/Wave_20261222/Park/A_P01_Idle_rtg08_bl05_ft_wr01"), true)
+        : Add(TEXT("Idle"), TEXT("/Game/ProjectMorden/YOONG/_Test/Wave_20261222/Park/A_P01_Idle_rtg08_bl05_ft_wr01"), true)
         && Add(TEXT("Move"), TEXT("A_P02_Move38_s89_v2"), true)
-        && Add(TEXT("Crouch"), TEXT("/Game/YOONG/_Test/Wave_20261222/Park/A_P04_CrouchIdle_s78_v2"), true)
+        && Add(TEXT("Crouch"), TEXT("/Game/ProjectMorden/YOONG/_Test/Wave_20261222/Park/A_P04_CrouchIdle_s78_v2"), true)
         && Add(TEXT("LowMove"), TEXT("A_P05_CrouchWalk_s78_v2b"), true)
         && Add(TEXT("Jump"), TEXT("A_P08_JumpStart_s72_v2_s103_v2"))
         && Add(TEXT("Air"), TEXT("A_P09_JumpAir_s72_v2_s103_v2"), false, true)

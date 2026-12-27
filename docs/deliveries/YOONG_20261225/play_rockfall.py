@@ -17,7 +17,7 @@ def run():
  m=g.get_game_mode(w)
  m.get_editor_property('StartScreenWidget').get_editor_property('StartButton').on_clicked.broadcast()
  yield from wait(.5)
- cls=u.load_asset('/Game/YOONG/Tutorial/Boulder_v01/BP_Tut_FallingBoulder').generated_class()
+ cls=u.load_asset('/Game/ProjectMorden/YOONG/Tutorial/Boulder_v01/BP_Tut_FallingBoulder').generated_class()
  rocks=lambda: sorted(g.get_all_actors_of_class(w,cls),key=lambda a:a.get_actor_location().y)
  assert len(rocks())==3
  triggers=g.get_all_actors_of_class(w,u.MordenTutorialRockfall)

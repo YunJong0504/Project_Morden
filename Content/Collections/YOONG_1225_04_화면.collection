@@ -3,11 +3,11 @@ Type:Static
 Guid:7c7c4d8f-6277-4b50-a3da-49f09bd9aefd
 ParentGuid:00000000-0000-0000-0000-000000000000
 
-/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_BossName.WBP_BossName
-/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Credits.WBP_Credits
-/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Death.WBP_Death
-/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_KeyGuide.WBP_KeyGuide
-/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Loading.WBP_Loading
-/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_PlayerHealth.WBP_PlayerHealth
-/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Title.WBP_Title
-/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Victory.WBP_Victory
+/Game/ProjectMorden/YOONG/_Test/UI_20261225_v13/Widgets/WBP_BossName.WBP_BossName
+/Game/ProjectMorden/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Credits.WBP_Credits
+/Game/ProjectMorden/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Death.WBP_Death
+/Game/ProjectMorden/YOONG/_Test/UI_20261225_v13/Widgets/WBP_KeyGuide.WBP_KeyGuide
+/Game/ProjectMorden/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Loading.WBP_Loading
+/Game/ProjectMorden/YOONG/_Test/UI_20261225_v13/Widgets/WBP_PlayerHealth.WBP_PlayerHealth
+/Game/ProjectMorden/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Title.WBP_Title
+/Game/ProjectMorden/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Victory.WBP_Victory

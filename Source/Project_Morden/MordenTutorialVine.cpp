@@ -46,7 +46,7 @@ void AMordenTutorialVine::BeginPlay()
 			{
 				GateVisual = Visual;
 				Visual->SetAnimationMode(EAnimationMode::AnimationSingleNode);
-				Visual->SetAnimation(LoadObject<UAnimSequence>(nullptr, TEXT("/Game/YOONG/_Test/Vine_S170_20261224/A_Vine_Hit1_v09.A_Vine_Hit1_v09")));
+				Visual->SetAnimation(LoadObject<UAnimSequence>(nullptr, TEXT("/Game/ProjectMorden/YOONG/_Test/Vine_S170_20261224/A_Vine_Hit1_v09.A_Vine_Hit1_v09")));
 				Visual->SetPosition(0.f);
 				Visual->Stop();
 			}
@@ -94,12 +94,12 @@ float AMordenTutorialVine::TakeDamage(float DamageAmount, const FDamageEvent& Da
 	--RemainingHits;
 	if (GateVisual.IsValid())
 	{
-		const TCHAR* Clip = RemainingHits ? TEXT("/Game/YOONG/_Test/Vine_S170_20261224/A_Vine_Hit1_v09.A_Vine_Hit1_v09")
-			: TEXT("/Game/YOONG/_Test/Vine_S170_20261224/A_Vine_Cut_v09.A_Vine_Cut_v09");
+		const TCHAR* Clip = RemainingHits ? TEXT("/Game/ProjectMorden/YOONG/_Test/Vine_S170_20261224/A_Vine_Hit1_v09.A_Vine_Hit1_v09")
+			: TEXT("/Game/ProjectMorden/YOONG/_Test/Vine_S170_20261224/A_Vine_Cut_v09.A_Vine_Cut_v09");
 		GateVisual->PlayAnimation(LoadObject<UAnimSequence>(nullptr, Clip), false);
 		auto* FX = LoadObject<UNiagaraSystem>(nullptr, RemainingHits
-			? TEXT("/Game/YOONG/VFX/Env/Vine/NS_Env_Vine_Hit_v02.NS_Env_Vine_Hit_v02")
-			: TEXT("/Game/YOONG/VFX/Env/Vine/NS_Env_Vine_Burst_v02.NS_Env_Vine_Burst_v02"));
+			? TEXT("/Game/ProjectMorden/YOONG/VFX/Env/Vine/NS_Env_Vine_Hit_v02.NS_Env_Vine_Hit_v02")
+			: TEXT("/Game/ProjectMorden/YOONG/VFX/Env/Vine/NS_Env_Vine_Burst_v02.NS_Env_Vine_Burst_v02"));
 		if (FX) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, FX, GetActorLocation() - FVector(0,0,250)); }
 	}
 	Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);

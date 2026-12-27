@@ -189,10 +189,6 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoJumpEnd();
 
-	//[C++ 연동 실습] 블루프린터에서 호출해 화면에 확인 문구를 표시한다.
-	UFUNCTION(BlueprintCallable, Category="Learning")
-	void ShowLearningMessage();
-
 	//[자동 카메라 제어] 행동·연출 상태에 따라 자동 회전을 차단하거나 허용한다.
 	UFUNCTION(BlueprintCallable, Category="Camera|Auto Follow")
 	void SetAutoCameraBlocked(bool bBlocked);
@@ -214,11 +210,11 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Combat|Action")
 	void FinishAction(EMordenActionState FinishedState);
 
-	//[임시 행동 테스트] 행동 종료 예약을 관리한다. 실제 애니메이션 연결 후 교체한다.
-	FTimerHandle ActionTestTimerHandle;
+	//[행동 종료] 행동 종료 예약을 관리한다.
+	FTimerHandle ActionEndTimerHandle;
 
-	//[임시 행동 테스트] 지정한 행동의 종료를 일정 시간 뒤에 요청한다.
-	void ScheduleActionTestEnd(EMordenActionState ActionState, float Duration);
+	//[행동 종료] 지정한 행동의 종료를 일정 시간 뒤에 요청한다.
+	void ScheduleActionEnd(EMordenActionState ActionState, float Duration);
 
 	//[공격 판정] 공격 판정 구간의 활성 여부를 변경한다.
 	UFUNCTION(BlueprintCallable, Category="Combat")
@@ -354,13 +350,6 @@ protected:
 	//[카메라 자동 회전] 입력 대기 시간과 이동 조건을 확인하고 회전을 갱신한다.
 	void UpdateAutoCamera(float DeltaTime);
 
-	//[점프 높이 측정] 지면 위치와 공중 최고점을 기록하고 착지 시 상승 높이를 출력한다.
-	void UpdateJumpMeasurement();
-
-	//[개발용 측정] 필요할 때만 점프 높이 측정과 화면 출력을 활성화 한다.
-	UPROPERTY(EditDefaultsOnly, Category="Debug")
-	bool bEnableJumpMeasurement = false;
-
 	//[카메라 자동 회전] 수동 시선 입력이 멈춘 뒤 기다릴 시간(초).
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Auto Follow", meta=(ClampMin="0.0", UIMin="0.0"))
 	float AutoCameraDelay = 0.35f;
@@ -481,15 +470,6 @@ protected:
 
 	//[이동 속도 복원] 구르기 직전의 일반 이동 속도를 보관한다.
 	float SavedWalkSpeedBeforeRoll = 0.f;
-
-	//[점프 높이 측정] 점프 전 지면에 있을 때의 캐릭터 Z 위치.
-	float JumpStartZ = 0.f;
-
-	//[점프 높이 측정] 점프 중 가장 높았던 Z 위치.
-	float JumpPeakZ = 0.f;
-
-	//[점프 높이 측정] 현재 점프 높이를 기록 중인지 여부.
-	bool bMeasuringJump = false;
 
 public:
 
