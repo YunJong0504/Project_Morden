@@ -14,6 +14,9 @@ def until(test,limit=8):
   assert time.monotonic()<end, 'timeout'
   yield
 def run():
+ editor_boss,=[a for a in u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors() if isinstance(a,u.MordenBossCharacter)]
+ editor_sword,=[c for c in editor_boss.get_components_by_class(u.StaticMeshComponent) if 'Sword' in c.get_name()]
+ saved_rotation=editor_sword.get_editor_property('relative_rotation')
  le.editor_request_begin_play()
  yield from until(lambda:ed.get_game_world() and g.get_player_character(ed.get_game_world(),0))
  yield from wait(.5)
@@ -31,6 +34,10 @@ def run():
   assert len(cloth)==len(names) and {c.get_name() for c in cloth}==names
   assert all(c.get_editor_property('leader_pose_component')==mesh for c in cloth)
   u.log('PREVIEW_RUNTIME '+body+' '+str(sorted(names)))
+  if actor==b:
+   live_rotation=weapons[0].get_editor_property('relative_rotation')
+   assert all(abs((getattr(live_rotation,k)-getattr(saved_rotation,k)+180)%360-180)<.01 for k in ('roll','pitch','yaw'))
+   u.log('SWORD_ROTATION '+str((live_rotation.roll,live_rotation.pitch,live_rotation.yaw)))
  assert m.get_current_phase()==P.START_SCREEN and m.get_editor_property('StartScreenWidget').is_in_viewport()
  m.get_editor_property('StartScreenWidget').get_editor_property('StartButton').on_clicked.broadcast()
  yield from wait(.5)

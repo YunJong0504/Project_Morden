@@ -141,7 +141,11 @@ UMordenMotion* UMordenMotion::Apply(ACharacter* Owner, bool bBoss)
         Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         Part->SetStaticMesh(Sword);
         Part->EmptyOverrideMaterials();
-        Part->AttachToComponent(Mesh, FAttachmentTransformRules::SnapToTargetIncludingScale, TEXT("weapon_r"));
+        //[검 장착 설정 유지] 올바른 소켓에 연결된 검은 블루프린트나 배치 액터에서 조정한 상대 변환을 보존한다.
+        if (Part->GetAttachParent() != Mesh || Part->GetAttachSocketName() != TEXT("weapon_r"))
+        {
+            Part->AttachToComponent(Mesh, FAttachmentTransformRules::SnapToTargetIncludingScale, TEXT("weapon_r"));
+        }
         for (USceneComponent* Point : Part->GetAttachChildren())
         {
             if (Point->GetName().Contains(TEXT("Trace")))
