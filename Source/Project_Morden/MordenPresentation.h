@@ -25,6 +25,10 @@ private:
     TObjectPtr<UUserWidget> Notice;
     TWeakObjectPtr<APlayerController> Controller;
     FTimerHandle NoticeTimer;
+    FString NoticeName;
+    float NoticeDuration = 0.f;
+    double NoticeStartedAt = 0.0;
+    void UpdateBanner();
     float LastHealth = 1.f;
     float LagHealth = 1.f;
     float ChangedAt = 0.f;

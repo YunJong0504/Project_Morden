@@ -75,6 +75,8 @@ void UMordenPresentation::Update(float Health, int32 Lesson, bool bVisible)
 void UMordenPresentation::Banner(const FString& Name, float Seconds)
 {
     if (!Controller.IsValid()) { return; }
+    auto& Timers = Controller->GetWorldTimerManager();
+    Timers.ClearTimer(NoticeTimer);
     if (Notice) { Notice->RemoveFromParent(); }
     Notice = Create(Controller.Get(), Name);
     if (!Notice) { return; }
@@ -84,27 +86,32 @@ void UMordenPresentation::Banner(const FString& Name, float Seconds)
     {
         if (auto* Part = Notice->GetWidgetFromName(Id)) { Part->SetRenderOpacity(1.f); }
     }
-    auto& Timers = Controller->GetWorldTimerManager();
-    const double StartTime = Controller->GetWorld()->GetTimeSeconds();
-    Timers.SetTimer(NoticeTimer, FTimerDelegate::CreateWeakLambda(this, [this, StartTime, Seconds, Name]()
+    //[알림 갱신] 타이머에 객체 멤버 함수를 연결하여 콜백 종료 중 람다 수명이 끝나는 문제를 방지한다.
+    NoticeName = Name;
+    NoticeDuration = Seconds;
+    NoticeStartedAt = Controller->GetWorld()->GetTimeSeconds();
+    Timers.SetTimer(NoticeTimer, this, &UMordenPresentation::UpdateBanner, 0.033f, true);
+}
+
+void UMordenPresentation::UpdateBanner()
+{
+    if (!Controller.IsValid() || !Notice) { return; }
+    const float T = Controller->GetWorld()->GetTimeSeconds() - NoticeStartedAt;
+    if (T >= NoticeDuration)
     {
-        if (!Controller.IsValid() || !Notice) { return; }
-        const float T = Controller->GetWorld()->GetTimeSeconds() - StartTime;
-        if (T >= Seconds)
-        {
-            Controller->GetWorldTimerManager().ClearTimer(NoticeTimer);
-            Notice->RemoveFromParent();
-            Notice = nullptr;
-            return;
-        }
-        const bool Boss = Name == TEXT("BossName");
-        if (auto* Part = Notice->GetWidgetFromName(Boss ? TEXT("Plate") : TEXT("Banner")))
-        {
-            const float In = Boss ? T / 0.5f : (Name == TEXT("Victory") ? T - 0.4f : (T - 0.6f) / 0.8f);
-            Part->SetRenderOpacity(FMath::Clamp(FMath::Min(In, (Seconds - T) / (Name == TEXT("Victory") ? 1.f : 0.5f)), 0.f, 1.f));
-        }
-        if (auto* Dim = Notice->GetWidgetFromName(TEXT("Dim"))) { Dim->SetRenderOpacity(FMath::Min(1.f, T / 0.6f)); }
-    }), 0.033f, true);
+        Notice->RemoveFromParent();
+        Notice = nullptr;
+        Controller->GetWorldTimerManager().ClearTimer(NoticeTimer);
+        return;
+    }
+    const bool Boss = NoticeName == TEXT("BossName");
+    const bool Victory = NoticeName == TEXT("Victory");
+    if (auto* Part = Notice->GetWidgetFromName(Boss ? TEXT("Plate") : TEXT("Banner")))
+    {
+        const float In = Boss ? T / 0.5f : (Victory ? T - 0.4f : (T - 0.6f) / 0.8f);
+        Part->SetRenderOpacity(FMath::Clamp(FMath::Min(In, (NoticeDuration - T) / (Victory ? 1.f : 0.5f)), 0.f, 1.f));
+    }
+    if (auto* Dim = Notice->GetWidgetFromName(TEXT("Dim"))) { Dim->SetRenderOpacity(FMath::Min(1.f, T / 0.6f)); }
 }
 
 void UMordenPresentation::Close()

@@ -16,3 +16,5 @@
 /Plugins/**/Intermediate/
 /Plugins/**/DerivedDataCache/
 /Plugins/**/Saved/
+
+/Build/Windows/FileOpenOrder/
