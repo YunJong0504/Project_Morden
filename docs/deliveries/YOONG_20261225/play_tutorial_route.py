@@ -21,6 +21,16 @@ def run():
  p=g.get_player_character(w,0)
  b=g.get_actor_of_class(w,u.MordenBossCharacter)
  m=g.get_game_mode(w)
+ # The editor defaults and runtime presentation must use the same latest models.
+ for actor,body,sword,names in ((p,'SK_Player','SM_PlayerSword',{'Cape_Cloth'}),(b,'SK_Morden','SM_MordenSword',{'Cloak_Cloth','Tabard_Cloth'})):
+  mesh=actor.mesh
+  assert mesh.get_editor_property('skeletal_mesh_asset').get_name()==body
+  weapons=[c for c in actor.get_components_by_class(u.StaticMeshComponent) if 'Sword' in c.get_name()]
+  assert len(weapons)==1 and weapons[0].get_editor_property('static_mesh').get_name()==sword
+  cloth=[c for c in actor.get_components_by_class(u.SkinnedMeshComponent) if c!=mesh and c.get_name().endswith('_Cloth')]
+  assert len(cloth)==len(names) and {c.get_name() for c in cloth}==names
+  assert all(c.get_editor_property('leader_pose_component')==mesh for c in cloth)
+  u.log('PREVIEW_RUNTIME '+body+' '+str(sorted(names)))
  assert m.get_current_phase()==P.START_SCREEN and m.get_editor_property('StartScreenWidget').is_in_viewport()
  m.get_editor_property('StartScreenWidget').get_editor_property('StartButton').on_clicked.broadcast()
  yield from wait(.5)

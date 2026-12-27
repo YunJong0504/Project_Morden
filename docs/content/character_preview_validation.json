@@ -1,0 +1,63 @@
+[
+  {
+    "actor": "BP_MordenBoss_Test_C_0",
+    "idle": "A_Boss_Idle",
+    "body": "SK_Morden",
+    "sword": "SM_MordenSword",
+    "socket": "weapon_r",
+    "scale": 1.5,
+    "mesh_z": -91.33333333333333,
+    "cloth": [
+      {
+        "name": "Cloak_Cloth",
+        "asset": "CA_S207_v6",
+        "leader": "CharacterMesh0"
+      },
+      {
+        "name": "Tabard_Cloth",
+        "asset": "CA_S197_v2",
+        "leader": "CharacterMesh0"
+      }
+    ],
+    "mode": "<AnimationMode.ANIMATION_SINGLE_NODE: 1>"
+  },
+  {
+    "actor": "BP_Player_C_0",
+    "idle": "A_Player_Idle",
+    "body": "SK_Player",
+    "sword": "SM_PlayerSword",
+    "socket": "weapon_r",
+    "scale": 1.0,
+    "mesh_z": -92.0,
+    "cloth": [
+      {
+        "name": "Cape_Cloth",
+        "asset": "CA_Park_CapeCloth_S187_S209",
+        "leader": "CharacterMesh0"
+      }
+    ],
+    "mode": "<AnimationMode.ANIMATION_SINGLE_NODE: 1>"
+  },
+  {
+    "actor": "BP_MordenBoss_C_0",
+    "idle": "A_Boss_Idle",
+    "body": "SK_Morden",
+    "sword": "SM_MordenSword",
+    "socket": "weapon_r",
+    "scale": 1.0,
+    "mesh_z": -137.0,
+    "cloth": [
+      {
+        "name": "Cloak_Cloth",
+        "asset": "CA_S207_v6",
+        "leader": "CharacterMesh0"
+      },
+      {
+        "name": "Tabard_Cloth",
+        "asset": "CA_S197_v2",
+        "leader": "CharacterMesh0"
+      }
+    ],
+    "mode": "<AnimationMode.ANIMATION_SINGLE_NODE: 1>"
+  }
+]

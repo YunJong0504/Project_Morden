@@ -162,11 +162,30 @@ UMordenMotion* UMordenMotion::Apply(ACharacter* Owner, bool bBoss)
             if (!Node->GetVariableName().ToString().EndsWith(TEXT("_Cloth"))) { continue; }
             auto* Template = Cast<USkinnedMeshComponent>(Node->GetActualComponentTemplate(BP));
             if (!Template) { continue; }
-            auto* Cloth = NewObject<USkinnedMeshComponent>(Owner, Template->GetClass(), Node->GetVariableName(), RF_Transient, Template);
-            Cloth->SetupAttachment(Mesh);
-            Cloth->SetRelativeTransform(FTransform::Identity);
-            Cloth->SetLeaderPoseComponent(Mesh);
-            Cloth->RegisterComponent();
+            //[천 재사용] 블루프린트 기본 모델에 연결된 천을 그대로 사용하고, 없을 때만 원본에서 생성한다.
+            USkinnedMeshComponent* Cloth = nullptr;
+            for (auto* Part : TInlineComponentArray<USkinnedMeshComponent*>(Owner))
+            {
+                if (Part->GetFName() == Node->GetVariableName())
+                {
+                    Cloth = Part;
+                    break;
+                }
+            }
+            if (!Cloth)
+            {
+                Cloth = NewObject<USkinnedMeshComponent>(Owner, Template->GetClass(), Node->GetVariableName(), RF_Transient, Template);
+                Cloth->SetupAttachment(Mesh);
+                Cloth->SetRelativeTransform(FTransform::Identity);
+                Cloth->SetLeaderPoseComponent(Mesh);
+                Cloth->RegisterComponent();
+            }
+            else
+            {
+                Cloth->AttachToComponent(Mesh, FAttachmentTransformRules::SnapToTargetIncludingScale);
+                Cloth->SetRelativeTransform(FTransform::Identity);
+                Cloth->SetLeaderPoseComponent(Mesh, true);
+            }
         }
     }
     if (bBoss)
