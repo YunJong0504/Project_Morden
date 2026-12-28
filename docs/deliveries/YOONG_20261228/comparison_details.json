@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "changed_by_size": 276,
+    "changed_not_listed": 326,
+    "changed_vs_same": 326,
+    "changed_same_size": 68
+  },
+  "declared": {
+    "new": 279,
+    "removed": 10,
+    "changed": 18
+  },
+  "stage_changed_after_engine": []
+}

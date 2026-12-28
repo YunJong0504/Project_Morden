@@ -1,0 +1,5448 @@
+{
+  "actors": [
+    {
+      "label": "DECAL_Rust_Stand_ChainEnd",
+      "name": "DecalActor_0",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2676.0,
+        326.0,
+        97.5
+      ],
+      "rot": [
+        0.0,
+        -90.0,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DECAL_Rust_Stand_PlinthSide",
+      "name": "DecalActor_1",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2690.8,
+        310.0,
+        127.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "CAM_Measure_North",
+      "name": "CameraActor_0",
+      "cls": "CameraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1550.0,
+        0.0,
+        165.0
+      ],
+      "rot": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "CAM_Measure_South",
+      "name": "CameraActor_1",
+      "cls": "CameraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1550.0,
+        0.0,
+        165.0
+      ],
+      "rot": [
+        8.861533517840513e-32,
+        5.0,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "CAM_Measure_Edge",
+      "name": "CameraActor_2",
+      "cls": "CameraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2520.0,
+        0.0,
+        215.0
+      ],
+      "rot": [
+        0.0,
+        -3.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "CAM_Measure_Parry1P",
+      "name": "CameraActor_3",
+      "cls": "CameraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1550.0,
+        0.0,
+        165.0
+      ],
+      "rot": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "CAM_Measure_Parry3P",
+      "name": "CameraActor_4",
+      "cls": "CameraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1171.0,
+        0.0,
+        132.0
+      ],
+      "rot": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "CAM_Measure_Stairs",
+      "name": "CameraActor_5",
+      "cls": "CameraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2200.0,
+        0.0,
+        130.0
+      ],
+      "rot": [
+        0.0,
+        -25.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_000",
+      "name": "StaticMeshActor_0",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_015",
+      "name": "StaticMeshActor_1",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -15.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_030",
+      "name": "StaticMeshActor_2",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_045",
+      "name": "StaticMeshActor_3",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -45.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_060",
+      "name": "StaticMeshActor_4",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -60.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_120",
+      "name": "StaticMeshActor_5",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -120.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_135",
+      "name": "StaticMeshActor_6",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -135.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_195",
+      "name": "StaticMeshActor_7",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        165.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_210",
+      "name": "StaticMeshActor_8",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        150.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_240",
+      "name": "StaticMeshActor_9",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        120.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_255",
+      "name": "StaticMeshActor_10",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        105.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_285",
+      "name": "StaticMeshActor_11",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        75.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_300",
+      "name": "StaticMeshActor_12",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        60.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_315",
+      "name": "StaticMeshActor_13",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        45.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330",
+      "name": "StaticMeshActor_14",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_345",
+      "name": "StaticMeshActor_15",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "Unify_PPV_Global",
+      "name": "PostProcessVolume_0",
+      "cls": "PostProcessVolume",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TutFire_Brz_s176_add",
+      "name": "NiagaraActor_0",
+      "cls": "NiagaraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4236.6997904593145,
+        -465.974365234375,
+        67.49294535734083
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "label": "TutFire_Brz_plazaW_add",
+      "name": "NiagaraActor_1",
+      "cls": "NiagaraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -3676.3180420756657,
+        -749.974365234375,
+        64.58857143007813
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Wall_s044",
+      "name": "StaticMeshActor_16",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -9698.041972080751,
+        -1971.1839148690485,
+        790.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -121.80000305175781
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Wall_s078",
+      "name": "StaticMeshActor_17",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7081.9910565873215,
+        -1651.1150365721087,
+        780.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        126.4000015258789
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Wall_s124",
+      "name": "StaticMeshActor_18",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -5433.769447673885,
+        -5104.43564221374,
+        770.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        42.29999923706055
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Wall_s131",
+      "name": "StaticMeshActor_19",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4712.269203422954,
+        -4884.77322147194,
+        785.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -119.69999694824219
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Wall_s060",
+      "name": "StaticMeshActor_20",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -8637.331897960838,
+        -796.6275120211296,
+        775.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        9.526154518127441
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Fire_s060",
+      "name": "NiagaraActor_2",
+      "cls": "NiagaraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -8635.180426421446,
+        -809.4482440679042,
+        835.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Wall_s092",
+      "name": "StaticMeshActor_21",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6024.243807320761,
+        -2699.289335709336,
+        775.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -80.41252899169922
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Fire_s092",
+      "name": "NiagaraActor_3",
+      "cls": "NiagaraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6037.062229576073,
+        -2701.454526436389,
+        835.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Wall_s108",
+      "name": "StaticMeshActor_22",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6605.024385893513,
+        -4404.479991082992,
+        790.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        100.31568145751953
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Fire_s108",
+      "name": "NiagaraActor_4",
+      "cls": "NiagaraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6592.234517059466,
+        -4402.152061700927,
+        850.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Wall_s176",
+      "name": "StaticMeshActor_23",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4384.390678481648,
+        -1078.2962234886454,
+        190.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        168.90707397460938
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchSwap_Fire_s176",
+      "name": "NiagaraActor_5",
+      "cls": "NiagaraActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4381.8894679439,
+        -1065.5391099496878,
+        250.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchV02_s044",
+      "name": "StaticMeshActor_24",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -9604.94936552699,
+        -1841.3624432251822,
+        814.679621
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        141.34019470214844
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchV02_s060",
+      "name": "StaticMeshActor_25",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -8637.340597568495,
+        -796.5757791494169,
+        799.679621
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -80.47384643554688
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchV02_s078",
+      "name": "StaticMeshActor_26",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7093.826447531644,
+        -1634.9928403713639,
+        809.679621
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        36.400001525878906
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchV02_s092",
+      "name": "StaticMeshActor_27",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6024.2771561246855,
+        -2699.294939903487,
+        799.679621
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -170.41253662109375
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchV02_s108",
+      "name": "StaticMeshActor_28",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6605.028393759398,
+        -4404.480722496978,
+        814.679621
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        10.315681457519531
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchV02_s124",
+      "name": "StaticMeshActor_29",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -5352.35203012831,
+        -5022.088049374607,
+        794.679621
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -31.050931930541992
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchV02_s131",
+      "name": "StaticMeshActor_30",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4739.930186350343,
+        -4932.313666385086,
+        809.679621
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        150.3000030517578
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchV02_s163",
+      "name": "StaticMeshActor_31",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4862.903421101919,
+        -1598.6054429198437,
+        214.679621
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -4.599998474121094
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchV02_s176",
+      "name": "StaticMeshActor_32",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4384.383781100227,
+        -1078.2610589820886,
+        214.679621
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        78.90707397460938
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_1_01",
+      "name": "StaticMeshActor_33",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -15064.0,
+        2893.0,
+        107.73754837591866
+      ],
+      "rot": [
+        0.0,
+        50.099998474121094,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_2_01",
+      "name": "StaticMeshActor_35",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -15731.0,
+        -3418.0,
+        96.08775827453587
+      ],
+      "rot": [
+        180.0,
+        78.4000015258789,
+        180.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_2_03",
+      "name": "StaticMeshActor_50",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -15131.0,
+        -4018.0,
+        101.36924957991548
+      ],
+      "rot": [
+        180.0,
+        70.80000305175781,
+        180.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2_2_04",
+      "name": "StaticMeshActor_58",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -15131.0,
+        -4018.0,
+        102.2157597549154
+      ],
+      "rot": [
+        180.0,
+        70.80000305175781,
+        180.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_2_04",
+      "name": "StaticMeshActor_59",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -14981.0,
+        -4018.0,
+        103.11621411018469
+      ],
+      "rot": [
+        180.0,
+        70.19999694824219,
+        180.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_2_06",
+      "name": "StaticMeshActor_61",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13931.0,
+        -4918.0,
+        103.88429141164345
+      ],
+      "rot": [
+        0.0,
+        4.699999809265137,
+        0.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2_2_06",
+      "name": "StaticMeshActor_62",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13931.0,
+        -4768.0,
+        105.55997959916168
+      ],
+      "rot": [
+        0.0,
+        3.200000047683716,
+        0.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2_2_06",
+      "name": "StaticMeshActor_63",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13781.0,
+        -5368.0,
+        104.54999510976266
+      ],
+      "rot": [
+        0.0,
+        10.100000381469727,
+        0.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2_3_01",
+      "name": "StaticMeshActor_87",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13350.0,
+        -860.0,
+        127.26625200224987
+      ],
+      "rot": [
+        0.0,
+        0.19999757409095764,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_4_01",
+      "name": "StaticMeshActor_100",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4500.0,
+        -8458.0,
+        50.24553141485278
+      ],
+      "rot": [
+        180.0,
+        -16.399993896484375,
+        180.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_4_01",
+      "name": "StaticMeshActor_101",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4500.0,
+        -8308.0,
+        48.66846835603493
+      ],
+      "rot": [
+        180.0,
+        -17.199996948242188,
+        180.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_4_01",
+      "name": "StaticMeshActor_102",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4500.0,
+        -8608.0,
+        51.48355448509001
+      ],
+      "rot": [
+        180.0,
+        -15.699996948242188,
+        180.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_4_01",
+      "name": "StaticMeshActor_103",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4500.0,
+        -8458.0,
+        50.805620106474194
+      ],
+      "rot": [
+        180.0,
+        -16.399993896484375,
+        180.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_4_01",
+      "name": "StaticMeshActor_104",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4500.0,
+        -8308.0,
+        48.66846835603493
+      ],
+      "rot": [
+        180.0,
+        -17.199996948242188,
+        180.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_4_01",
+      "name": "StaticMeshActor_105",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4800.0,
+        -8758.0,
+        52.83470932029594
+      ],
+      "rot": [
+        180.0,
+        -10.199996948242188,
+        180.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_4_02",
+      "name": "StaticMeshActor_106",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -5700.0,
+        -9208.0,
+        68.0406980642379
+      ],
+      "rot": [
+        180.0,
+        1.399993896484375,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_4_03",
+      "name": "StaticMeshActor_107",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -5100.0,
+        -7858.0,
+        31.91878847593926
+      ],
+      "rot": [
+        0.0,
+        -78.30000305175781,
+        0.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2_5_01",
+      "name": "StaticMeshActor_108",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1560.0,
+        -9120.0,
+        55.58817038703801
+      ],
+      "rot": [
+        180.0,
+        -43.80000305175781,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_5_01",
+      "name": "StaticMeshActor_109",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1560.0,
+        -9270.0,
+        55.23128292317129
+      ],
+      "rot": [
+        180.0,
+        -42.69999694824219,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_5_01",
+      "name": "StaticMeshActor_110",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1560.0,
+        -9420.0,
+        55.08461269631064
+      ],
+      "rot": [
+        180.0,
+        -41.600006103515625,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_5_02",
+      "name": "StaticMeshActor_111",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -360.0,
+        -9420.0,
+        66.63887705611134
+      ],
+      "rot": [
+        180.0,
+        -49.69999694824219,
+        180.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2_6_01",
+      "name": "StaticMeshActor_116",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13500.0,
+        -9036.0,
+        104.68972178915214
+      ],
+      "rot": [
+        0.0,
+        -5.10000467300415,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_6_01",
+      "name": "StaticMeshActor_117",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -9560.0,
+        -7246.0,
+        -14.177528579768023
+      ],
+      "rot": [
+        0.0,
+        3.9999990463256836,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_6_02",
+      "name": "StaticMeshActor_121",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13130.0,
+        -9836.0,
+        100.50517214150852
+      ],
+      "rot": [
+        0.0,
+        -3.1999964714050293,
+        0.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2_7_01",
+      "name": "StaticMeshActor_122",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -10900.0,
+        -9550.0,
+        118.73507342011698
+      ],
+      "rot": [
+        180.0,
+        45.30000305175781,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_8_01",
+      "name": "StaticMeshActor_123",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -12900.0,
+        5000.0,
+        120.42830860129497
+      ],
+      "rot": [
+        0.0,
+        30.5,
+        0.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2_10_01",
+      "name": "StaticMeshActor_141",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -19950.0,
+        -6450.0,
+        41.224572188949864
+      ],
+      "rot": [
+        180.0,
+        67.0,
+        180.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2_11_01",
+      "name": "StaticMeshActor_142",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -22500.0,
+        -7500.0,
+        19.894945928041967
+      ],
+      "rot": [
+        180.0,
+        67.0999984741211,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_11_01",
+      "name": "StaticMeshActor_143",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -22650.0,
+        -7500.0,
+        21.621603161487826
+      ],
+      "rot": [
+        180.0,
+        67.4000015258789,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_11_01",
+      "name": "StaticMeshActor_144",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -22500.0,
+        -7650.0,
+        19.443113442300277
+      ],
+      "rot": [
+        180.0,
+        66.5,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2_11_01",
+      "name": "StaticMeshActor_145",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -22350.0,
+        -7500.0,
+        20.95722381429355
+      ],
+      "rot": [
+        180.0,
+        66.9000015258789,
+        180.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2b_1_01",
+      "name": "StaticMeshActor_146",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -15364.0,
+        2893.0,
+        109.2
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        52.96959686279297
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    {
+      "label": "F2b_2_01",
+      "name": "StaticMeshActor_147",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -15981.0,
+        -3368.0,
+        103.45938592750532
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2b_2_02",
+      "name": "StaticMeshActor_148",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -14981.0,
+        -6568.0,
+        104.39415701855164
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2b_2_03",
+      "name": "StaticMeshActor_149",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -14581.0,
+        -3968.0,
+        106.2859590781602
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "label": "F2b_2_04",
+      "name": "StaticMeshActor_150",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13761.0,
+        -6168.0,
+        106.29839410333244
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    {
+      "label": "F2b_2_05",
+      "name": "StaticMeshActor_151",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13781.0,
+        -4968.0,
+        106.60638060769361
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2b_3_01",
+      "name": "StaticMeshActor_152",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13820.0,
+        -2460.0,
+        111.55398543679776
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2b_3_02",
+      "name": "StaticMeshActor_153",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -13500.0,
+        570.0,
+        137.7005509901235
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        89.41968536376953
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    {
+      "label": "F2b_4_01",
+      "name": "StaticMeshActor_154",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4500.0,
+        -8608.0,
+        49.948473357646975
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -178.54867553710938
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    {
+      "label": "F2b_4_02",
+      "name": "StaticMeshActor_155",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6450.0,
+        -9038.0,
+        6.2939229942099075
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "scale": [
+        2.6499999999999986,
+        2.6499999999999986,
+        2.6499999999999986
+      ]
+    },
+    {
+      "label": "F2b_5_01",
+      "name": "StaticMeshActor_156",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1560.0,
+        -9420.0,
+        56.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -133.5591278076172
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2b_5_02",
+      "name": "StaticMeshActor_157",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -360.0,
+        -9420.0,
+        64.64268048558247
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -34.1640739440918
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    {
+      "label": "F2b_6_01",
+      "name": "StaticMeshActor_158",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -12350.0,
+        -8906.0,
+        98.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        135.06939697265625
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2b_7_01",
+      "name": "StaticMeshActor_159",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -10900.0,
+        -9700.0,
+        121.42041955696381
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        176.26649475097656
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2b_8_01",
+      "name": "StaticMeshActor_160",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -12900.0,
+        5000.0,
+        125.24517402409366
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        21.383708953857422
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2b_9_01",
+      "name": "StaticMeshActor_161",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        4170.0,
+        -12730.0,
+        102.88934459460704
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -176.12167358398438
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2b_9_02",
+      "name": "StaticMeshActor_162",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2800.0,
+        -11300.0,
+        95.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2b_10_01",
+      "name": "StaticMeshActor_163",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -20350.0,
+        -6350.0,
+        40.92604867573982
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2b_11_01",
+      "name": "StaticMeshActor_164",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -23100.0,
+        -7500.0,
+        26.736932692387576
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        94.26346588134766
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "label": "F2b_11_02",
+      "name": "StaticMeshActor_165",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -21900.0,
+        -7500.0,
+        27.39048453907181
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        94.7181396484375
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F2b_12_01",
+      "name": "StaticMeshActor_166",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -24700.0,
+        -7900.0,
+        32.83374909877781
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        95.40381622314453
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "F_Tomb_TR",
+      "name": "StaticMeshActor_167",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2700.0,
+        0.0,
+        90.02105442131506
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "EXPO_Only_PPV_20261217",
+      "name": "PostProcessVolume_1",
+      "cls": "PostProcessVolume",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TutFill_RockSlab_2",
+      "name": "StaticMeshActor_170",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7090.6,
+        -7497.4,
+        -235.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -157.89999389648438
+      ],
+      "scale": [
+        1.09,
+        1.089944,
+        1.089995
+      ]
+    },
+    {
+      "label": "TutFill_RockSlab_3",
+      "name": "StaticMeshActor_171",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7090.6,
+        -7807.4,
+        -235.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -127.89999389648438
+      ],
+      "scale": [
+        1.09,
+        1.089944,
+        1.089995
+      ]
+    },
+    {
+      "label": "TutFill_RockSlab_4",
+      "name": "StaticMeshActor_172",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7340.6,
+        -7737.4,
+        -295.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -157.89999389648438
+      ],
+      "scale": [
+        0.8899999999999997,
+        0.8899542752293579,
+        0.8899959174311931
+      ]
+    },
+    {
+      "label": "TutLT_House_L_3",
+      "name": "StaticMeshActor_173",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -8542.7,
+        -7591.700000000001,
+        -20.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -24.200000762939453
+      ],
+      "scale": [
+        9.819773,
+        14.116691,
+        14.113779
+      ]
+    },
+    {
+      "label": "TutLT_Granary_2",
+      "name": "StaticMeshActor_174",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -12489.9,
+        -3731.5,
+        -40.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -123.19999694824219
+      ],
+      "scale": [
+        13.204995,
+        13.204995,
+        13.204995
+      ]
+    },
+    {
+      "label": "TutLT_House_Burnt_2",
+      "name": "StaticMeshActor_175",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -8611.5,
+        541.8999999999996,
+        -20.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        6.799998760223389
+      ],
+      "scale": [
+        21.236432000000043,
+        14.466872723380098,
+        12.766057571399491
+      ]
+    },
+    {
+      "label": "F2b_2_4",
+      "name": "StaticMeshActor_176",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -10301.0,
+        912.0,
+        106.285959
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "label": "TutLT_TowerHouse_Ruin_2",
+      "name": "StaticMeshActor_177",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -11781.5,
+        -1898.9,
+        -20.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        108.79999542236328
+      ],
+      "scale": [
+        24.053651,
+        24.702351,
+        15.166868
+      ]
+    },
+    {
+      "label": "F2b_2_2",
+      "name": "StaticMeshActor_178",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -11931.0,
+        832.0,
+        123.459386
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TutFill_StoneHeap_4",
+      "name": "StaticMeshActor_179",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -12022.7,
+        -6457.5,
+        -42.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -3.600006341934204
+      ],
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ]
+    },
+    {
+      "label": "F2b_2_3",
+      "name": "StaticMeshActor_181",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6381.0,
+        1292.0,
+        -46.540614
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        160.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2b_2_5",
+      "name": "StaticMeshActor_182",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6121.0,
+        -498.0,
+        -73.71404100000001
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    {
+      "label": "HF_DeadTree_A_2",
+      "name": "StaticMeshActor_183",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -3620.891981,
+        -1781.7875199999999,
+        -84.628571
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -20.0
+      ],
+      "scale": [
+        17.944503999999995,
+        17.944503999999995,
+        17.944503999999995
+      ]
+    },
+    {
+      "label": "TutLT_House_Gable_3",
+      "name": "StaticMeshActor_185",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -10346.463677276894,
+        -596.0246346842205,
+        -55.187552057720865
+      ],
+      "rot": [
+        9.799752235412598,
+        -2.0009925365448,
+        -78.57156372070312
+      ],
+      "scale": [
+        13.357171,
+        14.042319,
+        10.18717
+      ]
+    },
+    {
+      "label": "F2b_2_6",
+      "name": "StaticMeshActor_186",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -11351.0,
+        -5708.0,
+        16.606381
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -170.0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "TutFill_BoulderCluster_5",
+      "name": "StaticMeshActor_188",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7132.4,
+        -6629.3,
+        -115.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -153.8000030517578
+      ],
+      "scale": [
+        1.3390719999999996,
+        1.3390719999999996,
+        1.3390719999999996
+      ]
+    },
+    {
+      "label": "TutFill_RockSlab_5",
+      "name": "StaticMeshActor_189",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7090.6,
+        -5667.4,
+        -275.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        112.10000610351562
+      ],
+      "scale": [
+        0.7699999999999982,
+        0.7699604403669729,
+        0.7699964678899103
+      ]
+    },
+    {
+      "label": "TutFill_RockSlab_6",
+      "name": "StaticMeshActor_190",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7340.6,
+        -5847.4,
+        -275.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        62.100006103515625
+      ],
+      "scale": [
+        0.77,
+        0.76996,
+        0.769996
+      ]
+    },
+    {
+      "label": "TutLT_Chimney_Ruin_2",
+      "name": "StaticMeshActor_191",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -5447.5,
+        -3025.3999999999996,
+        -20.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -49.900001525878906
+      ],
+      "scale": [
+        9.863313,
+        6.087768,
+        7.831269
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P01",
+      "name": "StaticMeshActor_192",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1567.421248076212,
+        2714.8472385310197,
+        0.0024
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P02",
+      "name": "StaticMeshActor_193",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1370.3318166099427,
+        2373.5465295965773,
+        0.2948
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P03",
+      "name": "StaticMeshActor_194",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1141.3073003445297,
+        2464.9858312459974,
+        1257.7815
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P04",
+      "name": "StaticMeshActor_195",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1511.7296512948094,
+        2252.1089633509905,
+        1258.2158
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P05",
+      "name": "StaticMeshActor_196",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1215.444719188997,
+        2424.2362074266284,
+        1213.4423
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P06",
+      "name": "StaticMeshActor_197",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1623.3773181308718,
+        2792.772394857574,
+        561.3539
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P07",
+      "name": "StaticMeshActor_198",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1516.959923671776,
+        2246.620860845321,
+        1214.4288
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P08",
+      "name": "StaticMeshActor_199",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1059.5745193378239,
+        2510.558501898482,
+        1213.9862
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P09",
+      "name": "StaticMeshActor_200",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1602.765761032702,
+        2197.903330740436,
+        1214.1472
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P10",
+      "name": "StaticMeshActor_201",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1619.9956123837183,
+        2186.716908687257,
+        1257.6435
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P11",
+      "name": "StaticMeshActor_202",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1133.5263042447036,
+        2469.7973506676035,
+        1214.1079
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeBay_330_P12",
+      "name": "StaticMeshActor_203",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1445.3675758445754,
+        2289.006076975467,
+        1214.4523
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_345_P01",
+      "name": "StaticMeshActor_204",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -809.4964055982734,
+        3021.095237198709,
+        0.2515
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_345_P02",
+      "name": "StaticMeshActor_205",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -736.2325214964499,
+        2752.8990626834034,
+        0.4203
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_345_P03",
+      "name": "StaticMeshActor_206",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -928.027237342255,
+        2789.7857198359125,
+        1284.6804
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_345_P04",
+      "name": "StaticMeshActor_207",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -963.9880630391337,
+        2895.3772162594823,
+        1301.2705
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "ART_ArcadeFill_345_P05",
+      "name": "StaticMeshActor_208",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -443.95935549622413,
+        3034.556467764371,
+        1301.3045
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "F2b_7_2",
+      "name": "StaticMeshActor_34",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -10780.0,
+        -6890.0,
+        121.42042
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -63.73350524902344
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "label": "HF_DeadTree_A_3",
+      "name": "StaticMeshActor_36",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -11150.891981,
+        -871.7875200000001,
+        85.37142900000003
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -20.0
+      ],
+      "scale": [
+        10.13579200000008,
+        10.13579200000008,
+        10.13579200000008
+      ]
+    },
+    {
+      "label": "HF_DeadTree_A_4",
+      "name": "StaticMeshActor_37",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -9380.891981,
+        1678.2124800000001,
+        85.371429
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "scale": [
+        10.135792,
+        10.135792,
+        12.321039999999998
+      ]
+    },
+    {
+      "label": "HF_DeadTree_A_5",
+      "name": "StaticMeshActor_38",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7300.891981000001,
+        218.2124799999999,
+        15.371429000000006
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "scale": [
+        10.135792,
+        10.135792,
+        12.32104
+      ]
+    },
+    {
+      "label": "TutFill_DeadPine_4",
+      "name": "StaticMeshActor_39",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -10878.2,
+        -1852.4,
+        -51.900000000000006
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        65.79998779296875
+      ],
+      "scale": [
+        1.75,
+        1.75,
+        1.75
+      ]
+    },
+    {
+      "label": "TutFill_DeadPine_5",
+      "name": "StaticMeshActor_40",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -9288.2,
+        -5652.4,
+        -71.9
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        125.79998779296875
+      ],
+      "scale": [
+        1.75,
+        1.75,
+        1.75
+      ]
+    },
+    {
+      "label": "TorchFire_s044",
+      "name": "BP_TorchFire_C_0",
+      "cls": "BP_TorchFire_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -9610.999378305367,
+        -1830.8955922761695,
+        831.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchFire_s078",
+      "name": "BP_TorchFire_C_1",
+      "cls": "BP_TorchFire_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7082.1536659411095,
+        -1631.8458110821684,
+        826.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchFire_s124",
+      "name": "BP_TorchFire_C_2",
+      "cls": "BP_TorchFire_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -5344.969372771419,
+        -5031.66165860823,
+        811.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchFire_s131",
+      "name": "BP_TorchFire_C_3",
+      "cls": "BP_TorchFire_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4747.536499831206,
+        -4922.916772289791,
+        826.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchFire_s163",
+      "name": "BP_TorchFire_C_4",
+      "cls": "BP_TorchFire_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4852.0292240280205,
+        -1603.8883835219501,
+        231.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchFire_s060",
+      "name": "BP_TorchFire_C_5",
+      "cls": "BP_TorchFire_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -8639.809854600031,
+        -808.4104905155452,
+        816.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchFire_s092",
+      "name": "BP_TorchFire_C_6",
+      "cls": "BP_TorchFire_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6036.114502963345,
+        -2696.8383481122787,
+        816.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchFire_s108",
+      "name": "BP_TorchFire_C_7",
+      "cls": "BP_TorchFire_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6593.160781047559,
+        -4406.786669575547,
+        831.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TorchFire_s176",
+      "name": "BP_TorchFire_C_8",
+      "cls": "BP_TorchFire_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4377.905065830407,
+        -1068.0540088764035,
+        231.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "TutBKSP_Tower_Lean_49",
+      "name": "StaticMeshActor_41",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -16509.5,
+        -20786.7,
+        -100.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        109.7225570678711
+      ],
+      "scale": [
+        112.569448,
+        112.569448,
+        112.569448
+      ]
+    },
+    {
+      "label": "S173_wind_out_01",
+      "name": "AmbientSound_0",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7400.0,
+        -3000.0,
+        1000.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_wind_in_01",
+      "name": "AmbientSound_1",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        0.0,
+        0.0,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_M_01",
+      "name": "AmbientSound_2",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -9611.0,
+        -1830.9,
+        831.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_M_02",
+      "name": "AmbientSound_3",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -8639.8,
+        -808.4,
+        816.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_M_03",
+      "name": "AmbientSound_4",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7082.1,
+        -1631.8,
+        826.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_M_04",
+      "name": "AmbientSound_5",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6036.1,
+        -2696.8,
+        816.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_M_05",
+      "name": "AmbientSound_6",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6593.2,
+        -4406.8,
+        831.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_M_06",
+      "name": "AmbientSound_7",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -5345.0,
+        -5031.7,
+        811.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_M_07",
+      "name": "AmbientSound_8",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4747.5,
+        -4922.9,
+        826.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_M_08",
+      "name": "AmbientSound_9",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4852.0,
+        -1603.9,
+        231.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_M_09",
+      "name": "AmbientSound_10",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4377.9,
+        -1068.0,
+        231.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_T_01",
+      "name": "AmbientSound_11",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -9739.2,
+        -2702.8,
+        900.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_T_02",
+      "name": "AmbientSound_12",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -9119.1,
+        -1360.0,
+        785.2
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_T_03",
+      "name": "AmbientSound_13",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -7753.3,
+        -1219.4,
+        785.2
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_T_04",
+      "name": "AmbientSound_14",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -5939.8,
+        -3599.1,
+        785.2
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_T_05",
+      "name": "AmbientSound_15",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -6136.5,
+        -5343.0,
+        785.2
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_T_06",
+      "name": "AmbientSound_16",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -5066.9,
+        -4035.3,
+        682.8
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_T_07",
+      "name": "AmbientSound_17",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4976.4,
+        -2959.0,
+        388.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_torch_T_08",
+      "name": "AmbientSound_18",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4457.8,
+        -2271.2,
+        192.2
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_candle_circle_01",
+      "name": "AmbientSound_19",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1849.6,
+        -0.5,
+        25.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_candelabra_01",
+      "name": "AmbientSound_20",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1570.2,
+        2245.7,
+        315.2
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_candelabra_02",
+      "name": "AmbientSound_21",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        472.0,
+        -2698.7,
+        298.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_candelabra_03",
+      "name": "AmbientSound_22",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2095.6,
+        1906.1,
+        295.1
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_candelabra_04",
+      "name": "AmbientSound_23",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2091.2,
+        -1902.2,
+        327.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_01",
+      "name": "AmbientSound_24",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2465.6,
+        -1021.3,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_02",
+      "name": "AmbientSound_25",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1624.6,
+        -2117.2,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_03",
+      "name": "AmbientSound_26",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1023.9,
+        -2482.7,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_04",
+      "name": "AmbientSound_27",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -348.2,
+        -2644.6,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_05",
+      "name": "AmbientSound_28",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2128.1,
+        -1638.1,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_06",
+      "name": "AmbientSound_29",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2464.3,
+        -1020.8,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_07",
+      "name": "AmbientSound_30",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2465.6,
+        1021.3,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_08",
+      "name": "AmbientSound_31",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1623.8,
+        2116.2,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_09",
+      "name": "AmbientSound_32",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1021.3,
+        2465.6,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_10",
+      "name": "AmbientSound_33",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        346.5,
+        2663.1,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_11",
+      "name": "AmbientSound_34",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -348.2,
+        2644.6,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_12",
+      "name": "AmbientSound_35",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1021.3,
+        2465.6,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_banner_13",
+      "name": "AmbientSound_36",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2482.7,
+        1023.9,
+        865.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_dust_01",
+      "name": "AmbientSound_37",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        934.1,
+        -2745.4,
+        450.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_dust_02",
+      "name": "AmbientSound_38",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        574.6,
+        -2689.4,
+        450.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_dust_03",
+      "name": "AmbientSound_39",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1484.5,
+        2321.7,
+        450.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_dust_04",
+      "name": "AmbientSound_40",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1257.9,
+        2503.9,
+        450.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_rock_warn_01",
+      "name": "AmbientSound_41",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4947.8,
+        -4165.1,
+        1032.9
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_rock_warn_02",
+      "name": "AmbientSound_42",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4694.0,
+        -3534.2,
+        855.6
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_rock_warn_03",
+      "name": "AmbientSound_43",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4838.9,
+        -2869.7,
+        678.3
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_rock_hit_01",
+      "name": "AmbientSound_44",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4947.8,
+        -4165.1,
+        532.9
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_rock_hit_02",
+      "name": "AmbientSound_45",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4694.0,
+        -3534.2,
+        355.6
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_rock_hit_03",
+      "name": "AmbientSound_46",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -4838.9,
+        -2869.7,
+        178.3
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_vine_hit_01",
+      "name": "AmbientSound_47",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -3265.0,
+        0.0,
+        250.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_vine_cut_01",
+      "name": "AmbientSound_48",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -3265.0,
+        0.0,
+        250.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_crow_01",
+      "name": "AmbientSound_49",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1018.7,
+        -2584.4,
+        724.2
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_crow_02",
+      "name": "AmbientSound_50",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1133.8,
+        -3014.4,
+        828.3
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_crow_03",
+      "name": "AmbientSound_51",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1466.6,
+        2750.3,
+        883.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_crow_04",
+      "name": "AmbientSound_52",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1260.0,
+        2852.2,
+        1120.7
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_crow_05",
+      "name": "AmbientSound_53",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        736.0,
+        -2805.1,
+        99.4
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_crow_06",
+      "name": "AmbientSound_54",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        1060.1,
+        -2623.9,
+        1450.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_crow_07",
+      "name": "AmbientSound_55",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        197.4,
+        -2823.1,
+        1560.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S173_crow_08",
+      "name": "AmbientSound_56",
+      "cls": "AmbientSound",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -1328.6,
+        2498.7,
+        1500.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S195_Wall_GateE",
+      "name": "StaticMeshActor_412",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2405.0,
+        475.0,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        4.7,
+        0.3,
+        6.0
+      ]
+    },
+    {
+      "label": "S195_Wall_GateW",
+      "name": "StaticMeshActor_413",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2405.0,
+        -475.0,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        4.7,
+        0.3,
+        6.0
+      ]
+    },
+    {
+      "label": "S195_Box_Arc159",
+      "name": "StaticMeshActor_414",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2675.0,
+        695.0,
+        150.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        68.0
+      ],
+      "scale": [
+        1.27,
+        1.58,
+        3.0
+      ]
+    },
+    {
+      "label": "S195_Box_Arc198",
+      "name": "StaticMeshActor_415",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2708.0,
+        -552.0,
+        150.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        18.0
+      ],
+      "scale": [
+        1.58,
+        1.35,
+        3.0
+      ]
+    },
+    {
+      "label": "S195_Gate_LowE",
+      "name": "StaticMeshActor_416",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2960.0,
+        392.5,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.2,
+        2.95,
+        6.0
+      ]
+    },
+    {
+      "label": "S195_Gate_LowW",
+      "name": "StaticMeshActor_417",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2960.0,
+        -392.5,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.2,
+        2.95,
+        6.0
+      ]
+    },
+    {
+      "label": "S195_Gate_UpE",
+      "name": "StaticMeshActor_418",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2702.0,
+        380.0,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.96,
+        0.8,
+        6.0
+      ]
+    },
+    {
+      "label": "S195_Gate_UpW",
+      "name": "StaticMeshActor_419",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2702.0,
+        -380.0,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.96,
+        0.8,
+        6.0
+      ]
+    },
+    {
+      "label": "S203_FloorCover_Gate",
+      "name": "StaticMeshActor_430",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2811.0,
+        0.0,
+        3.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        5.02,
+        12.6,
+        1.0
+      ]
+    },
+    {
+      "label": "S203_FloorRamp_South",
+      "name": "StaticMeshActor_431",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -3077.0,
+        0.0,
+        2.0
+      ],
+      "rot": [
+        0.0,
+        3.3664605617523193,
+        0.0
+      ],
+      "scale": [
+        0.34,
+        6.0,
+        1.0
+      ]
+    },
+    {
+      "label": "S203_Dec_Seam_0",
+      "name": "DecalActor_18",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -3090.0,
+        -175.0,
+        5.0
+      ],
+      "rot": [
+        0.0,
+        -90.0,
+        20.0
+      ],
+      "scale": [
+        1.0,
+        0.38659317180502095,
+        0.38659317180502095
+      ]
+    },
+    {
+      "label": "S203_Dec_Seam_1",
+      "name": "DecalActor_19",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -3083.0,
+        -40.0,
+        5.0
+      ],
+      "rot": [
+        0.0,
+        -90.0,
+        135.0
+      ],
+      "scale": [
+        1.0,
+        0.3286041960342678,
+        0.3286041960342678
+      ]
+    },
+    {
+      "label": "S203_Dec_Seam_2",
+      "name": "DecalActor_20",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -3098.0,
+        95.0,
+        5.0
+      ],
+      "rot": [
+        0.0,
+        -90.0,
+        -110.0
+      ],
+      "scale": [
+        1.0,
+        0.405922830395272,
+        0.405922830395272
+      ]
+    },
+    {
+      "label": "S203_Dec_Seam_3",
+      "name": "DecalActor_21",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -3086.0,
+        215.0,
+        5.0
+      ],
+      "rot": [
+        0.0,
+        -90.0,
+        70.0
+      ],
+      "scale": [
+        1.0,
+        0.3092745374440168,
+        0.3092745374440168
+      ]
+    },
+    {
+      "label": "S203_Dec_Seam_4",
+      "name": "DecalActor_22",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2572.0,
+        -330.0,
+        5.0
+      ],
+      "rot": [
+        0.0,
+        -90.0,
+        40.0
+      ],
+      "scale": [
+        1.0,
+        0.3092745374440168,
+        0.3092745374440168
+      ]
+    },
+    {
+      "label": "S203_Dec_Seam_5",
+      "name": "DecalActor_23",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2566.0,
+        -110.0,
+        5.0
+      ],
+      "rot": [
+        0.0,
+        -90.0,
+        -170.0
+      ],
+      "scale": [
+        1.0,
+        0.28994487885376574,
+        0.28994487885376574
+      ]
+    },
+    {
+      "label": "S203_Dec_Seam_6",
+      "name": "DecalActor_24",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2574.0,
+        130.0,
+        5.0
+      ],
+      "rot": [
+        0.0,
+        -90.0,
+        -60.0
+      ],
+      "scale": [
+        1.0,
+        0.3092745374440168,
+        0.3092745374440168
+      ]
+    },
+    {
+      "label": "S203_Dec_Seam_7",
+      "name": "DecalActor_25",
+      "cls": "DecalActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2568.0,
+        350.0,
+        5.0
+      ],
+      "rot": [
+        0.0,
+        -90.0,
+        110.0
+      ],
+      "scale": [
+        1.0,
+        0.28994487885376574,
+        0.28994487885376574
+      ]
+    },
+    {
+      "label": "S203_CamBlock_ArcE",
+      "name": "StaticMeshActor_432",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2476.1580557870648,
+        1051.0667356361464,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        23.0
+      ],
+      "scale": [
+        0.2,
+        4.7,
+        6.0
+      ]
+    },
+    {
+      "label": "S203_CamBlock_ArcW",
+      "name": "StaticMeshActor_433",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        2476.1580557870648,
+        -1051.0667356361464,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -23.0
+      ],
+      "scale": [
+        0.2,
+        4.7,
+        6.0
+      ]
+    },
+    {
+      "label": "S203_CamBlock_GateE",
+      "name": "StaticMeshActor_434",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2690.0,
+        645.0,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        0.1,
+        2.2,
+        6.0
+      ]
+    },
+    {
+      "label": "S203_CamBlock_GateW1",
+      "name": "StaticMeshActor_435",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2745.0,
+        -478.0,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        0.1,
+        1.3,
+        6.0
+      ]
+    },
+    {
+      "label": "S203_CamBlock_GateW2",
+      "name": "StaticMeshActor_436",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2637.0,
+        -532.0,
+        300.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        50.0
+      ],
+      "scale": [
+        0.1,
+        1.5,
+        6.0
+      ]
+    },
+    {
+      "label": "S195_Rubble_0",
+      "name": "StaticMeshActor_452",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2540.0,
+        510.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.75,
+        0.55,
+        1.15
+      ]
+    },
+    {
+      "label": "S195_Rubble_1",
+      "name": "StaticMeshActor_453",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2390.0,
+        510.0,
+        -4.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "scale": [
+        0.8,
+        0.6,
+        1.3
+      ]
+    },
+    {
+      "label": "S195_Rubble_2",
+      "name": "StaticMeshActor_454",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2250.0,
+        510.0,
+        -8.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.7,
+        0.55,
+        1.1
+      ]
+    },
+    {
+      "label": "S195_Rubble_3",
+      "name": "StaticMeshActor_455",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2540.0,
+        -510.0,
+        -1.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.75,
+        0.55,
+        1.15
+      ]
+    },
+    {
+      "label": "S195_Rubble_4",
+      "name": "StaticMeshActor_456",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2390.0,
+        -510.0,
+        -1.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "scale": [
+        0.8,
+        0.6,
+        1.3
+      ]
+    },
+    {
+      "label": "S195_Rubble_5",
+      "name": "StaticMeshActor_457",
+      "cls": "StaticMeshActor",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Main.L_Morden_Main",
+      "loc": [
+        -2250.0,
+        -510.0,
+        -8.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.7,
+        0.55,
+        1.1
+      ]
+    },
+    {
+      "label": "MordenArenaStart",
+      "name": "PlayerStart_0",
+      "cls": "PlayerStart",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        1631.0,
+        0.0,
+        99.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "MordenTutorialStart",
+      "name": "PlayerStart_1",
+      "cls": "PlayerStart",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -10150.0,
+        -6104.0,
+        1301.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "Checkpoint_MOVE",
+      "name": "MordenTutorialCheckpoint_0",
+      "cls": "MordenTutorialCheckpoint",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -10101.0,
+        -4629.0,
+        1350.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        104.5999984741211
+      ],
+      "scale": [
+        2.5,
+        1.7777777777777777,
+        1.0
+      ]
+    },
+    {
+      "label": "Checkpoint_JUMP",
+      "name": "MordenTutorialCheckpoint_1",
+      "cls": "MordenTutorialCheckpoint",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -6926.0,
+        -1542.0,
+        750.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -54.099998474121094
+      ],
+      "scale": [
+        2.5,
+        1.7777777777777777,
+        1.0
+      ]
+    },
+    {
+      "label": "Checkpoint_CROUCH",
+      "name": "MordenTutorialCheckpoint_2",
+      "cls": "MordenTutorialCheckpoint",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -6143.0,
+        -4735.0,
+        750.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -77.9000015258789
+      ],
+      "scale": [
+        2.5,
+        1.7777777777777777,
+        1.0
+      ]
+    },
+    {
+      "label": "Checkpoint_ROLL",
+      "name": "MordenTutorialCheckpoint_3",
+      "cls": "MordenTutorialCheckpoint",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -4718.0,
+        -2629.0,
+        260.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        85.19999694824219
+      ],
+      "scale": [
+        2.5,
+        1.7777777777777777,
+        1.0
+      ]
+    },
+    {
+      "label": "SouthEntrance",
+      "name": "MordenArenaEntrance_0",
+      "cls": "MordenArenaEntrance",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -3022.0,
+        0.0,
+        150.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "VineCollision",
+      "name": "MordenTutorialVine_0",
+      "cls": "MordenTutorialVine",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -3265.0,
+        0.0,
+        350.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.38,
+        5.0,
+        7.0
+      ]
+    },
+    {
+      "label": "Rockfall_1",
+      "name": "MordenTutorialRockfall_0",
+      "cls": "MordenTutorialRockfall",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -4948.0,
+        -4165.0,
+        600.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "Rockfall_2",
+      "name": "MordenTutorialRockfall_1",
+      "cls": "MordenTutorialRockfall",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -4694.0,
+        -3534.0,
+        425.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "Rockfall_3",
+      "name": "MordenTutorialRockfall_2",
+      "cls": "MordenTutorialRockfall",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        -4839.0,
+        -2870.0,
+        250.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "MordenBoss",
+      "name": "BP_MordenBoss_Test_C_0",
+      "cls": "BP_MordenBoss_C",
+      "outer": "/Game/ProjectMorden/Maps/L_Morden_Gameplay.L_Morden_Gameplay",
+      "loc": [
+        1850.0,
+        0.0,
+        137.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "animations": {
+    "/Game/ProjectMorden/Animations/A_Morden_ParryReact": {
+      "force_root_lock": "True",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Attack": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Death": {
+      "force_root_lock": "False",
+      "enable_root_motion": "True",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Hit": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Idle": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Move": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Parry": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Recover": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Run": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Strike": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Boss/A_Boss_Tell": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Air": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Attack": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Crouch": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Death": {
+      "force_root_lock": "True",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.ANIM_FIRST_FRAME: 1>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Hit": {
+      "force_root_lock": "True",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.ANIM_FIRST_FRAME: 1>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Idle": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Jump": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Land": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_LowMove": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Move": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Parry": {
+      "force_root_lock": "False",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.REF_POSE: 0>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Recoil": {
+      "force_root_lock": "True",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.ANIM_FIRST_FRAME: 1>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Roll": {
+      "force_root_lock": "True",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.ANIM_FIRST_FRAME: 1>",
+      "rate_scale": "1.0"
+    },
+    "/Game/ProjectMorden/Animations/Player/A_Player_Thrust": {
+      "force_root_lock": "True",
+      "enable_root_motion": "False",
+      "root_motion_root_lock": "<RootMotionRootLock.ANIM_FIRST_FRAME: 1>",
+      "rate_scale": "1.0"
+    }
+  }
+}

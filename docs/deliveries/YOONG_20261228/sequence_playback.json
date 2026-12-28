@@ -1,0 +1,23 @@
+[
+  {
+    "sequence": "/Game/YOONG/Cinematics/Entry_20261227/LS_Entry_v23",
+    "expected_s": 10.0667,
+    "max_playback_s": 10.05,
+    "wall_s": 9.735,
+    "status": "PASS"
+  },
+  {
+    "sequence": "/Game/YOONG/Cinematics/Ending_20261227/LS_Ending_v22",
+    "expected_s": 29.1333,
+    "max_playback_s": 29.1319,
+    "wall_s": 28.984,
+    "status": "PASS"
+  },
+  {
+    "sequence": "/Game/YOONG/Cinematics/Epilogue_20261226/LS_Epilogue_v01",
+    "expected_s": 8.7,
+    "max_playback_s": 8.6934,
+    "wall_s": 8.687,
+    "status": "PASS"
+  }
+]

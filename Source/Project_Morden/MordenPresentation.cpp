@@ -53,10 +53,10 @@ void UMordenPresentation::Update(float Health, int32 Lesson, bool bVisible)
     {
         if (auto* Part = Bar->GetWidgetFromName(Name))
         {
-            if (auto* Box = Cast<USizeBox>(Part)) { Box->SetWidthOverride(492.f * Ratio); }
+            if (auto* Box = Cast<USizeBox>(Part)) { Box->SetWidthOverride(264.f * Ratio); }
             else if (auto* Canvas = Cast<UCanvasPanelSlot>(Part->Slot))
             {
-                Canvas->SetSize(FVector2D(492.f * Ratio, Canvas->GetSize().Y));
+                Canvas->SetSize(FVector2D(264.f * Ratio, Canvas->GetSize().Y));
             }
         }
     };

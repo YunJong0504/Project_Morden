@@ -1,0 +1,4 @@
+[2026.12.28-15.40.25:365][102]LogPython: FINAL_MAIN_SMOKE {'status': 'PASS', 'sword_yaw': -39.999999694964075, 'health_width': 264.0, 'player_health': 90.0, 'boss_health': 300.0}
+[2026.12.28-15.40.36:817][805]LogPython: FINAL_MAIN_SEQUENCE {'sequence': '/Game/ProjectMorden/Cinematics/Entry_20261227/LS_Entry_v23', 'expected_s': 10.0667, 'max_playback_s': 10.05, 'status': 'PASS'}
+[2026.12.28-15.41.07:339][381]LogPython: FINAL_MAIN_SEQUENCE {'sequence': '/Game/ProjectMorden/Cinematics/Ending_20261227/LS_Ending_v22', 'expected_s': 29.1333, 'max_playback_s': 29.1286, 'status': 'PASS'}
+[2026.12.28-15.41.17:430][528]LogPython: FINAL_MAIN_SEQUENCE {'sequence': '/Game/ProjectMorden/Cinematics/Epilogue_20261226/LS_Epilogue_v01', 'expected_s': 8.7, 'max_playback_s': 8.6947, 'status': 'PASS'}
