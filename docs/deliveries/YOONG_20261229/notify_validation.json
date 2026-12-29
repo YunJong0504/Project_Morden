@@ -1,0 +1,173 @@
+{
+  "Player/A_Player_Attack": {
+    "events": [
+      {
+        "name": "TimedNiagaraEffect",
+        "start": 0.382999986410141,
+        "duration": 0.25699999928474426,
+        "class": "AnimNotifyState_TimedNiagaraEffect",
+        "asset": "/Game/ProjectMorden/VFX/Combat/SwordTrail_20261229/NS_SwordTrail_Attack1.NS_SwordTrail_Attack1"
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.41679999232292175,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.4652000069618225,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.5,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 1.013100028038025,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 1.0492000579833984,
+        "duration": 0.0
+      }
+    ],
+    "hit_window": [
+      0.47,
+      0.52
+    ]
+  },
+  "Boss/A_Boss_Attack": {
+    "events": [
+      {
+        "name": "PlaySound",
+        "start": 0.20100000500679016,
+        "duration": 0.0
+      },
+      {
+        "name": "TimedNiagaraEffect",
+        "start": 0.8669999837875366,
+        "duration": 0.3070000112056732,
+        "class": "AnimNotifyState_TimedNiagaraEffect",
+        "asset": "/Game/ProjectMorden/VFX/Combat/SwordTrail_20261229/NS_SwordTrail_Slam.NS_SwordTrail_Slam"
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.8849999904632568,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.916700005531311,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 1.0017999410629272,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 1.0168999433517456,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 1.0285999774932861,
+        "duration": 0.0
+      },
+      {
+        "name": "PlayNiagaraEffect",
+        "start": 1.0333000421524048,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 1.0855000019073486,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 1.4967999458312988,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 1.9333000183105469,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 2.0006000995635986,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 2.235100030899048,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 2.4511001110076904,
+        "duration": 0.0
+      }
+    ],
+    "hit_window": [
+      0.94,
+      1.04
+    ]
+  },
+  "Boss/A_Boss_Strike": {
+    "events": [
+      {
+        "name": "PlaySound",
+        "start": 0.0006000000284984708,
+        "duration": 0.0
+      },
+      {
+        "name": "TimedNiagaraEffect",
+        "start": 0.367000013589859,
+        "duration": 0.28999999165534973,
+        "class": "AnimNotifyState_TimedNiagaraEffect",
+        "asset": "/Game/ProjectMorden/VFX/Combat/SwordTrail_20261229/NS_SwordTrail_Dash.NS_SwordTrail_Dash"
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.4000000059604645,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.41769999265670776,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.41830000281333923,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.4668999910354614,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.545199990272522,
+        "duration": 0.0
+      },
+      {
+        "name": "PlaySound",
+        "start": 0.8184999823570251,
+        "duration": 0.0
+      }
+    ],
+    "hit_window": [
+      0.37,
+      0.55
+    ]
+  },
+  "pass": true
+}

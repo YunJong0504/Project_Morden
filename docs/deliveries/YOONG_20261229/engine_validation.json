@@ -1,0 +1,685 @@
+{
+  "loaded": 2293,
+  "failed": [],
+  "classes": {
+    "StaticMesh": 802,
+    "Blueprint": 6,
+    "MaterialInstanceConstant": 389,
+    "Material": 149,
+    "Texture2D": 566,
+    "Texture2DArray": 3,
+    "SoundAttenuation": 6,
+    "SoundClass": 9,
+    "SoundConcurrency": 10,
+    "SubmixEffectDynamicsProcessorPreset": 1,
+    "SoundSubmix": 1,
+    "MetaSoundSource": 1,
+    "SoundWave": 169,
+    "Skeleton": 11,
+    "GeometryCache": 5,
+    "LevelSequence": 3,
+    "MaterialParameterCollection": 4,
+    "AnimSequence": 61,
+    "TextureCube": 3,
+    "SkeletalMesh": 17,
+    "PhysicalMaterial": 1,
+    "NiagaraSystem": 33,
+    "NiagaraEffectType": 4,
+    "MaterialFunction": 6,
+    "PhysicsAsset": 6,
+    "ChaosClothAsset": 5,
+    "Dataflow": 5,
+    "FontFace": 5,
+    "Font": 2,
+    "StringTable": 1,
+    "WidgetBlueprint": 8,
+    "SkeletalMeshLODSettings": 1
+  },
+  "blueprints": [
+    "/Game/YOONG/Arena/Backdrop/BP_BackdropISM",
+    "/Game/YOONG/Characters/Boss/BP_Morden_M1a",
+    "/Game/YOONG/Characters/Player/BP_Player_M1a",
+    "/Game/YOONG/Tutorial/Boulder_v01/BP_Tut_FallingBoulder",
+    "/Game/YOONG/Tutorial/Wall_v01/BP_StoneISM_Container",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_BossName",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Credits",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Death",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_KeyGuide",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Loading",
+    "/Game/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Victory",
+    "/Game/YOONG/_Test/UI_20261225_v14/Widgets/WBP_PlayerHealth",
+    "/Game/YOONG/_Test/UI_20261225_v14/Widgets/WBP_Title",
+    "/Game/YOONG/_Test/VFX_Torch_20261216/BP_TorchFire"
+  ],
+  "blueprint_errors": [],
+  "maps": {
+    "/Game/YOONG/Maps/L_Arena_Art_20261215": {
+      "actor_count": 771,
+      "markers": [
+        {
+          "label": "Blocking_30",
+          "location": [
+            -1590.990258,
+            -1590.990258,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_31",
+          "location": [
+            -1785.045016,
+            -1369.713215,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_32",
+          "location": [
+            -1948.557159,
+            -1125.0,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_33",
+          "location": [
+            -2078.728948,
+            -861.037723,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_34",
+          "location": [
+            -2173.333109,
+            -582.342851,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_35",
+          "location": [
+            -2230.750938,
+            -293.683932,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_36",
+          "location": [
+            -2250.0,
+            -0.0,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_37",
+          "location": [
+            -2230.750938,
+            293.683932,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_38",
+          "location": [
+            -2173.333109,
+            582.342851,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_39",
+          "location": [
+            -2078.728948,
+            861.037723,
+            300.0
+          ]
+        },
+        {
+          "label": "Proxy_Player_1p8m",
+          "location": [
+            1550.0,
+            0.0,
+            90.0
+          ]
+        },
+        {
+          "label": "Proxy_Morden_2p7m",
+          "location": [
+            1850.0,
+            0.0,
+            135.0
+          ]
+        }
+      ]
+    },
+    "/Game/YOONG/Maps/L_Arena_Blockout": {
+      "actor_count": 4
+    },
+    "/Game/YOONG/Maps/L_Arena_HfProps_20261215": {
+      "actor_count": 159
+    },
+    "/Game/YOONG/Maps/L_Env_Sky_20261216_color": {
+      "actor_count": 68
+    },
+    "/Game/YOONG/Maps/L_Env_Sky_Tut_20261214_bg": {
+      "actor_count": 22
+    },
+    "/Game/YOONG/Maps/L_Tutorial_Assembly_20261216_torch": {
+      "actor_count": 1913,
+      "markers": [
+        {
+          "label": "Tut_Trigger_move",
+          "location": [
+            -10150.0,
+            -6103.6,
+            1350.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_move_End",
+          "location": [
+            -10100.536057776106,
+            -4629.014923191618,
+            1350.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_jump",
+          "location": [
+            -8605.820508577235,
+            -984.3034180962059,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_jump_End",
+          "location": [
+            -6925.665978936334,
+            -1542.1275125050574,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_crouch",
+          "location": [
+            -6266.9494401086085,
+            -4045.882660332374,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_crouch_End",
+          "location": [
+            -6142.602547076615,
+            -4734.521446975794,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_roll",
+          "location": [
+            -4890.040190589617,
+            -4671.735974790293,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_roll_End",
+          "location": [
+            -4718.250820695235,
+            -2628.9466063457876,
+            260.1436682057532
+          ]
+        },
+        {
+          "label": "Tut_Trigger_attack",
+          "location": [
+            -4080.0010969128884,
+            -159.5530004983014,
+            150.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_attack_End",
+          "location": [
+            -3404.209571064252,
+            -0.5958753561270285,
+            150.0
+          ]
+        },
+        {
+          "label": "PlayerStart_Tutorial",
+          "location": [
+            -10150.0,
+            -6103.6,
+            1301.0
+          ]
+        },
+        {
+          "label": "BP_Tut_FallingBoulder_1",
+          "location": [
+            -4947.814670959525,
+            -4165.110802859896,
+            934.8629648017128
+          ]
+        },
+        {
+          "label": "BP_Tut_FallingBoulder_2",
+          "location": [
+            -4694.037641200969,
+            -3534.1613443713995,
+            757.5935823582458
+          ]
+        },
+        {
+          "label": "BP_Tut_FallingBoulder_3",
+          "location": [
+            -4838.853090550941,
+            -2869.6852457571867,
+            580.3241999147789
+          ]
+        },
+        {
+          "label": "ARENA_Sun_DuskNorth",
+          "location": [
+            0.0,
+            0.0,
+            1000.0
+          ]
+        },
+        {
+          "label": "ARENA_HeightFog",
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "/Game/YOONG/Maps/L_Main_20261216_torch": {
+      "actor_count": 3459,
+      "markers": [
+        {
+          "label": "S317_Door_jambE",
+          "location": [
+            2860.0,
+            230.0,
+            320.0
+          ]
+        },
+        {
+          "label": "S317_Door_shaft_C",
+          "location": [
+            -3.470604658126831,
+            147.22019958496094,
+            69.2983627319336
+          ]
+        },
+        {
+          "label": "S317_Door_int_point_4",
+          "location": [
+            3840.0,
+            110.0,
+            130.0
+          ]
+        },
+        {
+          "label": "S317_Door_door",
+          "location": [
+            3050.0,
+            0.0,
+            500.0
+          ]
+        },
+        {
+          "label": "S317_Door_int_point_2",
+          "location": [
+            3380.0,
+            90.0,
+            130.0
+          ]
+        },
+        {
+          "label": "S317_Door_SM_int_backwall",
+          "location": [
+            8480.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "S317_Door_int_point_3",
+          "location": [
+            3670.0,
+            100.0,
+            130.0
+          ]
+        },
+        {
+          "label": "S317_Door_jambW",
+          "location": [
+            2860.0,
+            -230.0,
+            320.0
+          ]
+        },
+        {
+          "label": "S317_Door_int_point_1",
+          "location": [
+            3380.0,
+            -100.0,
+            130.0
+          ]
+        },
+        {
+          "label": "S317_Door_SM_int_arch_far",
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "S317_Door_int_spot",
+          "location": [
+            3332.0,
+            -168.0,
+            724.0
+          ]
+        },
+        {
+          "label": "S317_Door_int_point_5",
+          "location": [
+            3960.0,
+            -100.0,
+            130.0
+          ]
+        },
+        {
+          "label": "S317_Door_SM_int_arch_near",
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "S339_Door_ceil",
+          "location": [
+            2958.0,
+            0.0,
+            5290.0
+          ]
+        },
+        {
+          "label": "S339_Door_side_L",
+          "location": [
+            3625.0,
+            4785.0,
+            0.0
+          ]
+        },
+        {
+          "label": "S339_Door_side_R",
+          "location": [
+            3625.0,
+            -4785.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Blocking_30",
+          "location": [
+            -1590.990258,
+            -1590.990258,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_31",
+          "location": [
+            -1785.045016,
+            -1369.713215,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_32",
+          "location": [
+            -1948.557159,
+            -1125.0,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_33",
+          "location": [
+            -2078.728948,
+            -861.037723,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_34",
+          "location": [
+            -2173.333109,
+            -582.342851,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_35",
+          "location": [
+            -2230.750938,
+            -293.683932,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_36",
+          "location": [
+            -2250.0,
+            -0.0,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_37",
+          "location": [
+            -2230.750938,
+            293.683932,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_38",
+          "location": [
+            -2173.333109,
+            582.342851,
+            300.0
+          ]
+        },
+        {
+          "label": "Blocking_39",
+          "location": [
+            -2078.728948,
+            861.037723,
+            300.0
+          ]
+        },
+        {
+          "label": "Proxy_Player_1p8m",
+          "location": [
+            1550.0,
+            0.0,
+            90.0
+          ]
+        },
+        {
+          "label": "Proxy_Morden_2p7m",
+          "location": [
+            1850.0,
+            0.0,
+            135.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_move",
+          "location": [
+            -10150.0,
+            -6103.6,
+            1350.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_move_End",
+          "location": [
+            -10100.536057776106,
+            -4629.014923191618,
+            1350.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_jump",
+          "location": [
+            -8605.820508577235,
+            -984.3034180962059,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_jump_End",
+          "location": [
+            -6925.665978936334,
+            -1542.1275125050574,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_crouch",
+          "location": [
+            -6266.9494401086085,
+            -4045.882660332374,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_crouch_End",
+          "location": [
+            -6142.602547076615,
+            -4734.521446975794,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_roll",
+          "location": [
+            -4890.040190589617,
+            -4671.735974790293,
+            750.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_roll_End",
+          "location": [
+            -4718.250820695235,
+            -2628.9466063457876,
+            260.1436682057532
+          ]
+        },
+        {
+          "label": "Tut_Trigger_attack",
+          "location": [
+            -4080.0010969128884,
+            -159.5530004983014,
+            150.0
+          ]
+        },
+        {
+          "label": "Tut_Trigger_attack_End",
+          "location": [
+            -3404.209571064252,
+            -0.5958753561270285,
+            150.0
+          ]
+        },
+        {
+          "label": "PlayerStart_Tutorial",
+          "location": [
+            -10150.0,
+            -6103.6,
+            1301.0
+          ]
+        },
+        {
+          "label": "BP_Tut_FallingBoulder_1",
+          "location": [
+            -4947.814670959525,
+            -4165.110802859896,
+            934.8629648017128
+          ]
+        },
+        {
+          "label": "BP_Tut_FallingBoulder_2",
+          "location": [
+            -4694.037641200969,
+            -3534.1613443713995,
+            757.5935823582458
+          ]
+        },
+        {
+          "label": "BP_Tut_FallingBoulder_3",
+          "location": [
+            -4838.853090550941,
+            -2869.6852457571867,
+            580.3241999147789
+          ]
+        },
+        {
+          "label": "ARENA_Sun_DuskNorth",
+          "location": [
+            0.0,
+            0.0,
+            1000.0
+          ]
+        },
+        {
+          "label": "ARENA_HeightFog",
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "missing_game_dependencies": [],
+  "sequence_details": {
+    "/Game/YOONG/Cinematics/Ending_20261227/LS_Ending_v22": {
+      "start_frame": 0,
+      "end_frame": 874,
+      "fps": 30.0,
+      "duration_s": 29.133333333333333,
+      "bindings": 228
+    },
+    "/Game/YOONG/Cinematics/Entry_20261227/LS_Entry_v23": {
+      "start_frame": 0,
+      "end_frame": 604,
+      "fps": 60.0,
+      "duration_s": 10.066666666666666,
+      "bindings": 221
+    },
+    "/Game/YOONG/Cinematics/Epilogue_20261226/LS_Epilogue_v01": {
+      "start_frame": 0,
+      "end_frame": 261,
+      "fps": 30.0,
+      "duration_s": 8.7,
+      "bindings": 24
+    }
+  },
+  "errors": []
+}

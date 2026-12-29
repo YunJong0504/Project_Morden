@@ -1,0 +1,154 @@
+{
+  "manifest": 2300,
+  "actual": 2300,
+  "missing": [],
+  "extra": [],
+  "size_mismatch": [],
+  "counts": {
+    "new": 16,
+    "changed": 6,
+    "same": 2278,
+    "removed": 0
+  },
+  "changes": [
+    {
+      "path": "Content/YOONG/Cinematics/Entry_20261227/LS_Entry_v23.uasset",
+      "status": "changed",
+      "bytes": 5004232,
+      "sha256": "F59A5DD669D07F5168364F6C59D9608CA55A5157C2D159DA2FC82D15A174CD62"
+    },
+    {
+      "path": "Content/YOONG/Maps/L_Main_20261216_torch.umap",
+      "status": "changed",
+      "bytes": 1790854,
+      "sha256": "2C8A91BB0C6EB8E370CB28D8054D0B88A42EA26EBEDF60952992E8C89C1839C7"
+    },
+    {
+      "path": "Content/YOONG/VFX/Combat/SwordTrail_20261229/MI_SwordTrail_Attack1.uasset",
+      "status": "new",
+      "bytes": 9839,
+      "sha256": "2A27BFFEAD1E711828F1CFD2EB9BF057BE2C32DBDB87A4ABEE9B837CAF74AD61"
+    },
+    {
+      "path": "Content/YOONG/VFX/Combat/SwordTrail_20261229/MI_SwordTrail_Dash.uasset",
+      "status": "new",
+      "bytes": 9840,
+      "sha256": "593FBD5CE183FCE2832B687281A17F4F6BF6F08B07C3F8A53DC6C85C6A29FA4D"
+    },
+    {
+      "path": "Content/YOONG/VFX/Combat/SwordTrail_20261229/MI_SwordTrail_Slam.uasset",
+      "status": "new",
+      "bytes": 10451,
+      "sha256": "8BE953A5E0040EF57E20ED4BE12EC634C57D94AB4DB85F4E8B7D525123DF7BDE"
+    },
+    {
+      "path": "Content/YOONG/VFX/Combat/SwordTrail_20261229/M_SwordTrail_v01.uasset",
+      "status": "new",
+      "bytes": 21043,
+      "sha256": "24111EB4C419941C5F0EDC00583E6B14CD25F054716F9D3821EEEC1E5811992B"
+    },
+    {
+      "path": "Content/YOONG/VFX/Combat/SwordTrail_20261229/M_SwordTrail_v02.uasset",
+      "status": "new",
+      "bytes": 22409,
+      "sha256": "6AD62C305C55437EF76B0458A214938AB7CC0D9447D53DA5D51A58834F17E1E5"
+    },
+    {
+      "path": "Content/YOONG/VFX/Combat/SwordTrail_20261229/NS_SwordTrail_Attack1.uasset",
+      "status": "new",
+      "bytes": 133369,
+      "sha256": "9EEB5ED91D82E3806DCF6D3471FB4D5AC30F666D8085265070C26603EE3938E6"
+    },
+    {
+      "path": "Content/YOONG/VFX/Combat/SwordTrail_20261229/NS_SwordTrail_Dash.uasset",
+      "status": "new",
+      "bytes": 133342,
+      "sha256": "A4D4445B76003B62D5BF75B5F76DE09DD707642FC1403C4837017BCAD96BC62E"
+    },
+    {
+      "path": "Content/YOONG/VFX/Combat/SwordTrail_20261229/NS_SwordTrail_Slam.uasset",
+      "status": "new",
+      "bytes": 133342,
+      "sha256": "54DDB31172078E1E43D38794C60D99B8B380AE4BBDBA713875B27F8E192A9983"
+    },
+    {
+      "path": "Content/YOONG/_Test/S172_20261224/A_Boss_Dash_Strike_S155_v24.uasset",
+      "status": "changed",
+      "bytes": 524084,
+      "sha256": "9EBDC9D901D98F069389D4B1915ABDF8F0A2E2D8B53910CC1C019FAD90651412"
+    },
+    {
+      "path": "Content/YOONG/_Test/S172_20261224/A_Boss_Slam_s59v8b_s116_v1_s91.uasset",
+      "status": "changed",
+      "bytes": 1923175,
+      "sha256": "C2E333D029EE8762AA892C20C8F118E7A2F1226CDD54CEBA798E0294AEEDE4A6"
+    },
+    {
+      "path": "Content/YOONG/_Test/S172_20261224/A_P12_Attack1_ai3d_s54_v29b_s101_v2.uasset",
+      "status": "changed",
+      "bytes": 511252,
+      "sha256": "9F5CF5B25C9485D5E7625816E436966AE4D294DBE4AC845CC976C9FFBBA026FC"
+    },
+    {
+      "path": "Content/YOONG/_Test/UI_20261225_v13/Widgets/WBP_Credits.uasset",
+      "status": "changed",
+      "bytes": 94796,
+      "sha256": "7026A1807549D14A3D6A15EA9A8B8C734DF57B71CEBA383D876233D60B4CE123"
+    },
+    {
+      "path": "Content/YOONG/_Test/VFX_S269/MI_VFX269_Slash_attack1.uasset",
+      "status": "new",
+      "bytes": 8367,
+      "sha256": "0AF8ED735F4CE194D3CC36140D960FA5D3B2B9B49C9488B16C35760B268EEAEC"
+    },
+    {
+      "path": "Content/YOONG/_Test/VFX_S269/MI_VFX269_Slash_dash.uasset",
+      "status": "new",
+      "bytes": 8349,
+      "sha256": "909031E1432F2E45AD482FD6F5F327E743BC74DA8038A0461C30ABF9E17A7E12"
+    },
+    {
+      "path": "Content/YOONG/_Test/VFX_S269/MI_VFX269_Slash_slam.uasset",
+      "status": "new",
+      "bytes": 9217,
+      "sha256": "B94CD4A400A592BBA2076C6664DD246BA037E0455DF83DEEDDB6183ACD111000"
+    },
+    {
+      "path": "Content/YOONG/_Test/VFX_S269/M_VFX269_Slash_v01.uasset",
+      "status": "new",
+      "bytes": 19334,
+      "sha256": "731EE1CCD486B9C30C70914F76659F812EB5CEA2403867ECB89BFD621F04E724"
+    },
+    {
+      "path": "Content/YOONG/_Test/VFX_S269/M_VFX269_Slash_v02.uasset",
+      "status": "new",
+      "bytes": 20507,
+      "sha256": "D6CE73B55C79BE8818C247E05CB1354388D4AC3E59C5511CA40DDB85D49FDC3E"
+    },
+    {
+      "path": "Content/YOONG/_Test/VFX_S269/SM_VFX269_Slash_attack1_v4.uasset",
+      "status": "new",
+      "bytes": 19565,
+      "sha256": "D5A046A1E96D67C9F5233B6CA48815319CAD8D3A8A3FF5BF9DB63E858CDACE55"
+    },
+    {
+      "path": "Content/YOONG/_Test/VFX_S269/SM_VFX269_Slash_dash_v3.uasset",
+      "status": "new",
+      "bytes": 20232,
+      "sha256": "5562100822750AE31823574CB0AD644B8FC478574D3C0D1E966DA756FA9C6D98"
+    },
+    {
+      "path": "Content/YOONG/_Test/VFX_S269/SM_VFX269_Slash_slam_v3.uasset",
+      "status": "new",
+      "bytes": 20593,
+      "sha256": "36C0E5665C02C022E79C1D8DE80590AE8E9ACF8954A1C6C460A5AEEB019D0D36"
+    }
+  ],
+  "changed_documents": [
+    "02_부록_동작표.md",
+    "02_연결안내.md",
+    "03_아직_안_된_것.md",
+    "05_출처와_이용조건.md",
+    "이윤종_요청목록_답변.md"
+  ]
+}
