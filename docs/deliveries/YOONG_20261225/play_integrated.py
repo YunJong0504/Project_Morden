@@ -103,7 +103,10 @@ def run():
  yield from wait(.4)
  log('ending',phase())
  assert phase()==u.MordenGamePhase.ENDING
- yield from wait(6)
+ deadline=time.monotonic()+120
+ while phase()!=u.MordenGamePhase.END_SCREEN:
+  assert time.monotonic()<deadline,'ending timeout'
+  yield
  log('end',phase())
  assert phase()==u.MordenGamePhase.END_SCREEN
  log('PASS')

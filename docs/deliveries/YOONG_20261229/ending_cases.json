@@ -1,0 +1,18 @@
+[
+  {
+    "case": "interrupt_cinematic",
+    "status": "PASS"
+  },
+  {
+    "case": "skip_confirm_timeout_then_real_epilogue",
+    "status": "PASS"
+  },
+  {
+    "case": "missing_ending_and_epilogue",
+    "status": "PASS"
+  },
+  {
+    "case": "missing_ending_interrupt_credits",
+    "status": "PASS"
+  }
+]

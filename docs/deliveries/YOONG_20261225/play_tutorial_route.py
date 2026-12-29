@@ -281,7 +281,34 @@ def run():
   for _ in range(12):
    steer(1,0)
    yield
-  yield from until(lambda:phase()==P.END_SCREEN,10)
+  stage=lambda:m.get_editor_property('EndingStage')
+  E=u.MordenEndingStage
+  seen=[]
+  deadline=time.monotonic()+120
+  start_stage=time.monotonic()
+  while phase()!=P.END_SCREEN:
+   assert time.monotonic()<deadline,'ending timeout'
+   assert phase()==P.ENDING and not m.get_editor_property('EndScreenWidget')
+   assert pc.is_move_input_ignored() and pc.is_look_input_ignored()
+   current=stage()
+   if not seen or seen[-1]!=current:
+    if seen: log('ending_stage_duration',str(seen[-1]),round(time.monotonic()-start_stage,3))
+    seen.append(current)
+    start_stage=time.monotonic()
+    log('ending_stage',str(current))
+   if current in (E.CINEMATIC,E.EPILOGUE):
+    sequence=m.get_editor_property('EndingSequenceActor')
+    expected='LS_Ending_v22' if current==E.CINEMATIC else 'LS_Epilogue_v01'
+    assert sequence and sequence.get_sequence().get_name()==expected
+    assert p.get_editor_property('hidden') and b.get_editor_property('hidden')
+   if current==E.CREDITS:
+    widget=m.get_editor_property('EndingCreditsWidget')
+    assert widget and widget.is_in_viewport()
+    assert not m.get_editor_property('EndingSequenceActor')
+   yield
+  log('ending_stage_duration',str(seen[-1]),round(time.monotonic()-start_stage,3))
+  assert seen==[E.VICTORY,E.CINEMATIC,E.CREDITS,E.EPILOGUE],seen
+  assert not m.get_editor_property('EndingSequenceActor') and not m.get_editor_property('EndingCreditsWidget')
   assert (pos()-origin).length()<1
   ui(-1)
   panel=m.get_editor_property('EndScreenWidget')

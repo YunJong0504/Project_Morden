@@ -18,6 +18,9 @@
 #include "LevelSequence.h"
 #include "LevelSequenceActor.h"
 #include "LevelSequencePlayer.h"
+#include "MordenEndingCredits.h"
+#include "Components/AudioComponent.h"
+#include "Sound/SoundBase.h"
 
 AProject_MordenGameMode::AProject_MordenGameMode()
 {
@@ -25,6 +28,14 @@ AProject_MordenGameMode::AProject_MordenGameMode()
 	StartScreenWidgetClass = UMordenStartScreen::StaticClass();
 	BossIntroSequence = TSoftObjectPtr<ULevelSequence>(FSoftObjectPath(
 		TEXT("/Game/ProjectMorden/Cinematics/Entry_20261227/LS_Entry_v23.LS_Entry_v23")));
+	EndingSequence = TSoftObjectPtr<ULevelSequence>(FSoftObjectPath(
+		TEXT("/Game/ProjectMorden/Cinematics/Ending_20261227/LS_Ending_v22.LS_Ending_v22")));
+	EpilogueSequence = TSoftObjectPtr<ULevelSequence>(FSoftObjectPath(
+		TEXT("/Game/ProjectMorden/Cinematics/Epilogue_20261226/LS_Epilogue_v01.LS_Epilogue_v01")));
+	CreditsMusic = TSoftObjectPtr<USoundBase>(FSoftObjectPath(
+		TEXT("/Game/ProjectMorden/Audio/Music_20261225/MUS_Credits_v06.MUS_Credits_v06")));
+	EpilogueSound = TSoftObjectPtr<USoundBase>(FSoftObjectPath(
+		TEXT("/Game/ProjectMorden/Audio/Temp/SW_Epilogue_SFX_v2.SW_Epilogue_SFX_v2")));
 }
 
 void AProject_MordenGameMode::BeginPlay()
@@ -91,6 +102,7 @@ void AProject_MordenGameMode::UpdatePresentation()
 void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	ClearBossIntro();
+	ClearEnding(true);
 	DestroyIntroCamera();
 	GetWorldTimerManager().ClearTimer(PresentationTimer);
 	if (Presentation) { Presentation->Close(); }
@@ -260,19 +272,11 @@ void AProject_MordenGameMode::SetCurrentPhase(EMordenGamePhase NewPhase)
 		ClearBossIntro(NewPhase == EMordenGamePhase::FirstParry && bIntroCompleted);
 	}
 
-	//[엔딩 중단] 다른 단계로 전환하면 남은 예약과 암전을 해제한다.
+	//[엔딩 정리] 종료 화면에서는 조작 차단을 유지하고 외부 전환에서는 복원한다.
 	if (CurrentPhase == EMordenGamePhase::Ending && NewPhase != CurrentPhase)
 	{
-		GetWorldTimerManager().ClearTimer(EndingTimer);
-		if (NewPhase != EMordenGamePhase::EndScreen)
-		{
-			if (APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0))
-			{
-				Camera->StopCameraFade();
-			}
-		}
+		ClearEnding(NewPhase == EMordenGamePhase::EndScreen);
 	}
-
 	//[기본 안내 종료] 보스 등장 및 재도전 화면에 조작 안내를 남기지 않는다.
 	if (NewPhase != EMordenGamePhase::Tutorial && TutorialGuide)
 	{
@@ -524,48 +528,220 @@ void AProject_MordenGameMode::HandleBossDefeated()
 		return;
 	}
 
-	//[엔딩 단계 진입] 보스 처치 이후의 진행 단계로 전환한다.
+	//[승리 표시] 사망 동작과 기존 승리 배너가 끝난 뒤 최종 엔딩을 시작한다.
 	SetCurrentPhase(EMordenGamePhase::Ending);
+	EndingStage = EMordenEndingStage::Victory;
 	if (Presentation) { Presentation->Banner(TEXT("Victory"), 5.4f); }
 
-	//[엔딩 조작 차단] 플레이어의 이동·공격 등 새로운 입력을 막는다.
-	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
-
-	AProject_MordenCharacter* Player = Cast<AProject_MordenCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
-
-	if (IsValid(PlayerController) && IsValid(Player))
+	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
+	if (IsValid(PC))
 	{
-		Player->DisableInput(PlayerController);
-
-		//[엔딩 이동 정지] 남아 있는 이동 입력과 진행 중인 이동을 멈춘다.
-		Player->ConsumeMovementInputVector();
-		Player->StopJumping();
-		Player->GetCharacterMovement()->StopMovementImmediately();
-		Player->GetCharacterMovement()->DisableMovement();
+		EndingPreviousView = PC->GetViewTarget();
+		PC->SetIgnoreMoveInput(true);
+		PC->SetIgnoreLookInput(true);
+		bEndingInputLocked = true;
+		if (ACharacter* Player = PC->GetCharacter())
+		{
+			EndingPlayerState.CaptureAndFreeze(Player, false);
+			Player->DisableInput(PC);
+		}
 	}
+	if (IsValid(GameHUDWidget)) { GameHUDWidget->SetVisibility(ESlateVisibility::Collapsed); }
+	UpdatePresentation();
 
-	//[전투 화면 정리] 암전 시작과 동시에 체력바와 안내를 제거한다.
-	if (IsValid(GameHUDWidget))
+	if (GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main")))
 	{
-		GameHUDWidget->RemoveFromParent();
-		GameHUDWidget = nullptr;
-	}
-
-	//[임시 엔딩 연출] 현재 전투 장면을 검게 전환하고 종료 화면 뒤에도 암전을 유지한다.
-	APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0);
-	if (!IsValid(Camera) || EndingFadeDuration <= 0.f)
-	{
-		HandleEndingFinished();
+		GetWorldTimerManager().SetTimer(EndingTimer, this, &AProject_MordenGameMode::BeginEndingCinematic, 5.4f);
 		return;
 	}
-	Camera->StartCameraFade(0.f, 1.f, EndingFadeDuration, FLinearColor::Black, false, true);
-	GetWorldTimerManager().SetTimer(EndingTimer, this, &AProject_MordenGameMode::HandleEndingFinished, EndingFadeDuration);
+
+	//[연습 맵 호환] 실제 엔딩의 배경이 없는 맵은 기존 암전으로 마무리한다.
+	if (PC && PC->PlayerCameraManager && EndingFadeDuration > 0.f)
+	{
+		PC->PlayerCameraManager->StartCameraFade(0.f, 1.f, EndingFadeDuration, FLinearColor::Black, false, true);
+		GetWorldTimerManager().SetTimer(EndingTimer, this, &AProject_MordenGameMode::HandleEndingFinished, EndingFadeDuration);
+	}
+	else { HandleEndingFinished(); }
 }
 
+void AProject_MordenGameMode::BeginEndingCinematic()
+{
+	if (CurrentPhase != EMordenGamePhase::Ending || EndingStage != EMordenEndingStage::Victory) { return; }
+	EndingStage = EMordenEndingStage::Cinematic;
+	if (Presentation) { Presentation->Close(); }
+	if (EndingPlayerState.Character.IsValid())
+	{
+		EndingPlayerState.Character->SetActorHiddenInGame(true);
+		EndingPlayerState.Character->SetActorEnableCollision(false);
+	}
+	EndingBossState.CaptureAndFreeze(Cast<ACharacter>(UGameplayStatics::GetActorOfClass(this, AMordenBossCharacter::StaticClass())));
+
+	//[엔딩 재생] 영상에 이미 음악 및 암전이 포함되어 있다.
+	if (!PlayEndingSequence(EndingSequence)) { QueueEndingAdvance(); }
+}
+
+bool AProject_MordenGameMode::PlayEndingSequence(const TSoftObjectPtr<ULevelSequence>& Asset)
+{
+	ULevelSequence* Sequence = Asset.LoadSynchronous();
+	if (!IsValid(Sequence)) { return false; }
+
+	FMovieSceneSequencePlaybackSettings Settings;
+	Settings.bPauseAtEnd = false;
+	Settings.FinishCompletionStateOverride = EMovieSceneCompletionModeOverride::ForceRestoreState;
+	ALevelSequenceActor* Actor = nullptr;
+	EndingSequencePlayer = ULevelSequencePlayer::CreateLevelSequencePlayer(this, Sequence, Settings, Actor);
+	EndingSequenceActor = Actor;
+	if (!IsValid(EndingSequencePlayer) || !IsValid(EndingSequenceActor)) { return false; }
+	const double Duration = EndingSequencePlayer->GetDuration().AsSeconds();
+	if (Duration <= 0.0) { return false; }
+
+	EndingSequencePlayer->OnFinished.AddDynamic(this, &AProject_MordenGameMode::QueueEndingAdvance);
+	EndingSequencePlayer->OnStop.AddDynamic(this, &AProject_MordenGameMode::QueueEndingAdvance);
+	GetWorldTimerManager().SetTimer(EndingTimer, this, &AProject_MordenGameMode::QueueEndingAdvance, static_cast<float>(Duration + 2.0));
+	if (auto* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0)) { Camera->StopCameraFade(); }
+	EndingSequencePlayer->Play();
+	return true;
+}
+
+void AProject_MordenGameMode::QueueEndingAdvance()
+{
+	if (CurrentPhase != EMordenGamePhase::Ending || bEndingAdvanceQueued) { return; }
+	bEndingAdvanceQueued = true;
+	GetWorldTimerManager().ClearTimer(EndingTimer);
+	EndingTimer = GetWorldTimerManager().SetTimerForNextTick(this, &AProject_MordenGameMode::AdvanceEnding);
+}
+
+void AProject_MordenGameMode::AdvanceEnding()
+{
+	bEndingAdvanceQueued = false;
+	if (CurrentPhase != EMordenGamePhase::Ending) { return; }
+
+	//[장면 전환] 시퀀스 평가 콜백 밖에서 정리하여 중복 재생과 남은 프레임 제한을 방지한다.
+	ClearEndingSequence();
+	if (auto* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0))
+	{
+		Camera->SetManualCameraFade(1.f, FLinearColor::Black, false);
+	}
+	ClearEndingAudio();
+	if (EndingStage == EMordenEndingStage::Cinematic) { BeginEndingCredits(); }
+	else if (EndingStage == EMordenEndingStage::Credits) { BeginEndingEpilogue(); }
+	else if (EndingStage == EMordenEndingStage::Epilogue) { HandleEndingFinished(); }
+}
+
+void AProject_MordenGameMode::BeginEndingCredits()
+{
+	EndingStage = EMordenEndingStage::Credits;
+	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
+	if (IsValid(PC)) { EndingCreditsWidget = CreateWidget<UMordenEndingCredits>(PC, UMordenEndingCredits::StaticClass()); }
+	if (!EndingCreditsWidget || !EndingCreditsWidget->Prepare())
+	{
+		QueueEndingAdvance();
+		return;
+	}
+	EndingCreditsWidget->AddToViewport(100);
+	FInputModeUIOnly Mode;
+	Mode.SetWidgetToFocus(EndingCreditsWidget->TakeWidget());
+	PC->SetInputMode(Mode);
+	EndingCreditsWidget->SetUserFocus(PC);
+	PC->bShowMouseCursor = false;
+	if (USoundBase* Sound = CreditsMusic.LoadSynchronous())
+	{
+		EndingAudio = UGameplayStatics::SpawnSound2D(this, Sound, 1.f, 1.f, 0.f, nullptr, false, false);
+	}
+	GetWorldTimerManager().SetTimer(EndingTimer, this, &AProject_MordenGameMode::QueueEndingAdvance, 64.f);
+}
+
+void AProject_MordenGameMode::SkipEndingCredits()
+{
+	if (CurrentPhase == EMordenGamePhase::Ending && EndingStage == EMordenEndingStage::Credits) { QueueEndingAdvance(); }
+}
+
+void AProject_MordenGameMode::BeginEndingEpilogue()
+{
+	if (EndingCreditsWidget) { EndingCreditsWidget->RemoveFromParent(); EndingCreditsWidget = nullptr; }
+	EndingStage = EMordenEndingStage::Epilogue;
+	if (auto* PC = UGameplayStatics::GetPlayerController(this, 0)) { PC->SetInputMode(FInputModeGameOnly()); }
+	if (!PlayEndingSequence(EpilogueSequence))
+	{
+		QueueEndingAdvance();
+		return;
+	}
+
+	//[후일담 음향] 영상에 오디오 트랙이 없으므로 시작 시점에 한 번만 재생한다.
+	if (USoundBase* Sound = EpilogueSound.LoadSynchronous())
+	{
+		EndingAudio = UGameplayStatics::SpawnSound2D(this, Sound, 1.f, 1.f, 0.f, nullptr, false, false);
+	}
+}
+
+void AProject_MordenGameMode::ClearEndingSequence()
+{
+	if (IsValid(EndingSequencePlayer))
+	{
+		EndingSequencePlayer->OnFinished.RemoveDynamic(this, &AProject_MordenGameMode::QueueEndingAdvance);
+		EndingSequencePlayer->OnStop.RemoveDynamic(this, &AProject_MordenGameMode::QueueEndingAdvance);
+		EndingSequencePlayer->Stop();
+	}
+	if (IsValid(EndingSequenceActor)) { EndingSequenceActor->Destroy(); }
+	EndingSequencePlayer = nullptr;
+	EndingSequenceActor = nullptr;
+}
+
+void AProject_MordenGameMode::ClearEndingAudio()
+{
+	if (IsValid(EndingAudio))
+	{
+		EndingAudio->Stop();
+		EndingAudio->DestroyComponent();
+	}
+	EndingAudio = nullptr;
+}
+
+void AProject_MordenGameMode::ClearEnding(bool bKeepLocked)
+{
+	if (EndingStage == EMordenEndingStage::Inactive) { return; }
+	GetWorldTimerManager().ClearTimer(EndingTimer);
+	ClearEndingSequence();
+	ClearEndingAudio();
+	if (EndingCreditsWidget) { EndingCreditsWidget->RemoveFromParent(); EndingCreditsWidget = nullptr; }
+	EndingStage = EMordenEndingStage::Inactive;
+	bEndingAdvanceQueued = false;
+
+	EndingPlayerState.Restore();
+	EndingBossState.Restore();
+	if (auto* PC = UGameplayStatics::GetPlayerController(this, 0))
+	{
+		PC->SetViewTarget(EndingPreviousView.IsValid() ? EndingPreviousView.Get() : PC->GetPawn());
+		if (bKeepLocked)
+		{
+			if (ACharacter* Player = PC->GetCharacter()) { Player->GetCharacterMovement()->DisableMovement(); }
+			if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetManualCameraFade(1.f, FLinearColor::Black, false); }
+		}
+		else
+		{
+			if (PC->PlayerCameraManager) { PC->PlayerCameraManager->StopCameraFade(); }
+			if (bEndingInputLocked)
+			{
+				PC->SetIgnoreMoveInput(false);
+				PC->SetIgnoreLookInput(false);
+				if (PC->GetPawn()) { PC->GetPawn()->EnableInput(PC); }
+			}
+			PC->SetInputMode(FInputModeGameOnly());
+			PC->bShowMouseCursor = false;
+			if (GameHUDWidget) { GameHUDWidget->SetVisibility(ESlateVisibility::HitTestInvisible); }
+			if (Presentation) { Presentation->Close(); Presentation->Start(PC); }
+		}
+		PC->FlushPressedKeys();
+	}
+	EndingPreviousView.Reset();
+	bEndingInputLocked = false;
+}
 void AProject_MordenGameMode::HandleEndingFinished()
 {
 	//[종료 화면 조건] 엔딩 단계에서 한 번만 생성한다.
-	if (CurrentPhase != EMordenGamePhase::Ending || IsValid(EndScreenWidget))
+	const bool bMainMap = GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main"));
+	if (CurrentPhase != EMordenGamePhase::Ending || IsValid(EndScreenWidget)
+		|| (bMainMap && (EndingStage != EMordenEndingStage::Epilogue || IsValid(EndingSequencePlayer))))
 	{
 		return;
 	}
@@ -593,6 +769,11 @@ void AProject_MordenGameMode::HandleEndingFinished()
 
 	//[종료 화면 표시] 게임 완료 단계로 전환하고 화면을 표시한다.
 	SetCurrentPhase(EMordenGamePhase::EndScreen);
+	if (IsValid(GameHUDWidget))
+	{
+		GameHUDWidget->RemoveFromParent();
+		GameHUDWidget = nullptr;
+	}
 	EndScreenWidget->SetIsFocusable(true);
 	EndScreenWidget->AddToViewport(100);
 
@@ -603,7 +784,7 @@ void AProject_MordenGameMode::HandleEndingFinished()
 	PlayerController->bShowMouseCursor = true;
 }
 
-void AProject_MordenGameMode::FIntroCharacterState::Hide(ACharacter* InCharacter)
+void AProject_MordenGameMode::FIntroCharacterState::CaptureAndFreeze(ACharacter* InCharacter, bool bHide)
 {
 	if (!IsValid(InCharacter)) { return; }
 	Character = InCharacter;
@@ -616,8 +797,11 @@ void AProject_MordenGameMode::FIntroCharacterState::Hide(ACharacter* InCharacter
 	InCharacter->StopJumping();
 	Movement->StopMovementImmediately();
 	Movement->DisableMovement();
-	InCharacter->SetActorEnableCollision(false);
-	InCharacter->SetActorHiddenInGame(true);
+	if (bHide)
+	{
+		InCharacter->SetActorEnableCollision(false);
+		InCharacter->SetActorHiddenInGame(true);
+	}
 }
 
 void AProject_MordenGameMode::FIntroCharacterState::Restore()
@@ -680,8 +864,8 @@ void AProject_MordenGameMode::StartBossIntro()
 	{
 		SetFirstParryCamera();
 		//[실제 컷씬] 시퀀스의 캐릭터와 중복되지 않도록 실제 플레이어·보스를 숨긴다.
-		IntroPlayerState.Hide(PC->GetCharacter());
-		IntroBossState.Hide(Boss);
+		IntroPlayerState.CaptureAndFreeze(PC->GetCharacter());
+		IntroBossState.CaptureAndFreeze(Boss);
 		if (!PlayBossIntroSequence())
 		{
 			FinishBossIntro();

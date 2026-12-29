@@ -15,6 +15,9 @@ class ULevelSequencePlayer;
 class ALevelSequenceActor;
 class UMovieSceneSequencePlayer;
 class ACharacter;
+class UAudioComponent;
+class USoundBase;
+class UMordenEndingCredits;
 
 //[진행 상태] 게임 흐름을 구분하는 상태 목록. 전환 기능은 이후에 구현한다.
 UENUM(BlueprintType)
@@ -30,9 +33,17 @@ enum class EMordenGamePhase : uint8
 	BossIntro    // 입구 봉쇄 후 보스 등장 연출
 };
 
-/**
- *  Simple GameMode for a third person game
- */
+//[엔딩 세부 단계] 최종 연출과 화면의 순서를 구분한다.
+UENUM(BlueprintType)
+enum class EMordenEndingStage : uint8
+{
+	Inactive,
+	Victory,
+	Cinematic,
+	Credits,
+	Epilogue
+};
+/** Simple GameMode for a third person game */
 UCLASS(abstract)
 class AProject_MordenGameMode : public AGameModeBase
 {
@@ -84,6 +95,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Game Flow")
 	void HandleEndingFinished();
 
+	//[크레딧 건너뛰기] 두 번 입력한 경우에도 후일담은 재생한다.
+	void SkipEndingCredits();
+
 	//[보스 등장] 입구 봉쇄 직후에만 연출을 시작한다.
 	void StartBossIntro();
 
@@ -113,11 +127,43 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category="Game Flow", meta=(ClampMin="0.0"))
 	float BossIntroDuration = 2.f;
 
-	//[임시 엔딩] 최종 영상 적용 전까지 암전 시간으로 종료 시점을 정한다.
+	//[연습 맵 엔딩] 실제 컷씬이 없는 연습 맵의 암전 시간.
 	UPROPERTY(EditDefaultsOnly, Category="Game Flow", meta=(ClampMin="0.0"))
 	float EndingFadeDuration = 2.f;
 
 	FTimerHandle EndingTimer;
+	//[최종 엔딩] 실제 레벨 시퀀스와 전달 음향을 순서대로 재생한다.
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	TSoftObjectPtr<ULevelSequence> EndingSequence;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	TSoftObjectPtr<ULevelSequence> EpilogueSequence;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	TSoftObjectPtr<USoundBase> CreditsMusic;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	TSoftObjectPtr<USoundBase> EpilogueSound;
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	EMordenEndingStage EndingStage = EMordenEndingStage::Inactive;
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	TObjectPtr<ULevelSequencePlayer> EndingSequencePlayer;
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	TObjectPtr<ALevelSequenceActor> EndingSequenceActor;
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	TObjectPtr<UMordenEndingCredits> EndingCreditsWidget;
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	TObjectPtr<UAudioComponent> EndingAudio;
+	TWeakObjectPtr<AActor> EndingPreviousView;
+	bool bEndingInputLocked = false;
+	bool bEndingAdvanceQueued = false;
+	void BeginEndingCinematic();
+	bool PlayEndingSequence(const TSoftObjectPtr<ULevelSequence>& Asset);
+	UFUNCTION()
+	void QueueEndingAdvance();
+	void AdvanceEnding();
+	void BeginEndingCredits();
+	void BeginEndingEpilogue();
+	void ClearEndingSequence();
+	void ClearEndingAudio();
+	void ClearEnding(bool bKeepLocked);
 	FTimerHandle BossIntroTimer;
 	FTimerHandle IntroCameraCleanupTimer;
 	TWeakObjectPtr<class ACameraActor> IntroCamera;
@@ -137,9 +183,11 @@ protected:
 		uint8 MovementMode = 0;
 		uint8 CustomMovementMode = 0;
 
-		void Hide(ACharacter* InCharacter);
+		void CaptureAndFreeze(ACharacter* InCharacter, bool bHide = true);
 		void Restore();
 	};
+	FIntroCharacterState EndingPlayerState;
+	FIntroCharacterState EndingBossState;
 	FIntroCharacterState IntroPlayerState;
 	FIntroCharacterState IntroBossState;
 	bool bBossIntroPlayed = false;

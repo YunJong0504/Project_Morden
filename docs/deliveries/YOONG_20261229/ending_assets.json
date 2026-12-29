@@ -1,0 +1,28 @@
+{
+  "ending": {
+    "audio_tracks": [
+      {
+        "asset": "/Game/ProjectMorden/Audio/Music_20261225/MUS_Ending_v09.MUS_Ending_v09",
+        "start_frame": 0
+      },
+      {
+        "asset": "/Game/ProjectMorden/Audio/Temp/SW_Ending_SFX_v4.SW_Ending_SFX_v4",
+        "start_frame": 0
+      }
+    ],
+    "duration": 29.133333333333333
+  },
+  "epilogue": {
+    "audio_tracks": [],
+    "duration": 8.7
+  },
+  "credits_music": {
+    "asset": "/Game/ProjectMorden/Audio/Music_20261225/MUS_Credits_v06.MUS_Credits_v06",
+    "duration": 60.0
+  },
+  "epilogue_sound": {
+    "asset": "/Game/ProjectMorden/Audio/Temp/SW_Epilogue_SFX_v2.SW_Epilogue_SFX_v2",
+    "duration": 8.699999809265137
+  },
+  "pass": true
+}

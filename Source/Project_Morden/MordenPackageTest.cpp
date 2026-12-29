@@ -247,7 +247,7 @@ struct FPackageRoute
             UUserWidget* Screen=ReadObject<UUserWidget>(Mode,TEXT("EndScreenWidget"));
             Require(Screen && Screen->IsInViewport() && Controller->bShowMouseCursor && FVector::Dist(EndPosition,Player->GetActorLocation())<1 && Guide(-1),TEXT("ending UI / input lock"));
             return true;
-        },12);
+        },120);
     }
 
     bool Tick(float)
