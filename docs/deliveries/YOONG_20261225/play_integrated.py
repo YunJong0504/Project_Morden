@@ -59,8 +59,9 @@ def run():
  yield from wait(.3)
  log('gate',m.get_current_phase(),p.get_actor_location().to_tuple())
  assert m.get_current_phase()==u.MordenGamePhase.BOSS_INTRO
- assert abs(p.get_actor_location().x-1631)<5
- yield from wait(1.6)
+ start,=[a for a in g.get_all_actors_of_class(w,u.PlayerStart) if a.get_editor_property("player_start_tag")=="MordenArenaStart"]
+ assert (p.get_actor_location()-start.get_actor_location()).length()<15
+ yield from wait(9.5)
  deadline=time.monotonic()+10
  while time.monotonic()<deadline:
   anim=b.mesh.get_anim_instance()

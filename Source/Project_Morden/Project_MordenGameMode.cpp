@@ -14,11 +14,17 @@
 #include "MordenArenaEntrance.h"
 #include "MordenBossCharacter.h"
 #include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "LevelSequence.h"
+#include "LevelSequenceActor.h"
+#include "LevelSequencePlayer.h"
 
 AProject_MordenGameMode::AProject_MordenGameMode()
 {
 	//[기본 시작 화면] 별도 위젯 에셋이 없어도 시작 화면을 사용할 수 있게 한다.
 	StartScreenWidgetClass = UMordenStartScreen::StaticClass();
+	BossIntroSequence = TSoftObjectPtr<ULevelSequence>(FSoftObjectPath(
+		TEXT("/Game/ProjectMorden/Cinematics/Entry_20261227/LS_Entry_v23.LS_Entry_v23")));
 }
 
 void AProject_MordenGameMode::BeginPlay()
@@ -57,6 +63,7 @@ void AProject_MordenGameMode::BeginPlay()
 
 		if (IsValid(Start) && Start->PlayerStartTag == FName(TEXT("MordenArenaStart")))
 		{
+			SetFirstParryCamera();
 			SetCurrentPhase(EMordenGamePhase::FirstParry);
 			return;
 		}
@@ -84,6 +91,7 @@ void AProject_MordenGameMode::UpdatePresentation()
 void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	ClearBossIntro();
+	DestroyIntroCamera();
 	GetWorldTimerManager().ClearTimer(PresentationTimer);
 	if (Presentation) { Presentation->Close(); }
 	GetWorldTimerManager().ClearTimer(EndingTimer);
@@ -249,7 +257,7 @@ void AProject_MordenGameMode::SetCurrentPhase(EMordenGamePhase NewPhase)
 {
 	if (CurrentPhase == EMordenGamePhase::BossIntro && NewPhase != CurrentPhase)
 	{
-		ClearBossIntro();
+		ClearBossIntro(NewPhase == EMordenGamePhase::FirstParry && bIntroCompleted);
 	}
 
 	//[엔딩 중단] 다른 단계로 전환하면 남은 예약과 암전을 해제한다.
@@ -595,72 +603,238 @@ void AProject_MordenGameMode::HandleEndingFinished()
 	PlayerController->bShowMouseCursor = true;
 }
 
+void AProject_MordenGameMode::FIntroCharacterState::Hide(ACharacter* InCharacter)
+{
+	if (!IsValid(InCharacter)) { return; }
+	Character = InCharacter;
+	bHidden = InCharacter->IsHidden();
+	bCollision = InCharacter->GetActorEnableCollision();
+	UCharacterMovementComponent* Movement = InCharacter->GetCharacterMovement();
+	MovementMode = Movement->MovementMode;
+	CustomMovementMode = Movement->CustomMovementMode;
+	InCharacter->ConsumeMovementInputVector();
+	InCharacter->StopJumping();
+	Movement->StopMovementImmediately();
+	Movement->DisableMovement();
+	InCharacter->SetActorEnableCollision(false);
+	InCharacter->SetActorHiddenInGame(true);
+}
+
+void AProject_MordenGameMode::FIntroCharacterState::Restore()
+{
+	if (Character.IsValid())
+	{
+		Character->SetActorHiddenInGame(bHidden);
+		Character->SetActorEnableCollision(bCollision);
+		Character->GetCharacterMovement()->SetMovementMode(
+			static_cast<EMovementMode>(MovementMode), CustomMovementMode);
+	}
+	Character.Reset();
+}
+
+void AProject_MordenGameMode::SetFirstParryCamera()
+{
+	//[S0 카메라] 첫 만남 마지막 화면과 실시간 카메라의 좌우 방향을 맞춘다.
+	if (GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main")))
+	{
+		if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))
+		{
+			PC->SetControlRotation(FRotator(-10.f, -25.f, 0.f));
+		}
+	}
+}
+
 void AProject_MordenGameMode::StartBossIntro()
 {
-	if (CurrentPhase != EMordenGamePhase::Tutorial || bIsPlayerDeathSequenceActive)
+	if (CurrentPhase != EMordenGamePhase::Tutorial || bIsPlayerDeathSequenceActive || bBossIntroPlayed)
 	{
 		return;
 	}
 
-	//[임시 구도] 보스 정면에서 살짝 비껴 선 위치로 카메라를 옮긴다.
 	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
-	AActor* Boss = UGameplayStatics::GetActorOfClass(this, AMordenBossCharacter::StaticClass());
-	if (IsValid(PC) && PC->GetPawn() && IsValid(Boss) && BossIntroDuration > 0.f)
+	AMordenBossCharacter* Boss = Cast<AMordenBossCharacter>(
+		UGameplayStatics::GetActorOfClass(this, AMordenBossCharacter::StaticClass()));
+	if (!IsValid(PC) || !PC->GetPawn() || !IsValid(Boss))
+	{
+		SetCurrentPhase(EMordenGamePhase::FirstParry);
+		return;
+	}
+
+	//[첫 입장 처리] 중복 재생을 막고 컷씬 동안 기존 게임플레이 입력과 HUD를 차단한다.
+	bBossIntroPlayed = true;
+	bIntroCompleted = false;
+	bIntroViewCaptured = false;
+	SetCurrentPhase(EMordenGamePhase::BossIntro);
+	IntroPreviousView = PC->GetViewTarget();
+	PC->SetIgnoreMoveInput(true);
+	PC->SetIgnoreLookInput(true);
+	PC->GetPawn()->DisableInput(PC);
+	if (IsValid(GameHUDWidget))
+	{
+		IntroHUDVisibility = GameHUDWidget->GetVisibility();
+		GameHUDWidget->SetVisibility(ESlateVisibility::Collapsed);
+	}
+	UpdatePresentation();
+
+	if (GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main")))
+	{
+		SetFirstParryCamera();
+		//[실제 컷씬] 시퀀스의 캐릭터와 중복되지 않도록 실제 플레이어·보스를 숨긴다.
+		IntroPlayerState.Hide(PC->GetCharacter());
+		IntroBossState.Hide(Boss);
+		if (!PlayBossIntroSequence())
+		{
+			FinishBossIntro();
+		}
+		return;
+	}
+
+	//[연습 맵 호환] 기존 임시 등장 연출을 유지한다.
+	if (BossIntroDuration > 0.f)
 	{
 		const FVector Target = Boss->GetActorLocation() + FVector::UpVector * 35.f;
 		const FVector Eye = Target + Boss->GetActorForwardVector() * 340.f
 			+ Boss->GetActorRightVector() * 85.f - FVector::UpVector * 55.f;
 		IntroCamera = GetWorld()->SpawnActor<ACameraActor>(Eye, (Target - Eye).Rotation());
 	}
-
-	//[연출 생략] 카메라를 만들 수 없어도 진행을 막지 않는다.
 	if (!IntroCamera.IsValid())
 	{
-		SetCurrentPhase(EMordenGamePhase::FirstParry);
+		FinishBossIntro();
 		return;
 	}
-
-	SetCurrentPhase(EMordenGamePhase::BossIntro);
-	IntroPreviousView = PC->GetViewTarget();
-	PC->SetViewTargetWithBlend(IntroCamera.Get(), FMath::Min(0.35f, BossIntroDuration * 0.3f), VTBlend_Cubic);
-	PC->SetIgnoreMoveInput(true);
-	PC->SetIgnoreLookInput(true);
-	PC->GetPawn()->DisableInput(PC);
 	if (ACharacter* Player = PC->GetCharacter())
 	{
 		Player->ConsumeMovementInputVector();
 		Player->StopJumping();
 		Player->GetCharacterMovement()->StopMovementImmediately();
 	}
-	if (IsValid(GameHUDWidget))
-	{
-		IntroHUDVisibility = GameHUDWidget->GetVisibility();
-		GameHUDWidget->SetVisibility(ESlateVisibility::Collapsed);
-	}
+	PC->SetViewTargetWithBlend(IntroCamera.Get(), FMath::Min(0.35f, BossIntroDuration * 0.3f), VTBlend_Cubic);
 	GetWorldTimerManager().SetTimer(BossIntroTimer, this, &AProject_MordenGameMode::FinishBossIntro, BossIntroDuration);
+}
+
+bool AProject_MordenGameMode::PlayBossIntroSequence()
+{
+	ULevelSequence* Sequence = BossIntroSequence.LoadSynchronous();
+	if (!IsValid(Sequence)) { return false; }
+
+	//[재생 설정] 마지막 카메라를 보존하고 인계 직전에 Stop하여 프레임 제한을 복원한다.
+	FMovieSceneSequencePlaybackSettings Settings;
+	Settings.bPauseAtEnd = true;
+	Settings.FinishCompletionStateOverride = EMovieSceneCompletionModeOverride::ForceRestoreState;
+	ALevelSequenceActor* SequenceActor = nullptr;
+	IntroSequencePlayer = ULevelSequencePlayer::CreateLevelSequencePlayer(this, Sequence, Settings, SequenceActor);
+	IntroSequenceActor = SequenceActor;
+	if (!IsValid(IntroSequencePlayer) || !IsValid(IntroSequenceActor)) { return false; }
+
+	IntroSequencePlayer->OnSequenceUpdated().AddUObject(this, &AProject_MordenGameMode::CaptureBossIntroView);
+	IntroSequencePlayer->OnFinished.AddDynamic(this, &AProject_MordenGameMode::HandleBossIntroSequenceFinished);
+	IntroSequencePlayer->OnStop.AddDynamic(this, &AProject_MordenGameMode::HandleBossIntroSequenceStopped);
+	IntroDuration = IntroSequencePlayer->GetDuration().AsSeconds();
+	if (IntroDuration <= 0.0) { return false; }
+
+	//[재생 실패 복구] 종료 신호가 누락되더라도 첫 패링으로 진행한다.
+	GetWorldTimerManager().SetTimer(BossIntroTimer, this, &AProject_MordenGameMode::FinishBossIntro, static_cast<float>(IntroDuration + 2.0));
+	IntroSequencePlayer->Play();
+	return true;
+}
+
+void AProject_MordenGameMode::CaptureBossIntroView(const UMovieSceneSequencePlayer& SequencePlayer,
+	FFrameTime Current, FFrameTime Previous)
+{
+	if (!IsValid(IntroSequencePlayer)) { return; }
+	if (const UCameraComponent* Camera = IntroSequencePlayer->GetActiveCameraComponent())
+	{
+		IntroViewLocation = Camera->GetComponentLocation();
+		IntroViewRotation = Camera->GetComponentRotation();
+		IntroViewFOV = Camera->FieldOfView;
+		bIntroViewCaptured = true;
+	}
+
+	//[마지막 프레임 인계] 시퀀스 평가 중 정리하지 않고 마지막 자세가 적용된 다음 틱에 종료한다.
+	if (!bIntroCompleted && SequencePlayer.GetCurrentTime().AsSeconds() >= IntroDuration - 1.0 / 60.0 - 0.001)
+	{
+		HandleBossIntroSequenceFinished();
+	}
+}
+
+void AProject_MordenGameMode::HandleBossIntroSequenceFinished()
+{
+	if (CurrentPhase != EMordenGamePhase::BossIntro || bIntroCompleted) { return; }
+	bIntroCompleted = true;
+	GetWorldTimerManager().ClearTimer(BossIntroTimer);
+	BossIntroTimer = GetWorldTimerManager().SetTimerForNextTick(this, &AProject_MordenGameMode::FinishBossIntro);
+}
+
+void AProject_MordenGameMode::HandleBossIntroSequenceStopped()
+{
+	if (CurrentPhase != EMordenGamePhase::BossIntro || bIntroCompleted) { return; }
+	GetWorldTimerManager().ClearTimer(BossIntroTimer);
+	BossIntroTimer = GetWorldTimerManager().SetTimerForNextTick(this, &AProject_MordenGameMode::FinishBossIntro);
 }
 
 void AProject_MordenGameMode::FinishBossIntro()
 {
-	//[진행 보호] 사망이나 재도전으로 전환한 상태를 덮어쓰지 않는다.
-	if (CurrentPhase == EMordenGamePhase::BossIntro && !bIsPlayerDeathSequenceActive)
+	//[진행 보호] 정상 종료와 실패 모두 한 번만 첫 패링으로 넘긴다.
+	if (CurrentPhase != EMordenGamePhase::BossIntro || bIsPlayerDeathSequenceActive) { return; }
+
+	SetFirstParryCamera();
+	SetCurrentPhase(EMordenGamePhase::FirstParry);
+	UpdatePresentation();
+	if (AMordenBossCharacter* Boss = Cast<AMordenBossCharacter>(
+		UGameplayStatics::GetActorOfClass(this, AMordenBossCharacter::StaticClass())))
 	{
-		SetCurrentPhase(EMordenGamePhase::FirstParry);
+		Boss->StartAttack();
 	}
 }
 
-void AProject_MordenGameMode::ClearBossIntro()
+void AProject_MordenGameMode::DestroyIntroCamera()
 {
-	if (CurrentPhase != EMordenGamePhase::BossIntro)
+	GetWorldTimerManager().ClearTimer(IntroCameraCleanupTimer);
+	if (IntroCamera.IsValid())
 	{
-		return;
+		IntroCamera->Destroy();
 	}
+	IntroCamera.Reset();
+}
 
-	//[연출 종료] 정상 종료와 중간 전환에서 같은 방식으로 복구한다.
+void AProject_MordenGameMode::ClearBossIntro(bool bBlendToPlayer)
+{
+	if (CurrentPhase != EMordenGamePhase::BossIntro) { return; }
+
+	//[시퀀스 정리] 종료 콜백을 해제한 뒤 Stop하여 스폰된 연출 배우와 프레임 제한을 복원한다.
 	GetWorldTimerManager().ClearTimer(BossIntroTimer);
+	if (IsValid(IntroSequencePlayer))
+	{
+		IntroSequencePlayer->OnSequenceUpdated().RemoveAll(this);
+		IntroSequencePlayer->OnFinished.RemoveDynamic(this, &AProject_MordenGameMode::HandleBossIntroSequenceFinished);
+		IntroSequencePlayer->OnStop.RemoveDynamic(this, &AProject_MordenGameMode::HandleBossIntroSequenceStopped);
+		IntroSequencePlayer->Stop();
+	}
+	if (IsValid(IntroSequenceActor)) { IntroSequenceActor->Destroy(); }
+	IntroSequencePlayer = nullptr;
+	IntroSequenceActor = nullptr;
+	IntroPlayerState.Restore();
+	IntroBossState.Restore();
+
+	DestroyIntroCamera();
 	if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))
 	{
-		PC->SetViewTarget(IntroPreviousView.IsValid() ? IntroPreviousView.Get() : PC->GetPawn());
+		AActor* Target = IntroPreviousView.IsValid() ? IntroPreviousView.Get() : PC->GetPawn();
+		if (bBlendToPlayer && bIntroViewCaptured && IsValid(Target))
+		{
+			//[카메라 인계] 마지막 컷의 카메라를 보존하여 첫 패링 0.4배속에서도 실제 약 1.2초에 걸쳐 전환한다.
+			IntroCamera = GetWorld()->SpawnActor<ACameraActor>(IntroViewLocation, IntroViewRotation);
+			if (IntroCamera.IsValid())
+			{
+				IntroCamera->GetCameraComponent()->SetFieldOfView(IntroViewFOV);
+				PC->SetViewTarget(IntroCamera.Get());
+				const float BlendTime = 1.2f * FMath::Clamp(FirstParryTimeDilation, 0.05f, 1.f);
+				PC->SetViewTargetWithBlend(Target, BlendTime, VTBlend_Cubic);
+				GetWorldTimerManager().SetTimer(IntroCameraCleanupTimer, this,
+					&AProject_MordenGameMode::DestroyIntroCamera, BlendTime + 0.1f);
+			}
+		}
+		if (!IntroCamera.IsValid()) { PC->SetViewTarget(Target); }
 		PC->SetIgnoreMoveInput(false);
 		PC->SetIgnoreLookInput(false);
 		PC->FlushPressedKeys();
@@ -673,12 +847,9 @@ void AProject_MordenGameMode::ClearBossIntro()
 	{
 		GameHUDWidget->SetVisibility(IntroHUDVisibility);
 	}
-	if (IntroCamera.IsValid())
-	{
-		IntroCamera->Destroy();
-	}
-	IntroCamera.Reset();
 	IntroPreviousView.Reset();
+	bIntroViewCaptured = false;
+	bIntroCompleted = false;
 }
 
 void AProject_MordenGameMode::RecordTutorialCrouch()

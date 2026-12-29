@@ -37,7 +37,8 @@ def run():
  p=g.get_player_character(w,0)
  log('restart',m.get_current_phase(),p.get_actor_location().to_tuple(),p.get_editor_property('CurrentHealth'))
  assert m.get_current_phase()==u.MordenGamePhase.FIRST_PARRY and p.get_editor_property('CurrentHealth')==90
- assert abs(p.get_actor_location().x-1631)<10
+ start,=[a for a in g.get_all_actors_of_class(w,u.PlayerStart) if a.get_editor_property("player_start_tag")=="MordenArenaStart"]
+ assert (p.get_actor_location()-start.get_actor_location()).length()<15
  log('PASS')
 def runner():
  try:yield from run()

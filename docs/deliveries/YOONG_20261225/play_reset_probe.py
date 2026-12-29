@@ -64,7 +64,8 @@ def restart(label,dead=True):
  log('respawn',label,phase(),hp(),bhp(),state(),flags(),dash(),rate(),p.get_actor_location().to_tuple(),b.get_actor_location().to_tuple(),hud,len(retry()))
  assert hp()==90 and bhp()==300 and state()==S.IDLE and not flags()
  assert abs(rate()-.4)<.01 and phase()==P.FIRST_PARRY
- assert abs(p.get_actor_location().x-1631)<10 and abs(b.get_actor_location().x-1850)<10
+ start,=[a for a in g.get_all_actors_of_class(w,u.PlayerStart) if a.get_editor_property("player_start_tag")=="MordenArenaStart"]
+ assert (p.get_actor_location()-start.get_actor_location()).length()<15 and abs(b.get_actor_location().x-1107.30)<10
  assert not retry() and hud and hud.is_in_viewport() and len(visible(hud.get_class()))==1
  assert not pc.get_editor_property('show_mouse_cursor') and not pc.is_move_input_ignored() and not pc.is_look_input_ignored()
  assert not g.is_game_paused(w) and not p.mesh.get_editor_property('pause_anims')

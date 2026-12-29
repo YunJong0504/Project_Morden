@@ -1,4 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 
 #include "MordenBossCharacter.h"
@@ -9,6 +9,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
+#include "AlphaBlend.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Kismet/GameplayStatics.h"
@@ -244,7 +245,15 @@ void AMordenBossCharacter::PlayBasicAttack()
     bIsAttacking = true;
 
     if (auto* Motion = Cast<UMordenMotion>(AnimInstance)) { Motion->ResetWindow(); }
-    if (AnimInstance->Montage_Play(AttackMontage) <= 0.f)
+    //[첫 패링 연결] 컷씬의 바닥찍기 18장(0.3초)에서 실제 공격을 이어 재생한다.
+    const auto* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
+    const bool bFirstParry = GameMode && GameMode->GetCurrentPhase() == EMordenGamePhase::FirstParry
+        && GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main"));
+    const float Played = bFirstParry
+        ? AnimInstance->Montage_PlayWithBlendIn(AttackMontage, FAlphaBlendArgs(0.f),
+            1.f, EMontagePlayReturnType::MontageLength, 0.3f)
+        : AnimInstance->Montage_Play(AttackMontage);
+    if (Played <= 0.f)
     {
         bIsAttacking = false;
         return;

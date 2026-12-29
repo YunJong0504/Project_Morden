@@ -27,7 +27,8 @@ def run(thrust,distance):
  def press(key):
   sub.inject_input_vector_for_action(u.load_asset('/Game/ProjectMorden/Input/Actions/IA_'+key),V(1,0,0),[],[])
  if thrust:
-  p.set_actor_location_and_rotation(V(1631,0,99),u.Rotator(),False,True)
+  target=b.get_actor_location()+b.get_actor_forward_vector()*219
+  p.set_actor_location_and_rotation(V(target.x,target.y,99),u.Rotator(yaw=b.get_actor_rotation().yaw+180),False,True)
   p.character_movement.stop_movement_immediately()
   m.set_current_phase(P.COMBAT)
   b.start_attack()

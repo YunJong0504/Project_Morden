@@ -103,7 +103,8 @@ def run():
   assert state()!=S.IDLE and clip(p) not in (idle,'-')
   yield from until(lambda:state()==S.IDLE and clip(p)==idle,3)
   sample('return')
- p.set_actor_location_and_rotation(V(1631,0,99),u.Rotator(),False,True)
+ target=b.get_actor_location()+b.get_actor_forward_vector()*219
+ p.set_actor_location_and_rotation(V(target.x,target.y,99),u.Rotator(yaw=b.get_actor_rotation().yaw+180),False,True)
  p.character_movement.stop_movement_immediately()
  m.set_current_phase(P.FIRST_PARRY)
  anim=b.mesh.get_anim_instance()

@@ -13,6 +13,7 @@
 #include "EngineUtils.h"
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerStart.h"
 #include "HAL/IConsoleManager.h"
 #include "InputAction.h"
 #include "Kismet/GameplayStatics.h"
@@ -193,10 +194,19 @@ struct FPackageRoute
         Add(TEXT("arena entrance"),[this]
         {
             if (Mode->GetCurrentPhase()==Phase::Tutorial) { Steer(FVector2D(1,0)); return false; }
-            Require(Mode->GetCurrentPhase()==Phase::BossIntro && FMath::Abs(Player->GetActorLocation().X-1631)<10,TEXT("arena intro"));
+            bool bAtStart = false;
+            for (TActorIterator<APlayerStart> It(World); It; ++It)
+            {
+                if (It->PlayerStartTag == TEXT("MordenArenaStart"))
+                {
+                    bAtStart = FVector::Dist2D(Player->GetActorLocation(), It->GetActorLocation()) < 10.f;
+                    break;
+                }
+            }
+            Require(Mode->GetCurrentPhase()==Phase::BossIntro && bAtStart,TEXT("arena intro"));
             return true;
         });
-        Add(TEXT("first parry phase"),[this]{return Mode->GetCurrentPhase()==Phase::FirstParry;});
+        Add(TEXT("first parry phase"),[this]{return Mode->GetCurrentPhase()==Phase::FirstParry;},15);
         Wait(.22);
         Add(TEXT("slow motion"),[this]{Require(Guide(5) && FMath::IsNearlyEqual(UGameplayStatics::GetGlobalTimeDilation(World),.4f,.01f),TEXT("first parry UI / slow motion"));return true;});
         Add(TEXT("first parry"),[this]{if (Read<FBoolProperty>(Boss,TEXT("bIsAttacking")) && AttackPosition()>.85f){Press(TEXT("Parry"));return true;}return false;});

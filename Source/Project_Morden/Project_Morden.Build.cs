@@ -17,6 +17,8 @@ public class Project_Morden : ModuleRules
 			"AIModule",
 			"UMG",
 			"Niagara",
+			"LevelSequence",
+			"MovieScene",
 			"ChaosClothAssetEngine",
 			"Slate",
 			"SlateCore"

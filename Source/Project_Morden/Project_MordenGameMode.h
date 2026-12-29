@@ -10,6 +10,11 @@
 #include "Project_MordenGameMode.generated.h"
 
 class UUserWidget;
+class ULevelSequence;
+class ULevelSequencePlayer;
+class ALevelSequenceActor;
+class UMovieSceneSequencePlayer;
+class ACharacter;
 
 //[진행 상태] 게임 흐름을 구분하는 상태 목록. 전환 기능은 이후에 구현한다.
 UENUM(BlueprintType)
@@ -100,7 +105,11 @@ protected:
 	bool bRolledDuringLesson = false;
 	bool bReachedRollExit = false;
 
-	//[임시 연출 길이] 0초이면 즉시 첫 패링으로 진행한다.
+	//[첫 만남 시퀀스] 메인 맵 입장 시 재생하는 실제 컷씬.
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Game Flow|Cinematics")
+	TSoftObjectPtr<ULevelSequence> BossIntroSequence;
+
+	//[연습 맵 연출 길이] 0초이면 즉시 첫 패링으로 진행한다.
 	UPROPERTY(EditDefaultsOnly, Category="Game Flow", meta=(ClampMin="0.0"))
 	float BossIntroDuration = 2.f;
 
@@ -110,11 +119,47 @@ protected:
 
 	FTimerHandle EndingTimer;
 	FTimerHandle BossIntroTimer;
+	FTimerHandle IntroCameraCleanupTimer;
 	TWeakObjectPtr<class ACameraActor> IntroCamera;
 	TWeakObjectPtr<AActor> IntroPreviousView;
 	ESlateVisibility IntroHUDVisibility = ESlateVisibility::Visible;
+
+	UPROPERTY(Transient)
+	TObjectPtr<ULevelSequencePlayer> IntroSequencePlayer;
+	UPROPERTY(Transient)
+	TObjectPtr<ALevelSequenceActor> IntroSequenceActor;
+
+	struct FIntroCharacterState
+	{
+		TWeakObjectPtr<ACharacter> Character;
+		bool bHidden = false;
+		bool bCollision = true;
+		uint8 MovementMode = 0;
+		uint8 CustomMovementMode = 0;
+
+		void Hide(ACharacter* InCharacter);
+		void Restore();
+	};
+	FIntroCharacterState IntroPlayerState;
+	FIntroCharacterState IntroBossState;
+	bool bBossIntroPlayed = false;
+	bool bIntroViewCaptured = false;
+	bool bIntroCompleted = false;
+	FVector IntroViewLocation = FVector::ZeroVector;
+	FRotator IntroViewRotation = FRotator::ZeroRotator;
+	float IntroViewFOV = 76.7f;
+	double IntroDuration = 0.0;
+
+	bool PlayBossIntroSequence();
+	void CaptureBossIntroView(const UMovieSceneSequencePlayer& SequencePlayer, FFrameTime Current, FFrameTime Previous);
+	UFUNCTION()
+	void HandleBossIntroSequenceFinished();
+	UFUNCTION()
+	void HandleBossIntroSequenceStopped();
 	void FinishBossIntro();
-	void ClearBossIntro();
+	void ClearBossIntro(bool bBlendToPlayer = false);
+	void DestroyIntroCamera();
+	void SetFirstParryCamera();
 
 	//[게임 시작] 맵에 맞느 초기 진행 단계를 준비한다.
 	virtual void BeginPlay() override;

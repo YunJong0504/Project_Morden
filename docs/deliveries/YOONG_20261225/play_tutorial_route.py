@@ -206,8 +206,26 @@ def run():
   steer(1,0)
   yield
  log('intro',phase())
- assert phase()==P.BOSS_INTRO and abs(pos().x-1631)<10
- yield from until(lambda:phase()==P.FIRST_PARRY)
+ start,=[a for a in g.get_all_actors_of_class(w,u.PlayerStart) if a.get_editor_property('player_start_tag')=='MordenArenaStart']
+ assert phase()==P.BOSS_INTRO and (pos()-start.get_actor_location()).length()<15
+ intro_begin=time.monotonic()
+ sequence=next((a for a in g.get_all_actors_of_class(w,u.LevelSequenceActor) if a.get_sequence() and a.get_sequence().get_name()=='LS_Entry_v23'),None)
+ assert sequence and p.get_editor_property('hidden') and b.get_editor_property('hidden')
+ assert pc.is_move_input_ignored() and pc.is_look_input_ignored()
+ before_intro=pos()
+ press('Attack')
+ press('Parry')
+ press('Roll')
+ steer(1,0)
+ yield from wait(.2)
+ assert phase()==P.BOSS_INTRO and state()==S.IDLE and (pos()-before_intro).length()<1
+ assert not b.get_editor_property('bIsAttacking')
+ yield from until(lambda:phase()==P.FIRST_PARRY,15)
+ intro_elapsed=time.monotonic()-intro_begin
+ log('intro_finished',round(intro_elapsed,3),p.get_editor_property('hidden'),b.get_editor_property('hidden'),pc.get_view_target().get_name())
+ assert 9.5<intro_elapsed<12.5 and not p.get_editor_property('hidden') and not b.get_editor_property('hidden')
+ assert not next((a for a in g.get_all_actors_of_class(w,u.LevelSequenceActor) if a.get_sequence() and a.get_sequence().get_name()=='LS_Entry_v23'),None)
+ assert not pc.is_move_input_ignored() and not pc.is_look_input_ignored()
  yield from wait(.22)
  log('first_parry',phase(),g.get_global_time_dilation(w))
  ui(5)
