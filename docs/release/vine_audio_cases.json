@@ -1,0 +1,24 @@
+[
+  {
+    "event": "first accepted hit",
+    "hit_playing": true,
+    "cut_playing": false,
+    "collision": true
+  },
+  {
+    "event": "second accepted hit",
+    "hit_playing": false,
+    "cut_playing": true,
+    "collision": false,
+    "extra_damage": 0
+  },
+  {
+    "event": "new PIE",
+    "hit_playing": false,
+    "cut_playing": false,
+    "collision": true
+  },
+  {
+    "status": "PASS"
+  }
+]

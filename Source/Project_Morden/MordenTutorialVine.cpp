@@ -3,11 +3,14 @@
 
 #include "MordenTutorialVine.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/AudioComponent.h"
 #include "Animation/AnimSequence.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "EngineUtils.h"
 #include "NiagaraSystem.h"
 #include "NiagaraFunctionLibrary.h"
+#include "Sound/AmbientSound.h"
+#include "MordenAudio.h"
 #include "Project_MordenCharacter.h"
 #include "Project_MordenGameMode.h"
 
@@ -92,6 +95,22 @@ float AMordenTutorialVine::TakeDamage(float DamageAmount, const FDamageEvent& Da
 
 	//[넝쿨 적중 처리] 피해량과 관계없이 적중 한 번을 기록한다.
 	--RemainingHits;
+	//[타격·절단음] 확정된 두 타격 중 실제로 인정된 적중에서만 한 번 재생한다.
+	const TCHAR* SoundName = RemainingHits ? TEXT("SFX_Temp_B3_VineHit_01") : TEXT("SFX_Temp_B4_VineCut_01");
+	UAudioComponent* GateAudio = nullptr;
+	//[배치 음원 조회] 하위 레벨이 로드된 실제 적중 시점에 맵 음원을 찾는다.
+	for (TActorIterator<AAmbientSound> It(GetWorld()); It; ++It)
+	{
+		if (FVector::Dist2D(It->GetActorLocation(), GetActorLocation()) > 200.f) { continue; }
+		UAudioComponent* Audio = It->GetAudioComponent();
+		if (Audio && Audio->Sound && Audio->Sound->GetFName() == FName(SoundName))
+		{
+			GateAudio = Audio;
+			break;
+		}
+	}
+	if (GateAudio) { GateAudio->Play(); }
+	else { MordenAudio::At(this, SoundName, GetActorLocation()); }
 	if (GateVisual.IsValid())
 	{
 		const TCHAR* Clip = RemainingHits ? TEXT("/Game/ProjectMorden/Tutorial/Vine/A_Vine_Hit1_v09.A_Vine_Hit1_v09")

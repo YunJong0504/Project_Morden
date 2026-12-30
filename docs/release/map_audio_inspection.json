@@ -1,0 +1,1665 @@
+{
+  "actors": [
+    {
+      "name": "AmbientSound_0",
+      "label": "S173_wind_out_01",
+      "location": [
+        -7400.0,
+        -3000.0,
+        1000.0
+      ],
+      "sound": "SFX_Temp_A1_Wind_01_loop2",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_1",
+      "label": "S173_wind_in_01",
+      "location": [
+        0.0,
+        0.0,
+        300.0
+      ],
+      "sound": "SFX_Temp_C1_TombAmb_01_loop2",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_2",
+      "label": "S173_torch_M_01",
+      "location": [
+        -9611.0,
+        -1830.9,
+        831.0
+      ],
+      "sound": "AMB_S173_Fire_01",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Morden_Main"
+      ]
+    },
+    {
+      "name": "AmbientSound_3",
+      "label": "S173_torch_M_02",
+      "location": [
+        -8639.8,
+        -808.4,
+        816.0
+      ],
+      "sound": "AMB_S173_Fire_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Morden_Main"
+      ]
+    },
+    {
+      "name": "AmbientSound_4",
+      "label": "S173_torch_M_03",
+      "location": [
+        -7082.1,
+        -1631.8,
+        826.0
+      ],
+      "sound": "AMB_S173_Fire_03",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Morden_Main"
+      ]
+    },
+    {
+      "name": "AmbientSound_5",
+      "label": "S173_torch_M_04",
+      "location": [
+        -6036.1,
+        -2696.8,
+        816.0
+      ],
+      "sound": "AMB_S173_Fire_04",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Morden_Main"
+      ]
+    },
+    {
+      "name": "AmbientSound_6",
+      "label": "S173_torch_M_05",
+      "location": [
+        -6593.2,
+        -4406.8,
+        831.0
+      ],
+      "sound": "AMB_S173_Fire_05",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Morden_Main"
+      ]
+    },
+    {
+      "name": "AmbientSound_7",
+      "label": "S173_torch_M_06",
+      "location": [
+        -5345.0,
+        -5031.7,
+        811.0
+      ],
+      "sound": "AMB_S173_Fire_06",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Morden_Main"
+      ]
+    },
+    {
+      "name": "AmbientSound_8",
+      "label": "S173_torch_M_07",
+      "location": [
+        -4747.5,
+        -4922.9,
+        826.0
+      ],
+      "sound": "AMB_S173_Fire_07",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Morden_Main"
+      ]
+    },
+    {
+      "name": "AmbientSound_9",
+      "label": "S173_torch_M_08",
+      "location": [
+        -4852.0,
+        -1603.9,
+        231.0
+      ],
+      "sound": "AMB_S173_Fire_08",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Morden_Main"
+      ]
+    },
+    {
+      "name": "AmbientSound_10",
+      "label": "S173_torch_M_09",
+      "location": [
+        -4377.9,
+        -1068.0,
+        231.0
+      ],
+      "sound": "AMB_S173_Fire_09",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Morden_Main"
+      ]
+    },
+    {
+      "name": "AmbientSound_11",
+      "label": "S173_torch_T_01",
+      "location": [
+        -9739.2,
+        -2702.8,
+        900.7
+      ],
+      "sound": "AMB_S173_Fire_10",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_12",
+      "label": "S173_torch_T_02",
+      "location": [
+        -9119.1,
+        -1360.0,
+        785.2
+      ],
+      "sound": "AMB_S173_Fire_11",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_13",
+      "label": "S173_torch_T_03",
+      "location": [
+        -7753.3,
+        -1219.4,
+        785.2
+      ],
+      "sound": "AMB_S173_Fire_12",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_14",
+      "label": "S173_torch_T_04",
+      "location": [
+        -5939.8,
+        -3599.1,
+        785.2
+      ],
+      "sound": "AMB_S173_Fire_13",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_15",
+      "label": "S173_torch_T_05",
+      "location": [
+        -6136.5,
+        -5343.0,
+        785.2
+      ],
+      "sound": "AMB_S173_Fire_14",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_16",
+      "label": "S173_torch_T_06",
+      "location": [
+        -5066.9,
+        -4035.3,
+        682.8
+      ],
+      "sound": "AMB_S173_Fire_15",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_17",
+      "label": "S173_torch_T_07",
+      "location": [
+        -4976.4,
+        -2959.0,
+        388.5
+      ],
+      "sound": "AMB_S173_Fire_16",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_18",
+      "label": "S173_torch_T_08",
+      "location": [
+        -4457.8,
+        -2271.2,
+        192.2
+      ],
+      "sound": "AMB_S173_Fire_17",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_19",
+      "label": "S173_candle_circle_01",
+      "location": [
+        1849.6,
+        -0.5,
+        25.0
+      ],
+      "sound": "AMB_S173_Candle_01",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_20",
+      "label": "S173_candelabra_01",
+      "location": [
+        -1570.2,
+        2245.7,
+        315.2
+      ],
+      "sound": "AMB_S173_Candle_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Props_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_21",
+      "label": "S173_candelabra_02",
+      "location": [
+        472.0,
+        -2698.7,
+        298.0
+      ],
+      "sound": "AMB_S173_Candle_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Props_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_22",
+      "label": "S173_candelabra_03",
+      "location": [
+        2095.6,
+        1906.1,
+        295.1
+      ],
+      "sound": "AMB_S173_Candle_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Props_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_23",
+      "label": "S173_candelabra_04",
+      "location": [
+        2091.2,
+        -1902.2,
+        327.5
+      ],
+      "sound": "AMB_S173_Candle_01",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Props_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_24",
+      "label": "S173_banner_01",
+      "location": [
+        -2465.6,
+        -1021.3,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_01",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_25",
+      "label": "S173_banner_02",
+      "location": [
+        -1624.6,
+        -2117.2,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_26",
+      "label": "S173_banner_03",
+      "location": [
+        -1023.9,
+        -2482.7,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_03",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_27",
+      "label": "S173_banner_04",
+      "location": [
+        -348.2,
+        -2644.6,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_01",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_28",
+      "label": "S173_banner_05",
+      "location": [
+        2128.1,
+        -1638.1,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_29",
+      "label": "S173_banner_06",
+      "location": [
+        2464.3,
+        -1020.8,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_03",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_30",
+      "label": "S173_banner_07",
+      "location": [
+        2465.6,
+        1021.3,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_01",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_31",
+      "label": "S173_banner_08",
+      "location": [
+        1623.8,
+        2116.2,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_32",
+      "label": "S173_banner_09",
+      "location": [
+        1021.3,
+        2465.6,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_03",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_33",
+      "label": "S173_banner_10",
+      "location": [
+        346.5,
+        2663.1,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_01",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_34",
+      "label": "S173_banner_11",
+      "location": [
+        -348.2,
+        2644.6,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_35",
+      "label": "S173_banner_12",
+      "location": [
+        -1021.3,
+        2465.6,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_03",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_36",
+      "label": "S173_banner_13",
+      "location": [
+        -2482.7,
+        1023.9,
+        865.7
+      ],
+      "sound": "SW_AMB_Banner_S260_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_37",
+      "label": "S173_dust_01",
+      "location": [
+        934.1,
+        -2745.4,
+        450.0
+      ],
+      "sound": "AMB_S173_StoneDust_01",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_38",
+      "label": "S173_dust_02",
+      "location": [
+        574.6,
+        -2689.4,
+        450.0
+      ],
+      "sound": "AMB_S173_StoneDust_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_39",
+      "label": "S173_dust_03",
+      "location": [
+        -1484.5,
+        2321.7,
+        450.0
+      ],
+      "sound": "AMB_S173_StoneDust_01",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_40",
+      "label": "S173_dust_04",
+      "location": [
+        -1257.9,
+        2503.9,
+        450.0
+      ],
+      "sound": "AMB_S173_StoneDust_02",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_41",
+      "label": "S173_rock_warn_01",
+      "location": [
+        -4947.8,
+        -4165.1,
+        1032.9
+      ],
+      "sound": "SFX_Temp_B1_RockWarn_01",
+      "auto_activate": false,
+      "playing": false,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_42",
+      "label": "S173_rock_warn_02",
+      "location": [
+        -4694.0,
+        -3534.2,
+        855.6
+      ],
+      "sound": "SFX_Temp_B1_RockWarn_01",
+      "auto_activate": false,
+      "playing": false,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_43",
+      "label": "S173_rock_warn_03",
+      "location": [
+        -4838.9,
+        -2869.7,
+        678.3
+      ],
+      "sound": "SFX_Temp_B1_RockWarn_01",
+      "auto_activate": false,
+      "playing": false,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_44",
+      "label": "S173_rock_hit_01",
+      "location": [
+        -4947.8,
+        -4165.1,
+        532.9
+      ],
+      "sound": "SFX_Temp_B2_RockImpact_01",
+      "auto_activate": false,
+      "playing": false,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_45",
+      "label": "S173_rock_hit_02",
+      "location": [
+        -4694.0,
+        -3534.2,
+        355.6
+      ],
+      "sound": "SFX_Temp_B2_RockImpact_01",
+      "auto_activate": false,
+      "playing": false,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_46",
+      "label": "S173_rock_hit_03",
+      "location": [
+        -4838.9,
+        -2869.7,
+        178.3
+      ],
+      "sound": "SFX_Temp_B2_RockImpact_01",
+      "auto_activate": false,
+      "playing": false,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_47",
+      "label": "S173_vine_hit_01",
+      "location": [
+        -3265.0,
+        0.0,
+        250.0
+      ],
+      "sound": "SFX_Temp_B3_VineHit_01",
+      "auto_activate": false,
+      "playing": false,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_48",
+      "label": "S173_vine_cut_01",
+      "location": [
+        -3265.0,
+        0.0,
+        250.0
+      ],
+      "sound": "SFX_Temp_B4_VineCut_01",
+      "auto_activate": false,
+      "playing": false,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Tutorial"
+      ]
+    },
+    {
+      "name": "AmbientSound_49",
+      "label": "S173_crow_01",
+      "location": [
+        1018.7,
+        -2584.4,
+        724.2
+      ],
+      "sound": "AMB_S173_Crow_Cairo",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_50",
+      "label": "S173_crow_02",
+      "location": [
+        1133.8,
+        -3014.4,
+        828.3
+      ],
+      "sound": "AMB_S173_Crow_Crow",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_51",
+      "label": "S173_crow_03",
+      "location": [
+        -1466.6,
+        2750.3,
+        883.5
+      ],
+      "sound": "AMB_S173_Crow_Raven",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_52",
+      "label": "S173_crow_04",
+      "location": [
+        -1260.0,
+        2852.2,
+        1120.7
+      ],
+      "sound": "AMB_S173_Crow_Cairo",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_53",
+      "label": "S173_crow_05",
+      "location": [
+        736.0,
+        -2805.1,
+        99.4
+      ],
+      "sound": "AMB_S173_Crow_Crow",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_54",
+      "label": "S173_crow_06",
+      "location": [
+        1060.1,
+        -2623.9,
+        1450.0
+      ],
+      "sound": "AMB_S173_Crow_Raven",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_55",
+      "label": "S173_crow_07",
+      "location": [
+        197.4,
+        -2823.1,
+        1560.0
+      ],
+      "sound": "AMB_S173_Crow_Cairo",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    },
+    {
+      "name": "AmbientSound_56",
+      "label": "S173_crow_08",
+      "location": [
+        -1328.6,
+        2498.7,
+        1500.0
+      ],
+      "sound": "AMB_S173_Crow_Crow",
+      "auto_activate": true,
+      "playing": true,
+      "attenuation": null,
+      "tags": [
+        "S173_Ambient",
+        "L_Arena_Art_20261215"
+      ]
+    }
+  ],
+  "clips": {
+    "A_Player_Idle": [],
+    "A_Player_Move": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_02"
+      }
+    ],
+    "A_Player_Crouch": [],
+    "A_Player_LowMove": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_CrouchStep_S289_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_CrouchStep_S289_02"
+      }
+    ],
+    "A_Player_Jump": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A3_Jump_01"
+      }
+    ],
+    "A_Player_Air": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_01"
+      }
+    ],
+    "A_Player_Land": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A4_Land_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_02"
+      }
+    ],
+    "A_Player_Roll": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_TORSO_BodyGround_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_03"
+      }
+    ],
+    "A_Player_Attack": [
+      {
+        "name": "TimedNiagaraEffect",
+        "klass": "AnimNotifyState_TimedNiagaraEffect"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_ParryRing_S281"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_02"
+      }
+    ],
+    "A_Player_Parry": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_03"
+      }
+    ],
+    "A_Player_Recoil": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_ParryRing_S281"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_01"
+      }
+    ],
+    "A_Player_Thrust": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_E5_ThrustSwoosh_S246_T2"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_04"
+      }
+    ],
+    "A_Player_Hit": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_04"
+      }
+    ],
+    "A_Player_Death": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_ParkDeath_Voice_S266"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_SWORD_GND_SwordGround_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_KNEE_BossKneeGround_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_KNEE_BossKneeGround_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_SWORD_GND_SwordGround_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_TORSO_BodyGround_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_A2_Step_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_P_HeroCloth_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_TORSO_BodyGround_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_HELM_HelmGround_03"
+      }
+    ],
+    "A_Boss_Idle": [],
+    "A_Boss_Move": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_03"
+      }
+    ],
+    "A_Boss_Attack": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_04"
+      },
+      {
+        "name": "TimedNiagaraEffect",
+        "klass": "AnimNotifyState_TimedNiagaraEffect"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_E8_BossSwing_01_cut"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_E10b_E10b_01"
+      },
+      {
+        "name": "PlayNiagaraEffect",
+        "klass": "AnimNotify_PlayNiagaraEffect"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_KNEE_BossKneeGround_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_E8_BossSwing_02_cut"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_03"
+      }
+    ],
+    "A_Boss_Parry": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_E10b_E10b_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_04"
+      }
+    ],
+    "A_Boss_Hit": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_D5_SwordDraw_S256"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_03"
+      }
+    ],
+    "A_Boss_Death": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_KNEE_BossKneeGround_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_KNEE_BossKneeGround_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_SwordGround_S273"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_KNEE_BossKneeGround_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_KNEE_BossKneeGround_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_TORSO_BodyGround_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_TORSO_BodyGround_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_01"
+      },
+      {
+        "name": "PlayNiagaraEffect",
+        "klass": "AnimNotify_PlayNiagaraEffect"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_HELM_HelmGround_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_BODY_KNEE_BossKneeGround_04"
+      }
+    ],
+    "A_Boss_Tell": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_F1_Charge_S253_6"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_F2_Tele_S253_6"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_01"
+      }
+    ],
+    "A_Boss_Run": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_F3_DashStart_S256"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_03"
+      }
+    ],
+    "A_Boss_Strike": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_03"
+      },
+      {
+        "name": "TimedNiagaraEffect",
+        "klass": "AnimNotifyState_TimedNiagaraEffect"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_E8_BossSwing_03_cut"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_E10b_E10b_01"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_01"
+      }
+    ],
+    "A_Boss_Recover": [
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SW_D5_SwordDraw_S256"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_02"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_GEAR_M_BossArmorMove_04"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_M_STEP_BossStep_03"
+      },
+      {
+        "name": "PlaySound",
+        "klass": "AnimNotify_PlaySound",
+        "sound": "SFX_Temp_E8_BossSwing_04_cut"
+      }
+    ]
+  }
+}
