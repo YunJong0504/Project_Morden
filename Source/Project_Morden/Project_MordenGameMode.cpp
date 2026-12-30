@@ -21,6 +21,12 @@
 #include "MordenEndingCredits.h"
 #include "Components/AudioComponent.h"
 #include "Sound/SoundBase.h"
+#include "MordenAudio.h"
+#include "MordenCombatEffects.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Engine/DirectionalLight.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#include "Components/DirectionalLightComponent.h"
 
 AProject_MordenGameMode::AProject_MordenGameMode()
 {
@@ -36,6 +42,97 @@ AProject_MordenGameMode::AProject_MordenGameMode()
 		TEXT("/Game/ProjectMorden/Audio/Music_20261225/MUS_Credits_v06.MUS_Credits_v06")));
 	EpilogueSound = TSoftObjectPtr<USoundBase>(FSoftObjectPath(
 		TEXT("/Game/ProjectMorden/Audio/Temp/SW_Epilogue_SFX_v2.SW_Epilogue_SFX_v2")));
+}
+
+void AProject_MordenGameMode::PlayBackgroundMusic(USoundBase* Sound, float FadeSeconds)
+{
+	if (!IsValid(Sound) || !GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main"))) { return; }
+	if (IsValid(BackgroundMusic) && BackgroundMusic->Sound == Sound && BackgroundMusic->IsPlaying()) { return; }
+	StopBackgroundMusic(FadeSeconds);
+	BackgroundMusic = UGameplayStatics::CreateSound2D(this, Sound);
+	if (BackgroundMusic)
+	{
+		BackgroundMusic->bIsUISound = true;
+		BackgroundMusic->Play();
+	}
+}
+
+void AProject_MordenGameMode::StopBackgroundMusic(float FadeSeconds)
+{
+	if (IsValid(FadingMusic)) { FadingMusic->Stop(); }
+	FadingMusic = nullptr;
+	if (IsValid(BackgroundMusic))
+	{
+		if (FadeSeconds > 0.f)
+		{
+			FadingMusic = BackgroundMusic;
+			FadingMusic->FadeOut(FadeSeconds, 0.f);
+		}
+		else { BackgroundMusic->Stop(); }
+	}
+	BackgroundMusic = nullptr;
+}
+
+void AProject_MordenGameMode::SetTitleCreditsMusic(bool bCredits)
+{
+	if (CurrentPhase == EMordenGamePhase::StartScreen)
+	{
+		PlayBackgroundMusic(bCredits ? CreditsMusic.LoadSynchronous()
+			: MordenAudio::Load(TEXT("Music_20261225/"), TEXT("MUS_Title_Loop_v10")));
+	}
+}
+
+void AProject_MordenGameMode::PlayVictoryMusic()
+{
+	if (CurrentPhase != EMordenGamePhase::Ending || EndingStage != EMordenEndingStage::Victory) { return; }
+	PlayBackgroundMusic(MordenAudio::Load(TEXT("Music_20261225/"), TEXT("MUS_Victory_v07")), 0.15f);
+	//[승리 음악 종료] 기존 5.4초 승리 배너와 컷씬의 시작 음향이 겹치지 않도록 감쇠한다.
+	GetWorldTimerManager().SetTimer(VictoryFadeTimer, this, &AProject_MordenGameMode::FadeVictoryMusic, 3.7f);
+}
+
+void AProject_MordenGameMode::FadeVictoryMusic()
+{
+	if (CurrentPhase == EMordenGamePhase::Ending && EndingStage == EMordenEndingStage::Victory)
+	{
+		StopBackgroundMusic(0.2f);
+	}
+}
+
+void AProject_MordenGameMode::StartArenaCombatAtmosphere()
+{
+	if (!GetWorld()->GetMapName().EndsWith(TEXT("L_Morden_Main"))) { return; }
+	//[아레나 조명 선택] 전달 맵의 기존 ARENA_LIGHT 태그로 튜토리얼 조명과 구분한다.
+	for (TActorIterator<AExponentialHeightFog> It(GetWorld()); It; ++It)
+	{
+		if (It->ActorHasTag(TEXT("ARENA_LIGHT"))) { ArenaFog = It->GetComponent(); break; }
+	}
+	for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
+	{
+		if (It->ActorHasTag(TEXT("ARENA_LIGHT"))) { ArenaSun = It->FindComponentByClass<UDirectionalLightComponent>(); break; }
+	}
+	if (ArenaFog.IsValid()) { ArenaFogBeforeCombat = ArenaFog->FogDensity; }
+	if (ArenaSun.IsValid()) { ArenaSunBeforeCombat = ArenaSun->Intensity; }
+	ArenaFogLift = MordenCombatEffects::At(this, TEXT("Env/FogLift/NS_Env_FogLiftStrands_v02c"), FVector::ZeroVector);
+	ArenaAtmosphereStartedAt = GetWorld()->GetTimeSeconds();
+	GetWorldTimerManager().SetTimer(ArenaAtmosphereTimer, this, &AProject_MordenGameMode::UpdateArenaCombatAtmosphere, 0.033f, true);
+}
+
+void AProject_MordenGameMode::UpdateArenaCombatAtmosphere()
+{
+	const float Alpha = FMath::Clamp(GetWorld()->GetTimeSeconds() - ArenaAtmosphereStartedAt, 0.f, 1.f);
+	if (ArenaFog.IsValid()) { ArenaFog->SetFogDensity(FMath::Lerp(ArenaFogBeforeCombat, 0.020f, Alpha)); }
+	if (ArenaSun.IsValid()) { ArenaSun->SetIntensity(FMath::Lerp(ArenaSunBeforeCombat, 0.5f, Alpha)); }
+	if (Alpha >= 1.f) { GetWorldTimerManager().ClearTimer(ArenaAtmosphereTimer); }
+}
+
+void AProject_MordenGameMode::RestoreArenaAtmosphere()
+{
+	GetWorldTimerManager().ClearTimer(ArenaAtmosphereTimer);
+	if (ArenaFog.IsValid()) { ArenaFog->SetFogDensity(ArenaFogBeforeCombat); }
+	if (ArenaSun.IsValid()) { ArenaSun->SetIntensity(ArenaSunBeforeCombat); }
+	ArenaFog.Reset();
+	ArenaSun.Reset();
+	MordenCombatEffects::Stop(ArenaFogLift);
 }
 
 void AProject_MordenGameMode::BeginPlay()
@@ -66,6 +163,10 @@ void AProject_MordenGameMode::BeginPlay()
 
 	//[재도전과 연습 HUD] 시작 화면을 생략하는 경로는 바로 안내를 표시한다.
 	CreateGameHUD();
+	if (UGameplayStatics::HasOption(OptionsString, TEXT("MordenArenaRetry")))
+	{
+		if (auto* Player = UGameplayStatics::GetPlayerCharacter(this, 0)) { MordenAudio::At(this, TEXT("SFX_Temp_C3_Restart_01"), Player->GetActorLocation()); }
+	}
 
 	//[메인 맵 시작] 전용 시작 지점이 있으면 첫 패링 단계로 시작한다.
 	for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It)
@@ -101,6 +202,10 @@ void AProject_MordenGameMode::UpdatePresentation()
 
 void AProject_MordenGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	GetWorldTimerManager().ClearTimer(VictoryMusicTimer);
+	GetWorldTimerManager().ClearTimer(VictoryFadeTimer);
+	StopBackgroundMusic();
+	RestoreArenaAtmosphere();
 	ClearBossIntro();
 	ClearEnding(true);
 	DestroyIntroCamera();
@@ -174,6 +279,7 @@ void AProject_MordenGameMode::ShowStartScreen()
 
 	//[시작 대기] 시작 버튼을 누르기 전에는 낙석과 타이머 등 게임 진행도 멈춘다.
 	UGameplayStatics::SetGamePaused(this, true);
+	SetTitleCreditsMusic(false);
 }
 
 void AProject_MordenGameMode::StartTutorial()
@@ -191,6 +297,7 @@ void AProject_MordenGameMode::StartTutorial()
 
 	//[시작 화면 제거] 화면과 클릭 요청을 정리한 뒤 게임 안내를 표시한다.
 	UGameplayStatics::SetGamePaused(this, false);
+	StopBackgroundMusic(0.3f);
 	StartScreenWidget->RemoveFromParent();
 	StartScreenWidget = nullptr;
 	SetCurrentPhase(EMordenGamePhase::Tutorial);
@@ -349,6 +456,8 @@ void AProject_MordenGameMode::RestartCurrentLevel()
 	}
 
 	//[맵 재시작] 처음의 튜토리얼을 반복하지 않고 아레나의 첫 패링부터 재도전한다.
+	StopBackgroundMusic();
+	RestoreArenaAtmosphere();
 	UGameplayStatics::OpenLevel(this, FName(*CurrentLevelName), true, TEXT("MordenArenaRetry=1"));
 }
 
@@ -373,6 +482,8 @@ void AProject_MordenGameMode::HandlePlayerDeath()
 	UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 
 	bIsPlayerDeathSequenceActive = true;
+	StopBackgroundMusic(1.f);
+	if (Presentation) { MordenAudio::At(this, TEXT("SFX_Temp_G2_G2_01"), Player->GetActorLocation()); }
 	if (Presentation) { Presentation->Banner(TEXT("Death"), 3.4f); }
 
 	//[사망 동작 대기] 지정 시간이 지나면 화면 페이드를 시작한다.
@@ -466,6 +577,8 @@ void AProject_MordenGameMode::HandleFirstParrySuccess()
 
 	//[첫 패링 성공] 즉시 정상 속도로 돌아가 일반 패링의 히트스톱과 찌르기 입력 예약을 그대로 사용한다.
 	SetCurrentPhase(EMordenGamePhase::Combat);
+	StartArenaCombatAtmosphere();
+	PlayBackgroundMusic(MordenAudio::Load(TEXT("Music_20261225/"), TEXT("MS_MUS_Boss_v19")));
 	if (Presentation)
 	{
 		Presentation->Banner(TEXT("BossName"), 3.5f);
@@ -482,6 +595,8 @@ void AProject_MordenGameMode::HandleFirstParryFailure()
 
 	//[실패 전환 준비] 일반 전투로 넘어가지 않고 재도전 단계로 전환한다.
 	bIsPlayerDeathSequenceActive = true;
+	StopBackgroundMusic(0.3f);
+	if (auto* Player = UGameplayStatics::GetPlayerCharacter(this, 0)) { MordenAudio::At(this, TEXT("SFX_Temp_E3_E3_01"), Player->GetActorLocation()); }
 	SetCurrentPhase(EMordenGamePhase::RetryScreen);
 
 	//[실패 화면 전환] 사망 동작 대기 없이 페이드부터 시작한다.
@@ -531,6 +646,8 @@ void AProject_MordenGameMode::HandleBossDefeated()
 	//[승리 표시] 사망 동작과 기존 승리 배너가 끝난 뒤 최종 엔딩을 시작한다.
 	SetCurrentPhase(EMordenGamePhase::Ending);
 	EndingStage = EMordenEndingStage::Victory;
+	StopBackgroundMusic(0.2f);
+	if (Presentation) { GetWorldTimerManager().SetTimer(VictoryMusicTimer, this, &AProject_MordenGameMode::PlayVictoryMusic, 1.5f); }
 	if (Presentation) { Presentation->Banner(TEXT("Victory"), 5.4f); }
 
 	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
@@ -568,6 +685,8 @@ void AProject_MordenGameMode::BeginEndingCinematic()
 {
 	if (CurrentPhase != EMordenGamePhase::Ending || EndingStage != EMordenEndingStage::Victory) { return; }
 	EndingStage = EMordenEndingStage::Cinematic;
+	StopBackgroundMusic();
+	RestoreArenaAtmosphere();
 	if (Presentation) { Presentation->Close(); }
 	if (EndingPlayerState.Character.IsValid())
 	{
@@ -700,6 +819,9 @@ void AProject_MordenGameMode::ClearEndingAudio()
 void AProject_MordenGameMode::ClearEnding(bool bKeepLocked)
 {
 	if (EndingStage == EMordenEndingStage::Inactive) { return; }
+	GetWorldTimerManager().ClearTimer(VictoryMusicTimer);
+	GetWorldTimerManager().ClearTimer(VictoryFadeTimer);
+	StopBackgroundMusic();
 	GetWorldTimerManager().ClearTimer(EndingTimer);
 	ClearEndingSequence();
 	ClearEndingAudio();
@@ -1082,6 +1204,7 @@ void AProject_MordenGameMode::CompleteLesson(EMordenLesson Completed)
 	}
 
 	CurrentLesson = static_cast<EMordenLesson>(static_cast<uint8>(CurrentLesson) + 1);
+	if (auto* Player = UGameplayStatics::GetPlayerCharacter(this, 0)) { MordenAudio::At(this, TEXT("SFX_Temp_C2_Checkpoint_01"), Player->GetActorLocation()); }
 	if (CurrentLesson == EMordenLesson::Crouch)
 	{
 		const auto* Player = UGameplayStatics::GetPlayerCharacter(this, 0);

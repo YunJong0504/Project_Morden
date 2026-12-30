@@ -18,6 +18,9 @@ class ACharacter;
 class UAudioComponent;
 class USoundBase;
 class UMordenEndingCredits;
+class UExponentialHeightFogComponent;
+class UDirectionalLightComponent;
+class UNiagaraComponent;
 
 //[진행 상태] 게임 흐름을 구분하는 상태 목록. 전환 기능은 이후에 구현한다.
 UENUM(BlueprintType)
@@ -78,6 +81,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Game Flow")
 	void StartTutorial();
 
+	//[타이틀 음악] 크레딧에서 타이틀로 돌아올 때의 음원을 교체한다.
+	UFUNCTION(BlueprintCallable, Category="Game Flow|Audio")
+	void SetTitleCreditsMusic(bool bCredits);
+
 	//[플레이어 사망 처리] 사망 연출 후 재도전 화면으로 전환을 준비한다.
 	UFUNCTION(BlueprintCallable, Category="Game Flow")
 	void HandlePlayerDeath();
@@ -132,6 +139,31 @@ protected:
 	float EndingFadeDuration = 2.f;
 
 	FTimerHandle EndingTimer;
+
+	//[단계별 음악] 한 곡만 활성화하고 전환용 페이드 음원을 정리한다.
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Game Flow|Audio")
+	TObjectPtr<UAudioComponent> BackgroundMusic;
+	UPROPERTY(Transient)
+	TObjectPtr<UAudioComponent> FadingMusic;
+	FTimerHandle VictoryMusicTimer;
+	FTimerHandle VictoryFadeTimer;
+	void PlayBackgroundMusic(USoundBase* Sound, float FadeSeconds = 0.3f);
+	void StopBackgroundMusic(float FadeSeconds = 0.f);
+	void PlayVictoryMusic();
+	void FadeVictoryMusic();
+
+	//[아레나 조명] 첫 패링 성공 뒤 안개와 해를 전투 값으로 전환하고 엔딩 전 복구한다.
+	TWeakObjectPtr<UExponentialHeightFogComponent> ArenaFog;
+	TWeakObjectPtr<UDirectionalLightComponent> ArenaSun;
+	UPROPERTY(Transient)
+	TObjectPtr<UNiagaraComponent> ArenaFogLift;
+	FTimerHandle ArenaAtmosphereTimer;
+	float ArenaFogBeforeCombat = 0.f;
+	float ArenaSunBeforeCombat = 0.f;
+	float ArenaAtmosphereStartedAt = 0.f;
+	void StartArenaCombatAtmosphere();
+	void UpdateArenaCombatAtmosphere();
+	void RestoreArenaAtmosphere();
 	//[최종 엔딩] 실제 레벨 시퀀스와 전달 음향을 순서대로 재생한다.
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Game Flow|Cinematics")
 	TSoftObjectPtr<ULevelSequence> EndingSequence;

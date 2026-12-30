@@ -139,7 +139,12 @@ void UMordenStartScreen::RefreshMenu()
 
 void UMordenStartScreen::ReturnToTitle()
 {
-	if (CreditsArt) { CreditsArt->RemoveFromParent(); CreditsArt = nullptr; }
+	if (CreditsArt)
+	{
+		CreditsArt->RemoveFromParent();
+		CreditsArt = nullptr;
+		if (auto* Mode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this))) { Mode->SetTitleCreditsMusic(false); }
+	}
 	Choice = 0;
 	bConfirm = false;
 	SkipUntil = -1.f;
@@ -165,7 +170,11 @@ void UMordenStartScreen::Choose()
 		if (!Credits) { HandleStartClicked(); }
 		return;
 	}
-	if (Credits) { CreditsArt = Page; }
+	if (Credits)
+	{
+		CreditsArt = Page;
+		if (auto* Mode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this))) { Mode->SetTitleCreditsMusic(true); }
+	}
 	else { LoadingArt = Page; }
 	Page->SetVisibility(ESlateVisibility::HitTestInvisible);
 	Page->AddToViewport(101);

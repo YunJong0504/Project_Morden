@@ -6,6 +6,7 @@
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
 #include "MordenCombatEffects.h"
+#include "MordenAudio.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Components/SkinnedMeshComponent.h"
 #include "Sound/SoundBase.h"
@@ -151,6 +152,7 @@ void AMordenBossCharacter::BeginDeathDissolve()
 			}
 		}
 	}
+	MordenAudio::At(this, TEXT("SW_ASH_AshDrift_S260"), GetMesh()->GetSocketLocation(TEXT("spine_03")));
 	DeathAshEffect = MordenCombatEffects::At(this, TEXT("Combat/Boss/NS_Cine_BossAshDissolve_v14"),
 		GetMesh()->GetSocketLocation(TEXT("spine_03")));
 }
@@ -291,6 +293,7 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
         {
             Motion->Play(TEXT("Death"));
             DeathDissolveElapsed = 0.f;
+            MordenAudio::At(this, TEXT("SFX_Temp_G1_G1_01"), GetActorLocation());
         }
         //[보스 처치 알림] 사망 정리가 끝나면 게임모드에 엔딩 전환을 요청한다.
         AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
@@ -1165,7 +1168,10 @@ void AMordenBossCharacter::UpdateDashTrace()
         HitActorsThisAttack.Add(HitActorKey);
 
         //[패링 불가] 평타의 패링 검사를 거치지 않고 피해를 전달한다.
-        UGameplayStatics::ApplyDamage(Player, DashDamage, GetController(), this, UDamageType::StaticClass()
-        );
+        if (UGameplayStatics::ApplyDamage(Player, DashDamage, GetController(), this, UDamageType::StaticClass()) > 0.f
+            && Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+        {
+            MordenAudio::At(this, TEXT("SW_E9_ParkHit_S260"), Hit.ImpactPoint);
+        }
     }
 }

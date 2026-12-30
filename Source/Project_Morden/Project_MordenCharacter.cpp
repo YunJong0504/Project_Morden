@@ -2,6 +2,7 @@
 
 #include "Project_MordenCharacter.h"
 #include "MordenCombatEffects.h"
+#include "MordenAudio.h"
 #include "MordenMotion.h"
 #include "Engine/LocalPlayer.h"
 #include "Camera/CameraComponent.h"
@@ -1319,6 +1320,7 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 	{
 		if (auto* HitBoss = Cast<AMordenBossCharacter>(HitActor))
 		{
+			MordenAudio::At(this, bApplyEmpoweredDamage ? TEXT("SFX_Temp_E6_E6_01") : TEXT("SFX_Temp_E4_E4_01"), Hit.ImpactPoint);
 			if (auto* Ash = MordenCombatEffects::At(this, TEXT("Combat/Boss/NS_Boss_HitAsh_v07"), Hit.ImpactPoint, false))
 			{
 				const FVector Normal = (Hit.ImpactPoint - HitBoss->GetMesh()->GetSocketLocation(TEXT("spine_03"))).GetSafeNormal();

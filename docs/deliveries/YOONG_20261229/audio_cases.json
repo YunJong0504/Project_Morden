@@ -1,0 +1,15 @@
+[
+  {
+    "case": "title_credits_combat_victory_ending",
+    "status": "PASS",
+    "combat_fog": 0.02,
+    "combat_sun": 0.5,
+    "cinematic_sun": 0.550000011920929,
+    "restored_fog": 0.06499999761581421,
+    "restored_sun": 1.0
+  },
+  {
+    "case": "death_retry_music_and_atmosphere",
+    "status": "PASS"
+  }
+]

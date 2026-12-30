@@ -29,6 +29,8 @@ private:
     float NoticeDuration = 0.f;
     double NoticeStartedAt = 0.0;
     void UpdateBanner();
+    int32 LastPromptLesson = -1;
+    bool bNoticeSoundPlayed = false;
     float LastHealth = 1.f;
     float LagHealth = 1.f;
     float ChangedAt = 0.f;

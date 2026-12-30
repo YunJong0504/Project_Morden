@@ -1,0 +1,69 @@
+{
+  "lights": [
+    {
+      "label": "ARENA_Sun_DuskNorth",
+      "name": "DirectionalLight_0",
+      "cls": "DirectionalLight",
+      "tags": [
+        "ARENA_LIGHT"
+      ],
+      "path": "/Game/ProjectMorden/Maps/L_Arena_Sky.L_Arena_Sky:PersistentLevel.DirectionalLight_0",
+      "value": 1.0
+    },
+    {
+      "label": "ARENA_HeightFog",
+      "name": "ExponentialHeightFog_0",
+      "cls": "ExponentialHeightFog",
+      "tags": [
+        "ARENA_LIGHT"
+      ],
+      "path": "/Game/ProjectMorden/Maps/L_Arena_Sky.L_Arena_Sky:PersistentLevel.ExponentialHeightFog_0",
+      "value": 0.06499999761581421
+    }
+  ],
+  "music": {
+    "MUS_Title_Loop_v10": {
+      "path": "/Game/ProjectMorden/Audio/Music_20261225/MUS_Title_Loop_v10.MUS_Title_Loop_v10",
+      "cls": "SoundWave",
+      "duration": 78.0,
+      "looping": true
+    },
+    "MS_MUS_Boss_v19": {
+      "path": "/Game/ProjectMorden/Audio/Music_20261225/MS_MUS_Boss_v19.MS_MUS_Boss_v19",
+      "cls": "MetaSoundSource",
+      "duration": 10000.0,
+      "looping": true
+    },
+    "MUS_Victory_v07": {
+      "path": "/Game/ProjectMorden/Audio/Music_20261225/MUS_Victory_v07.MUS_Victory_v07",
+      "cls": "SoundWave",
+      "duration": 5.0,
+      "looping": false
+    },
+    "MUS_Credits_v06": {
+      "path": "/Game/ProjectMorden/Audio/Music_20261225/MUS_Credits_v06.MUS_Credits_v06",
+      "cls": "SoundWave",
+      "duration": 60.0,
+      "looping": false
+    }
+  },
+  "sounds": {
+    "SFX_Temp_E3_E3_01": "/Game/ProjectMorden/Audio/Temp/SFX_Temp_E3_E3_01.SFX_Temp_E3_E3_01",
+    "SFX_Temp_E4_E4_01": "/Game/ProjectMorden/Audio/Temp/SFX_Temp_E4_E4_01.SFX_Temp_E4_E4_01",
+    "SFX_Temp_E6_E6_01": "/Game/ProjectMorden/Audio/Temp/SFX_Temp_E6_E6_01.SFX_Temp_E6_E6_01",
+    "SW_E9_ParkHit_S260": "/Game/ProjectMorden/Audio/Temp/SW_E9_ParkHit_S260.SW_E9_ParkHit_S260",
+    "SFX_Temp_G1_G1_01": "/Game/ProjectMorden/Audio/Temp/SFX_Temp_G1_G1_01.SFX_Temp_G1_G1_01",
+    "SFX_Temp_G2_G2_01": "/Game/ProjectMorden/Audio/Temp/SFX_Temp_G2_G2_01.SFX_Temp_G2_G2_01",
+    "SW_ASH_AshDrift_S260": "/Game/ProjectMorden/Audio/Temp/SW_ASH_AshDrift_S260.SW_ASH_AshDrift_S260",
+    "SFX_Temp_C2_Checkpoint_01": "/Game/ProjectMorden/Audio/Temp/SFX_Temp_C2_Checkpoint_01.SFX_Temp_C2_Checkpoint_01",
+    "SFX_Temp_C3_Restart_01": "/Game/ProjectMorden/Audio/Temp/SFX_Temp_C3_Restart_01.SFX_Temp_C3_Restart_01",
+    "SW_UI_BigText_S268_ST": "/Game/ProjectMorden/Audio/Temp/SW_UI_BigText_S268_ST.SW_UI_BigText_S268_ST",
+    "SW_UI_Prompt_S268_ST": "/Game/ProjectMorden/Audio/Temp/SW_UI_Prompt_S268_ST.SW_UI_Prompt_S268_ST"
+  },
+  "title_audio": [
+    "/Game/ProjectMorden/Audio/Temp/SW_UI_Back_S268_ST",
+    "/Game/ProjectMorden/Audio/Temp/SW_UI_Move_S268_ST",
+    "/Game/ProjectMorden/Audio/Temp/SW_UI_Select_S268_ST"
+  ],
+  "pass": true
+}

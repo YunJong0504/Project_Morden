@@ -1,4 +1,5 @@
 #include "MordenPresentation.h"
+#include "MordenAudio.h"
 #include "Components/WidgetSwitcher.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Components/SizeBox.h"
@@ -31,6 +32,12 @@ void UMordenPresentation::Update(float Health, int32 Lesson, bool bVisible)
 {
     if (!Controller.IsValid()) { return; }
     const float Now = Controller->GetWorld()->GetTimeSeconds();
+    const int32 Prompt = bVisible ? Lesson : -1;
+    if (Prompt >= 0 && Prompt != LastPromptLesson)
+    {
+        MordenAudio::UI(Controller.Get(), TEXT("SW_UI_Prompt_S268_ST"));
+    }
+    LastPromptLesson = Prompt;
     if (Guide)
     {
         Guide->SetVisibility(bVisible && Lesson >= 0 ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
@@ -88,6 +95,7 @@ void UMordenPresentation::Banner(const FString& Name, float Seconds)
     }
     //[알림 갱신] 타이머에 객체 멤버 함수를 연결하여 콜백 종료 중 람다 수명이 끝나는 문제를 방지한다.
     NoticeName = Name;
+    bNoticeSoundPlayed = false;
     NoticeDuration = Seconds;
     NoticeStartedAt = Controller->GetWorld()->GetTimeSeconds();
     Timers.SetTimer(NoticeTimer, this, &UMordenPresentation::UpdateBanner, 0.033f, true);
@@ -106,6 +114,12 @@ void UMordenPresentation::UpdateBanner()
     }
     const bool Boss = NoticeName == TEXT("BossName");
     const bool Victory = NoticeName == TEXT("Victory");
+    const bool Death = NoticeName == TEXT("Death");
+    if (!bNoticeSoundPlayed && ((Victory && T >= 0.4f) || (Death && T >= 0.6f)))
+    {
+        bNoticeSoundPlayed = true;
+        MordenAudio::UI(Controller.Get(), TEXT("SW_UI_BigText_S268_ST"));
+    }
     if (auto* Part = Notice->GetWidgetFromName(Boss ? TEXT("Plate") : TEXT("Banner")))
     {
         const float In = Boss ? T / 0.5f : (Victory ? T - 0.4f : (T - 0.6f) / 0.8f);
