@@ -1,0 +1,27 @@
+{
+  "standing": {
+    "capsule_height_cm": 180.0,
+    "start": [
+      -6245.0,
+      -4240.0,
+      693.3521008491516
+    ],
+    "blocked": [
+      -6196.388935258969,
+      -4465.237801573228,
+      693.1534423246167
+    ],
+    "lesson": "Crouch"
+  },
+  "crouch": {
+    "capsule_height_cm": 120.0,
+    "passed": [
+      -6124.379816810478,
+      -4800.547705123052,
+      663.1534423246167
+    ],
+    "lesson": "Roll",
+    "stood_after_exit": true
+  },
+  "status": "PASS"
+}
