@@ -1,0 +1,5 @@
+[2026.12.30-15.05.07:848][400]LogPython: RETRY_FINAL player death reached retry screen
+[2026.12.30-15.05.08:314][401]LogPython: RETRY_FINAL fresh player=90.0 boss=300.0 spawn_distance=6.85
+[2026.12.30-15.05.14:463][131]LogPython: RETRY_FINAL missed first parry reached retry screen
+[2026.12.30-15.05.14:928][132]LogPython: RETRY_FINAL fresh player=90.0 boss=300.0 spawn_distance=6.85
+[2026.12.30-15.05.14:928][132]LogPython: RETRY_FINAL PASS
