@@ -76,6 +76,48 @@ struct FPackageRoute
     bool Rolled = false;
     bool Queued = true;
     FVector EndPosition;
+    TArray<uint8> EndingStages;
+    TMap<Phase,TArray<double>> FrameTimesByPhase;
+    double LastFrameAt = 0.0;
+
+    void RecordPerformance()
+    {
+        const double Now = FPlatformTime::Seconds();
+        const Phase Current = Mode->GetCurrentPhase();
+        if (LastFrameAt > 0.0 && Now > LastFrameAt)
+        {
+            FrameTimesByPhase.FindOrAdd(Current).Add((Now - LastFrameAt) * 1000.0);
+        }
+        LastFrameAt = Now;
+        if (Current == Phase::Ending)
+        {
+            const uint8 Stage = ReadEnum(Mode, TEXT("EndingStage"));
+            if (EndingStages.IsEmpty() || EndingStages.Last() != Stage)
+            {
+                EndingStages.Add(Stage);
+                UE_LOG(LogTemp, Display, TEXT("PACKAGE_ENDING %.2f %s"), Clock(),
+                    *UEnum::GetValueAsString(static_cast<EMordenEndingStage>(Stage)));
+            }
+        }
+    }
+
+    void ReportPerformance()
+    {
+        for (auto& Pair : FrameTimesByPhase)
+        {
+            TArray<double>& Samples = Pair.Value;
+            if (Samples.IsEmpty()) { continue; }
+            Samples.Sort();
+            double Sum = 0.0;
+            for (double Sample : Samples) { Sum += Sample; }
+            const int32 SlowCount = FMath::Max(1, FMath::CeilToInt(Samples.Num() * 0.01f));
+            double SlowSum = 0.0;
+            for (int32 I = Samples.Num() - SlowCount; I < Samples.Num(); ++I) { SlowSum += Samples[I]; }
+            UE_LOG(LogTemp, Display, TEXT("PACKAGE_PERF phase=%s frames=%d avg_fps=%.2f low_1pct_fps=%.2f max_ms=%.2f"),
+                *UEnum::GetValueAsString(Pair.Key), Samples.Num(), 1000.0 * Samples.Num() / Sum,
+                1000.0 * SlowCount / SlowSum, Samples.Last());
+        }
+    }
 
     void Require(bool Condition, const TCHAR* Message)
     {
@@ -115,8 +157,8 @@ struct FPackageRoute
         {
             const FVector Location = Player->GetActorLocation();
             const FVector2D Delta(X-Location.X,Y-Location.Y);
-            if (Delta.Size() <= Radius) return true;
             if (Low) Press(TEXT("Crouch"));
+            if (Delta.Size() <= Radius) return true;
             Steer(Delta);
             return false;
         }, 12);
@@ -174,7 +216,7 @@ struct FPackageRoute
         Walk(-6780,-1760); CheckLesson(Lesson::Crouch,2);
         Walk(-6540,-2250); Walk(-6380,-2900); Walk(-6265,-4010);
         Walk(-6185,-4580,25,true);
-        Add(TEXT("crouch"),[this]{Require(Player->bIsCrouched,TEXT("crouch"));return true;});
+        Add(TEXT("crouch"),[this]{Press(TEXT("Crouch"));return Player->bIsCrouched != 0;}, 2);
         Walk(-6070,-4870); CheckLesson(Lesson::Roll,3);
         Walk(-5690,-5340); Walk(-5310,-5300); Walk(-4950,-4830); Walk(-4930,-4300);
         Trigger(TEXT("Roll")); AwaitState(Action::Rolling); AwaitState(Action::Idle);
@@ -246,6 +288,11 @@ struct FPackageRoute
             if(Mode->GetCurrentPhase()!=Phase::EndScreen)return false;
             UUserWidget* Screen=ReadObject<UUserWidget>(Mode,TEXT("EndScreenWidget"));
             Require(Screen && Screen->IsInViewport() && Controller->bShowMouseCursor && FVector::Dist(EndPosition,Player->GetActorLocation())<1 && Guide(-1),TEXT("ending UI / input lock"));
+            const TArray<uint8> Expected = {
+                static_cast<uint8>(EMordenEndingStage::Victory), static_cast<uint8>(EMordenEndingStage::Cinematic),
+                static_cast<uint8>(EMordenEndingStage::Credits), static_cast<uint8>(EMordenEndingStage::Epilogue)
+            };
+            Require(EndingStages == Expected, TEXT("ending stage sequence"));
             return true;
         },120);
     }
@@ -273,9 +320,11 @@ struct FPackageRoute
             }
             Build(); Started=FPlatformTime::Seconds();
         }
+        RecordPerformance();
         if(Failed){FPlatformMisc::RequestExitWithStatus(false,1);return false;}
         if(Index>=Steps.Num())
         {
+            ReportPerformance();
             UE_LOG(LogTemp,Display,TEXT("PACKAGE_ROUTE PASS time=%.2f player=%.0f boss=%.0f"),Clock(),HP(),BossHP());
             FPlatformMisc::RequestExitWithStatus(false,0);
             return false;

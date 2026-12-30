@@ -1,0 +1,97 @@
+LogConfig: Set CVar [[r.PSOPrecache.ProxyCreationWhenPSOReady:0]]
+[2026.12.30-14.48.51:998][  1]LogTemp: Display: PACKAGE_ROUTE 0.00 start button
+[2026.12.30-14.48.52:505][ 62]LogTemp: Display: PACKAGE_ROUTE 0.65 wait
+[2026.12.30-14.48.52:513][ 62]LogTemp: Display: PACKAGE_ROUTE 0.65 lesson
+[2026.12.30-14.48.54:609][364]LogTemp: Display: PACKAGE_ROUTE 2.75 walk -10019 -5310
+[2026.12.30-14.48.56:860][688]LogTemp: Display: PACKAGE_ROUTE 5.00 walk -10180 -4470
+[2026.12.30-14.48.56:867][689]LogTemp: Display: PACKAGE_ROUTE 5.01 lesson
+[2026.12.30-14.48.58:540][929]LogTemp: Display: PACKAGE_ROUTE 6.68 walk -10360 -3860
+[2026.12.30-14.49.02:750][536]LogTemp: Display: PACKAGE_ROUTE 10.89 walk -10100 -2280
+[2026.12.30-14.49.05:007][860]LogTemp: Display: PACKAGE_ROUTE 13.15 walk -9650 -1550
+[2026.12.30-14.49.06:955][140]LogTemp: Display: PACKAGE_ROUTE 15.10 walk -9070 -1090
+[2026.12.30-14.49.08:867][416]LogTemp: Display: PACKAGE_ROUTE 17.01 walk -8350 -970
+[2026.12.30-14.49.10:211][609]LogTemp: Display: PACKAGE_ROUTE 18.35 walk -7840 -1010
+[2026.12.30-14.49.11:739][829]LogTemp: Display: PACKAGE_ROUTE 19.88 walk -7300 -1225
+[2026.12.30-14.49.11:746][830]LogTemp: Display: PACKAGE_ROUTE 19.89 Jump
+[2026.12.30-14.49.12:087][879]LogTemp: Display: PACKAGE_ROUTE 20.23 walk -7220 -1285
+[2026.12.30-14.49.12:093][879]LogTemp: Display: PACKAGE_ROUTE 20.23 jump
+[2026.12.30-14.49.13:734][114]LogTemp: Display: PACKAGE_ROUTE 21.87 walk -6780 -1760
+[2026.12.30-14.49.13:740][115]LogTemp: Display: PACKAGE_ROUTE 21.88 lesson
+[2026.12.30-14.49.15:178][323]LogTemp: Display: PACKAGE_ROUTE 23.32 walk -6540 -2250
+[2026.12.30-14.49.16:943][577]LogTemp: Display: PACKAGE_ROUTE 25.08 walk -6380 -2900
+[2026.12.30-14.49.19:883][999]LogTemp: Display: PACKAGE_ROUTE 28.02 walk -6265 -4010
+[2026.12.30-14.49.23:822][567]LogTemp: Display: PACKAGE_ROUTE 31.96 walk -6185 -4580
+[2026.12.30-14.49.23:829][567]LogTemp: Display: PACKAGE_ROUTE 31.97 crouch
+[2026.12.30-14.49.24:649][686]LogTemp: Display: PACKAGE_ROUTE 32.79 walk -6070 -4870
+[2026.12.30-14.49.24:656][686]LogTemp: Display: PACKAGE_ROUTE 32.80 lesson
+[2026.12.30-14.49.26:246][916]LogTemp: Display: PACKAGE_ROUTE 34.39 walk -5690 -5340
+[2026.12.30-14.49.27:226][ 57]LogTemp: Display: PACKAGE_ROUTE 35.37 walk -5310 -5300
+[2026.12.30-14.49.28:768][278]LogTemp: Display: PACKAGE_ROUTE 36.91 walk -4950 -4830
+[2026.12.30-14.49.30:156][476]LogTemp: Display: PACKAGE_ROUTE 38.29 walk -4930 -4300
+[2026.12.30-14.49.30:163][478]LogTemp: Display: PACKAGE_ROUTE 38.30 Roll
+[2026.12.30-14.49.30:169][478]LogTemp: Display: PACKAGE_ROUTE 38.31 action state
+[2026.12.30-14.49.30:840][573]LogTemp: Display: PACKAGE_ROUTE 38.98 action state
+[2026.12.30-14.49.30:847][573]LogTemp: Display: PACKAGE_ROUTE 38.98 lesson
+[2026.12.30-14.49.32:525][816]LogTemp: Display: PACKAGE_ROUTE 40.67 walk -4700 -3510
+[2026.12.30-14.49.36:023][319]LogTemp: Display: PACKAGE_ROUTE 44.16 walk -4800 -2860
+[2026.12.30-14.49.39:004][748]LogTemp: Display: PACKAGE_ROUTE 47.14 walk -4710 -2410
+[2026.12.30-14.49.39:011][748]LogTemp: Display: PACKAGE_ROUTE 47.15 lesson
+[2026.12.30-14.49.41:673][132]LogTemp: Display: PACKAGE_ROUTE 49.81 walk -4650 -1400
+[2026.12.30-14.49.44:320][513]LogTemp: Display: PACKAGE_ROUTE 52.46 walk -4480 -410
+[2026.12.30-14.49.45:821][729]LogTemp: Display: PACKAGE_ROUTE 53.96 walk -4080 0
+[2026.12.30-14.49.47:520][972]LogTemp: Display: PACKAGE_ROUTE 55.66 walk -3450 0
+[2026.12.30-14.49.47:826][ 17]LogTemp: Display: PACKAGE_ROUTE 55.97 wait
+[2026.12.30-14.49.47:832][ 17]LogTemp: Display: PACKAGE_ROUTE 55.97 Attack
+[2026.12.30-14.49.47:839][ 18]LogTemp: Display: PACKAGE_ROUTE 55.98 action state
+[2026.12.30-14.49.49:020][188]LogTemp: Display: PACKAGE_ROUTE 57.16 action state
+[2026.12.30-14.49.49:027][189]LogTemp: Display: PACKAGE_ROUTE 57.17 lesson
+[2026.12.30-14.49.49:270][225]LogTemp: Display: PACKAGE_ROUTE 57.41 walk -3390 0
+[2026.12.30-14.49.49:576][269]LogTemp: Display: PACKAGE_ROUTE 57.72 wait
+[2026.12.30-14.49.49:583][270]LogTemp: Display: PACKAGE_ROUTE 57.72 Attack
+[2026.12.30-14.49.49:590][270]LogTemp: Display: PACKAGE_ROUTE 57.73 action state
+[2026.12.30-14.49.50:771][441]LogTemp: Display: PACKAGE_ROUTE 58.91 action state
+[2026.12.30-14.49.50:924][463]LogTemp: Display: PACKAGE_ROUTE 59.07 wait
+[2026.12.30-14.49.50:931][463]LogTemp: Display: PACKAGE_ROUTE 59.07 lesson
+[2026.12.30-14.49.50:938][464]LogTemp: Display: PACKAGE_ROUTE 59.08 Attack
+[2026.12.30-14.49.50:945][465]LogTemp: Display: PACKAGE_ROUTE 59.09 action state
+[2026.12.30-14.49.52:126][636]LogTemp: Display: PACKAGE_ROUTE 60.27 action state
+[2026.12.30-14.49.52:280][657]LogTemp: Display: PACKAGE_ROUTE 60.42 wait
+[2026.12.30-14.49.52:286][658]LogTemp: Display: PACKAGE_ROUTE 60.43 lesson
+[2026.12.30-14.49.53:129][761]LogTemp: Display: PACKAGE_ROUTE 61.15 arena entrance
+[2026.12.30-14.50.03:104][358]LogTemp: Display: PACKAGE_ROUTE 71.20 first parry phase
+[2026.12.30-14.50.03:329][392]LogTemp: Display: PACKAGE_ROUTE 71.31 wait
+[2026.12.30-14.50.03:335][393]LogTemp: Display: PACKAGE_ROUTE 71.31 slow motion
+[2026.12.30-14.50.04:446][553]LogTemp: Display: PACKAGE_ROUTE 71.76 first parry
+[2026.12.30-14.50.04:794][601]LogTemp: Display: PACKAGE_ROUTE 71.89 combat
+[2026.12.30-14.50.04:797][602]LogTemp: Display: PACKAGE_ROUTE 71.90 Attack
+[2026.12.30-14.50.05:500][703]LogTemp: Display: PACKAGE_ROUTE 72.61 first thrust
+[2026.12.30-14.50.05:505][704]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=270
+[2026.12.30-14.50.17:045][365]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=240
+[2026.12.30-14.50.22:199][106]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=210
+[2026.12.30-14.50.33:751][768]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=180
+[2026.12.30-14.50.38:905][511]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=150
+[2026.12.30-14.50.50:453][173]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=120
+[2026.12.30-14.50.55:612][914]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=90
+[2026.12.30-14.51.07:159][577]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=60
+[2026.12.30-14.51.12:314][318]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=30
+[2026.12.30-14.51.23:860][979]LogTemp: Display: PACKAGE_ENDING 150.97 EMordenEndingStage::Victory
+[2026.12.30-14.51.23:860][980]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=0
+[2026.12.30-14.51.23:860][980]LogTemp: Display: PACKAGE_ROUTE 150.97 boss fight
+[2026.12.30-14.51.23:865][981]LogTemp: Display: PACKAGE_ROUTE 150.97 ending
+[2026.12.30-14.51.24:670][ 97]LogTemp: Display: PACKAGE_ROUTE 151.78 wait
+[2026.12.30-14.51.24:677][ 97]LogTemp: Display: PACKAGE_ROUTE 151.78 ending lock start
+[2026.12.30-14.51.24:802][116]LogTemp: Display: PACKAGE_ROUTE 151.91 ending movement
+[2026.12.30-14.51.29:329][756]LogTemp: Display: PACKAGE_ENDING 156.37 EMordenEndingStage::Cinematic
+[2026.12.30-14.51.58:420][926]LogTemp: Display: PACKAGE_ENDING 185.51 EMordenEndingStage::Credits
+[2026.12.30-14.53.02:414][140]LogTemp: Display: PACKAGE_ENDING 249.52 EMordenEndingStage::Epilogue
+[2026.12.30-14.53.11:113][385]LogTemp: Display: PACKAGE_ROUTE 258.22 end screen
+[2026.12.30-14.53.11:121][386]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Tutorial frames=8759 avg_fps=143.58 low_1pct_fps=100.14 max_ms=44.18
+[2026.12.30-14.53.11:121][386]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::BossIntro frames=597 avg_fps=59.42 low_1pct_fps=27.51 max_ms=126.65
+[2026.12.30-14.53.11:121][386]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::FirstParry frames=243 avg_fps=140.39 low_1pct_fps=42.20 max_ms=55.10
+[2026.12.30-14.53.11:121][386]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Combat frames=11378 avg_fps=143.90 low_1pct_fps=115.95 max_ms=17.71
+[2026.12.30-14.53.11:122][386]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Ending frames=15406 avg_fps=143.64 low_1pct_fps=105.44 max_ms=104.47
+[2026.12.30-14.53.11:122][386]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::EndScreen frames=2 avg_fps=125.81 low_1pct_fps=118.47 max_ms=8.44
+[2026.12.30-14.53.11:122][386]LogTemp: Display: PACKAGE_ROUTE PASS time=258.23 player=90 boss=0
+[2026.12.30-14.53.11:122][386]LogWindows: FPlatformMisc::RequestExitWithStatus(0, 0, <NoCallSiteInfo>)
+[2026.12.30-14.53.11:122][386]LogCore: Engine exit requested (reason: Win RequestExit)
+[2026.12.30-14.53.12:094][387]LogExit: Exiting.
