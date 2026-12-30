@@ -1,0 +1,19 @@
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.12.30-20.29.21:098][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="2560"
+[2026.12.30-20.29.21:098][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1080"
+[2026.12.30-20.29.22:781][  0]LogShaderLibrary: Warning: Spent 89.73 ms in a blocking wait for shader preload, NumRefs: 10, FramePreloadStarted: 1, CurrentFrame: 1
+[2026.12.30-20.29.22:781][  0]LogShaderLibrary: Warning: Spent 89.73 ms in a blocking wait for shader preload, NumRefs: 10, FramePreloadStarted: 1, CurrentFrame: 1
+[2026.12.30-20.29.24:112][  1]LogTemp: Display: PACKAGE_ROUTE 0.00 start button
+[2026.12.30-20.29.24:559][ 27]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/Final_20261231/force_res_check/Tutorial.png
+[2026.12.30-20.29.24:890][ 28]LogTemp: Display: PACKAGE_ROUTE 0.62 wait
+[2026.12.30-20.29.24:892][ 29]LogTemp: Display: PACKAGE_ROUTE 0.93 hold crouch and move
+[2026.12.30-20.29.24:908][ 30]LogTemp: Display: PACKAGE_ROUTE 0.95 held state
+[2026.12.30-20.29.24:924][ 31]LogTemp: Display: PACKAGE_ROUTE 0.97 viewport loses focus
+[2026.12.30-20.29.24:958][ 33]LogTemp: Display: PACKAGE_ROUTE 1.00 released after loss
+[2026.12.30-20.29.24:975][ 34]LogTemp: Display: PACKAGE_ROUTE 1.02 viewport receives focus
+[2026.12.30-20.29.24:991][ 35]LogTemp: Display: PACKAGE_ROUTE 1.03 crouch again
+[2026.12.30-20.29.25:008][ 36]LogTemp: Display: PACKAGE_ROUTE 1.05 release and resume
+[2026.12.30-20.29.25:025][ 37]LogTemp: Display: PACKAGE_ROUTE 1.07 move again
+[2026.12.30-20.29.25:042][ 38]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Tutorial frames=37 avg_fps=39.78 low_1pct_fps=3.03 max_ms=330.02
+[2026.12.30-20.29.25:042][ 38]LogTemp: Display: PACKAGE_FOCUS PASS

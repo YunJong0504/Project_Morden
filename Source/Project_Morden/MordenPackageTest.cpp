@@ -8,21 +8,28 @@
 #include "Components/WidgetSwitcher.h"
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerStart.h"
+#include "GameFramework/PlayerInput.h"
 #include "HAL/IConsoleManager.h"
+#include "HAL/FileManager.h"
 #include "InputAction.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "Misc/Paths.h"
 #include "MordenBossCharacter.h"
 #include "MordenTutorialVine.h"
 #include "Project_MordenCharacter.h"
 #include "Project_MordenGameMode.h"
 #include "UObject/UnrealType.h"
 #include "UObject/UObjectIterator.h"
+#include "UnrealClient.h"
 
 namespace
 {
@@ -79,6 +86,44 @@ struct FPackageRoute
     TArray<uint8> EndingStages;
     TMap<Phase,TArray<double>> FrameTimesByPhase;
     double LastFrameAt = 0.0;
+    FString CaptureDir;
+    FString PendingCapture;
+    TSet<FString> CapturedScreens;
+    double CapturePhaseStarted = 0.0;
+    bool bFocusTest = false;
+
+    bool CaptureScreens()
+    {
+        if (CaptureDir.IsEmpty()) { return true; }
+        const Phase Current = Mode->GetCurrentPhase();
+        FString Label = UEnum::GetValueAsString(Current).Replace(TEXT("EMordenGamePhase::"), TEXT(""));
+        double Delay = 0.4;
+        if (Current == Phase::Ending)
+        {
+            Label = UEnum::GetValueAsString(static_cast<EMordenEndingStage>(ReadEnum(Mode, TEXT("EndingStage"))))
+                .Replace(TEXT("EMordenEndingStage::"), TEXT(""));
+            Delay = Label == TEXT("Cinematic") ? 3.0 : 1.0;
+        }
+        else if (Current == Phase::BossIntro || Current == Phase::Combat) { Delay = 2.0; }
+        else if (Current == Phase::FirstParry) { Delay = 0.15; }
+        if (PendingCapture != Label)
+        {
+            PendingCapture = Label;
+            CapturePhaseStarted = FPlatformTime::Seconds();
+        }
+        if (FPlatformTime::Seconds() - CapturePhaseStarted > Delay + 5.0 && FScreenshotRequest::IsScreenshotRequested())
+        {
+            Require(false, TEXT("screenshot capture timeout"));
+            return false;
+        }
+        if (CapturedScreens.Contains(Label)) { return !FScreenshotRequest::IsScreenshotRequested(); }
+        if (FPlatformTime::Seconds() - CapturePhaseStarted < Delay || FScreenshotRequest::IsScreenshotRequested()) { return false; }
+        const FString Path = FPaths::Combine(CaptureDir, Label + TEXT(".png"));
+        FScreenshotRequest::RequestScreenshot(Path, true, false);
+        CapturedScreens.Add(Label);
+        UE_LOG(LogTemp, Display, TEXT("PACKAGE_CAPTURE %s"), *Path);
+        return false;
+    }
 
     void RecordPerformance()
     {
@@ -167,6 +212,64 @@ struct FPackageRoute
     {
         Add(Key,[this,Key] { Press(Key); return true; });
     }
+    void PhysicalKey(const FKey& Key, EInputEvent Event)
+    {
+        Controller->InputKey(FInputKeyParams(Key, Event, Event == IE_Released ? 0.0 : 1.0));
+    }
+
+    void BuildFocusTest()
+    {
+        Add(TEXT("start button"), [this]
+        {
+            UUserWidget* Screen = ReadObject<UUserWidget>(Mode, TEXT("StartScreenWidget"));
+            UButton* Button = Screen ? ReadObject<UButton>(Screen, TEXT("StartButton")) : nullptr;
+            Require(Screen && Button && Screen->IsInViewport(), TEXT("start UI"));
+            if (Button) { Button->OnClicked.Broadcast(); }
+            return true;
+        });
+        Wait(.5);
+        Add(TEXT("hold crouch and move"), [this]
+        {
+            PhysicalKey(EKeys::C, IE_Pressed);
+            PhysicalKey(EKeys::W, IE_Pressed);
+            return true;
+        });
+        Add(TEXT("held state"), [this]
+        {
+            return Player->bIsCrouched && Player->GetVelocity().Size2D() > 20.f;
+        });
+        Add(TEXT("viewport loses focus"), [this]
+        {
+            UGameViewportClient* Viewport = GEngine->GameViewport;
+            Require(Viewport && Viewport->Viewport, TEXT("game viewport"));
+            if (Viewport && Viewport->Viewport) { Viewport->LostFocus(Viewport->Viewport); }
+            return true;
+        });
+        Add(TEXT("released after loss"), [this]
+        {
+            return !Player->bIsCrouched && Player->GetVelocity().Size2D() < 5.f;
+        }, 3);
+        Add(TEXT("viewport receives focus"), [this]
+        {
+            UGameViewportClient* Viewport = GEngine->GameViewport;
+            Viewport->ReceivedFocus(Viewport->Viewport);
+            PhysicalKey(EKeys::C, IE_Pressed);
+            return true;
+        });
+        Add(TEXT("crouch again"), [this] { return Player->bIsCrouched != 0; }, 3);
+        Add(TEXT("release and resume"), [this]
+        {
+            PhysicalKey(EKeys::C, IE_Released);
+            PhysicalKey(EKeys::W, IE_Pressed);
+            return true;
+        });
+        Add(TEXT("move again"), [this]
+        {
+            if (Player->bIsCrouched || Player->GetVelocity().Size2D() < 20.f) { return false; }
+            PhysicalKey(EKeys::W, IE_Released);
+            return true;
+        }, 3);
+    }
     void AwaitState(Action Expected)
     {
         Add(TEXT("action state"),[this,Expected] { return Player->GetCurrentActionState()==Expected; },4);
@@ -198,6 +301,7 @@ struct FPackageRoute
     }
     void Build()
     {
+        if (!CaptureDir.IsEmpty()) { Wait(.7); }
         Add(TEXT("start button"), [this]
         {
             UUserWidget* Screen=ReadObject<UUserWidget>(Mode,TEXT("StartScreenWidget"));
@@ -318,14 +422,28 @@ struct FPackageRoute
                 const FString Name=FString(TEXT("IA_"))+Key;
                 Actions.Add(Key,LoadObject<UInputAction>(nullptr,*(TEXT("/Game/ProjectMorden/Input/Actions/")+Name+TEXT(".")+Name)));
             }
-            Build(); Started=FPlatformTime::Seconds();
+            if (bFocusTest) { BuildFocusTest(); }
+            else { Build(); }
+            Started=FPlatformTime::Seconds();
         }
         RecordPerformance();
+        const bool bCaptureFinished = CaptureScreens();
         if(Failed){FPlatformMisc::RequestExitWithStatus(false,1);return false;}
         if(Index>=Steps.Num())
         {
+            if (!bCaptureFinished) { return true; }
+            if (!CaptureDir.IsEmpty() && !bFocusTest)
+            {
+                const TCHAR* ExpectedScreens[] = {TEXT("StartScreen"), TEXT("Tutorial"), TEXT("BossIntro"), TEXT("FirstParry"), TEXT("Combat"), TEXT("Victory"), TEXT("Cinematic"), TEXT("Credits"), TEXT("Epilogue"), TEXT("EndScreen")};
+                for (const TCHAR* Label : ExpectedScreens)
+                {
+                    Require(IFileManager::Get().FileExists(*FPaths::Combine(CaptureDir, FString(Label) + TEXT(".png"))), TEXT("missing screenshot"));
+                }
+                if (Failed) { return true; }
+            }
             ReportPerformance();
-            UE_LOG(LogTemp,Display,TEXT("PACKAGE_ROUTE PASS time=%.2f player=%.0f boss=%.0f"),Clock(),HP(),BossHP());
+            if (bFocusTest) { UE_LOG(LogTemp, Display, TEXT("PACKAGE_FOCUS PASS")); }
+            else { UE_LOG(LogTemp,Display,TEXT("PACKAGE_ROUTE PASS time=%.2f player=%.0f boss=%.0f"),Clock(),HP(),BossHP()); }
             FPlatformMisc::RequestExitWithStatus(false,0);
             return false;
         }
@@ -347,6 +465,11 @@ struct FPackageRoute
 static FAutoConsoleCommand StartPackageRoute(TEXT("Morden.PackageTest"),TEXT("Run packaged input regression"),FConsoleCommandDelegate::CreateLambda([]
 {
     const TSharedRef<FPackageRoute> Route=MakeShared<FPackageRoute>();
+    if (FParse::Value(FCommandLine::Get(), TEXT("MordenCaptureDir="), Route->CaptureDir))
+    {
+        IFileManager::Get().MakeDirectory(*Route->CaptureDir, true);
+    }
+    Route->bFocusTest = FParse::Param(FCommandLine::Get(), TEXT("MordenFocusTest"));
     FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Route](float Delta){return Route->Tick(Delta);}));
 }));
 }

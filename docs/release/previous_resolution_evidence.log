@@ -1,0 +1,14 @@
+=== development_144_pso_fix ===
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.12.30-14.48.48:552][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1066"
+[2026.12.30-14.48.48:552][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="600"
+[2026.12.30-14.48.49:570][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="888"
+[2026.12.30-14.48.49:570][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="500"
+=== development_60_audio ===
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.12.30-14.53.21:867][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1066"
+[2026.12.30-14.53.21:867][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="600"
+[2026.12.30-14.53.22:673][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="888"
+[2026.12.30-14.53.22:673][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="500"
