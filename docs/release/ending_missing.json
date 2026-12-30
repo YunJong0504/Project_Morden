@@ -1,0 +1,10 @@
+[
+  {
+    "case": "missing_ending_and_epilogue",
+    "status": "PASS"
+  },
+  {
+    "case": "missing_ending_interrupt_credits",
+    "status": "PASS"
+  }
+]

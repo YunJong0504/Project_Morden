@@ -1,0 +1,264 @@
+[
+  {
+    "case": "entry_failure_retry_success",
+    "status": "PASS",
+    "intro_elapsed": 9.796999999998661,
+    "entry": {
+      "phase": "<MordenGamePhase.BOSS_INTRO: 7>",
+      "player_location": [
+        904.7399999999998,
+        20.48,
+        99.0
+      ],
+      "boss_location": [
+        1107.3,
+        54.27,
+        137.0
+      ],
+      "rate": 1.0,
+      "fps": 60.0,
+      "player_hidden": true,
+      "boss_hidden": true,
+      "player_collision": false,
+      "boss_collision": false,
+      "player_hp": 90.0,
+      "boss_hp": 300.0,
+      "montage_pos": 0.0,
+      "view": "Cine Camera Actor_0",
+      "camera": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ignore_move": true,
+      "ignore_look": true,
+      "sequence_active": true
+    },
+    "handoff": {
+      "phase": "<MordenGamePhase.FIRST_PARRY: 2>",
+      "player_location": [
+        904.7399999999998,
+        20.48,
+        99.0
+      ],
+      "boss_location": [
+        1107.3,
+        54.27,
+        137.0
+      ],
+      "rate": 0.4000000059604645,
+      "fps": 120.0,
+      "player_hidden": false,
+      "boss_hidden": false,
+      "player_collision": true,
+      "boss_collision": true,
+      "player_hp": 90.0,
+      "boss_hp": 300.0,
+      "montage_pos": 0.30000001192092896,
+      "view": "BP_Player_C_0",
+      "camera": [
+        709.8324667998286,
+        161.64221009923565,
+        120.30672957782885
+      ],
+      "ignore_move": false,
+      "ignore_look": false,
+      "sequence_active": false
+    },
+    "blend": {
+      "phase": "<MordenGamePhase.FIRST_PARRY: 2>",
+      "player_location": [
+        904.7399999999998,
+        20.48,
+        92.15000602327827
+      ],
+      "boss_location": [
+        1107.3,
+        54.27,
+        137.0
+      ],
+      "rate": 0.4000000059604645,
+      "fps": 120.0,
+      "player_hidden": false,
+      "boss_hidden": false,
+      "player_collision": true,
+      "boss_collision": true,
+      "player_hp": 90.0,
+      "boss_hp": 300.0,
+      "montage_pos": 0.8002276420593262,
+      "view": "BP_Player_C_0",
+      "camera": [
+        586.7061175240376,
+        223.9505308994324,
+        216.67447454635982
+      ],
+      "ignore_move": false,
+      "ignore_look": false,
+      "sequence_active": false
+    },
+    "retry": {
+      "phase": "<MordenGamePhase.FIRST_PARRY: 2>",
+      "player_location": [
+        904.74,
+        20.48,
+        92.1500039100647
+      ],
+      "boss_location": [
+        1107.3,
+        54.27,
+        137.0
+      ],
+      "rate": 0.4000000059604645,
+      "fps": 120.0,
+      "player_hidden": false,
+      "boss_hidden": false,
+      "player_collision": true,
+      "boss_collision": true,
+      "player_hp": 90.0,
+      "boss_hp": 300.0,
+      "montage_pos": 0.30000001192092896,
+      "view": "BP_Player_C_0",
+      "camera": [
+        586.7061175240378,
+        223.9505308994324,
+        223.0154235030584
+      ],
+      "ignore_move": false,
+      "ignore_look": false,
+      "sequence_active": false
+    },
+    "after_thrust": {
+      "phase": "<MordenGamePhase.COMBAT: 3>",
+      "player_location": [
+        904.74,
+        20.48,
+        92.1500039100647
+      ],
+      "boss_location": [
+        1107.3,
+        54.27,
+        137.0
+      ],
+      "rate": 1.0,
+      "fps": 120.0,
+      "player_hidden": false,
+      "boss_hidden": false,
+      "player_collision": true,
+      "boss_collision": true,
+      "player_hp": 90.0,
+      "boss_hp": 270.0,
+      "montage_pos": 0.0,
+      "view": "BP_Player_C_0",
+      "camera": [
+        586.706117524038,
+        223.95053089943244,
+        216.63631142349823
+      ],
+      "ignore_move": false,
+      "ignore_look": false,
+      "sequence_active": false
+    }
+  },
+  {
+    "case": "missing_sequence_fallback",
+    "status": "PASS",
+    "handoff": {
+      "phase": "<MordenGamePhase.FIRST_PARRY: 2>",
+      "player_location": [
+        904.7399999999998,
+        20.48,
+        99.0
+      ],
+      "boss_location": [
+        1107.3,
+        54.27,
+        137.0
+      ],
+      "rate": 0.4000000059604645,
+      "fps": 120.0,
+      "player_hidden": false,
+      "boss_hidden": false,
+      "player_collision": true,
+      "boss_collision": true,
+      "player_hp": 90.0,
+      "boss_hp": 300.0,
+      "montage_pos": 0.30000001192092896,
+      "view": "BP_Player_C_0",
+      "camera": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ignore_move": false,
+      "ignore_look": false,
+      "sequence_active": false
+    },
+    "after_thrust": {
+      "phase": "<MordenGamePhase.COMBAT: 3>",
+      "player_location": [
+        904.7399999999998,
+        20.48,
+        92.15000614357459
+      ],
+      "boss_location": [
+        1107.3,
+        54.27,
+        137.0
+      ],
+      "rate": 1.0,
+      "fps": 120.0,
+      "player_hidden": false,
+      "boss_hidden": false,
+      "player_collision": true,
+      "boss_collision": true,
+      "player_hp": 90.0,
+      "boss_hp": 270.0,
+      "montage_pos": 0.0,
+      "view": "BP_Player_C_0",
+      "camera": [
+        586.7061175240377,
+        223.95053089943244,
+        216.63631365700812
+      ],
+      "ignore_move": false,
+      "ignore_look": false,
+      "sequence_active": false
+    }
+  },
+  {
+    "case": "interrupted_intro",
+    "status": "PASS",
+    "after": {
+      "phase": "<MordenGamePhase.COMBAT: 3>",
+      "player_location": [
+        904.7399999999998,
+        20.48,
+        92.15000456807499
+      ],
+      "boss_location": [
+        1107.3,
+        54.27,
+        137.0
+      ],
+      "rate": 1.0,
+      "fps": 120.0,
+      "player_hidden": false,
+      "boss_hidden": false,
+      "player_collision": true,
+      "boss_collision": true,
+      "player_hp": 90.0,
+      "boss_hp": 300.0,
+      "montage_pos": 0.19260483980178833,
+      "view": "BP_Player_C_0",
+      "camera": [
+        586.7003699786151,
+        223.94734667918038,
+        217.99808619879877
+      ],
+      "ignore_move": false,
+      "ignore_look": false,
+      "sequence_active": false
+    },
+    "after_watchdog": "<MordenGamePhase.COMBAT: 3>"
+  }
+]

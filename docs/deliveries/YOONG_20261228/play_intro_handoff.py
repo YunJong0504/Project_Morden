@@ -33,7 +33,9 @@ def start_fixture(fallback=False):
     yield from until(lambda:m.get_current_phase()==P.TUTORIAL)
     m.set_editor_property('CurrentLesson',u.MordenLesson.GATE)
     if fallback:
+        assert u.load_asset('/Game/ProjectMorden/Cinematics/Entry_20261227/LS_Entry_v23')
         m.set_editor_property('BossIntroSequence',None)
+        assert not m.get_editor_property('BossIntroSequence')
     p.set_actor_location_and_rotation(V(-3080,0,100),u.Rotator(),False,True)
     p.character_movement.stop_movement_immediately()
     yield from until(lambda:m.get_current_phase()!=P.TUTORIAL,3)

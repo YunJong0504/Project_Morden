@@ -1,0 +1,10 @@
+[
+  {
+    "case": "interrupt_cinematic",
+    "status": "PASS"
+  },
+  {
+    "case": "skip_confirm_timeout_then_real_epilogue",
+    "status": "PASS"
+  }
+]

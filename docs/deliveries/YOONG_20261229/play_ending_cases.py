@@ -71,6 +71,11 @@ def case_interrupt():
     yield from finish()
 def case_missing_both():
     w,m,p,b,pc=yield from start()
+    assert u.load_asset('/Game/ProjectMorden/Cinematics/Ending_20261227/LS_Ending_v22')
+    m.set_editor_property('EndingSequence',None)
+    assert u.load_asset('/Game/ProjectMorden/Cinematics/Epilogue_20261226/LS_Epilogue_v01')
+    m.set_editor_property('EpilogueSequence',None)
+    assert not m.get_editor_property('EndingSequence') and not m.get_editor_property('EpilogueSequence')
     kill(w,m,p,b,pc)
     yield from until(lambda:stage(m)==E.CREDITS)
     panel=m.get_editor_property('EndingCreditsWidget')
@@ -88,6 +93,9 @@ def case_missing_both():
     yield from finish()
 def case_missing_ending():
     w,m,p,b,pc=yield from start()
+    assert u.load_asset('/Game/ProjectMorden/Cinematics/Ending_20261227/LS_Ending_v22')
+    m.set_editor_property('EndingSequence',None)
+    assert not m.get_editor_property('EndingSequence')
     kill(w,m,p,b,pc)
     yield from until(lambda:stage(m)==E.CREDITS)
     assert m.get_editor_property('EndingCreditsWidget').is_in_viewport()
