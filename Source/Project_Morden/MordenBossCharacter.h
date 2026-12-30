@@ -1,4 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -10,6 +10,8 @@
 class UAnimMontage;
 class AProject_MordenCharacter;
 class USceneComponent;
+class UNiagaraComponent;
+class UMaterialInstanceDynamic;
 
 //[보스 돌진 단계] 예고부터 회수까지의 진행 상태를 구분한다.
 UENUM(BlueprintType)
@@ -67,6 +69,25 @@ public:
 	virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
 protected:
+	//[전투 연출] 예고와 돌진 효과는 상태가 끝나면 바로 정리한다.
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Combat|Effects")
+	TObjectPtr<UNiagaraComponent> DashTelegraphEffect;
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Combat|Effects")
+	TObjectPtr<UNiagaraComponent> DashTrailEffect;
+	bool bTelegraphEffectStarted = false;
+	void StartDashTelegraphEffect();
+	void StopDashEffects();
+
+	//[보스 사망 연출] 사망 동작 2.9초부터 원본 재질의 사라짐 버전으로 전환한다.
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Combat|Effects")
+	float DeathDissolveProgress = 0.f;
+	float DeathDissolveElapsed = -1.f;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UMaterialInstanceDynamic>> DeathDissolveMaterials;
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Combat|Effects")
+	TObjectPtr<UNiagaraComponent> DeathAshEffect;
+	void BeginDeathDissolve();
+	void UpdateDeathDissolve(float DeltaTime);
 	//[보스 히트스톱 상태] 패링 성공 후 잠시 멈춰 있는지 기록한다.
 	bool bIsParryHitStopActive = false;
 
@@ -264,6 +285,7 @@ protected:
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 public:	
 	// Called every frame

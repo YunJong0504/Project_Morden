@@ -1,0 +1,12 @@
+{
+  "old_notify_time": 2.15,
+  "removed_old_notify": true,
+  "dissolve_defaults": {
+    "Dissolve": 0.0,
+    "DissolveZBottom": 0.0,
+    "DissolveZTop": 150.0,
+    "DissolveEdgeWidth": 0.08500000089406967,
+    "DissolveEdgeDarken": 0.0
+  },
+  "pass": true
+}

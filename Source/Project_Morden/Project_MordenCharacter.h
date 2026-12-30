@@ -1,4 +1,4 @@
-﻿// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #pragma once
 
@@ -15,6 +15,7 @@ class UInputAction;
 class UAnimMontage;
 class AMordenBossCharacter;
 class USceneComponent;
+class UNiagaraComponent;
 struct FInputActionValue;
 
 //[행동 상태] 캐릭터의 현재 행동을 구분한다.
@@ -49,6 +50,15 @@ class AProject_MordenCharacter : public ACharacter
 	UCameraComponent* FollowCamera;
 	
 protected:
+	//[강화 효과] 사용 기회와 공격 상태가 끝나면 검의 지속 효과를 정리한다.
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Combat|Effects")
+	TObjectPtr<UNiagaraComponent> ThrustReadyEffect;
+	UPROPERTY(Transient, BlueprintReadOnly, Category="Combat|Effects")
+	TObjectPtr<UNiagaraComponent> ThrustStreakEffect;
+	bool bThrustReadyEffectRequested = false;
+	void UpdateThrustReadyEffect();
+	void SpawnGroundDust(bool bRoll, const FVector& GroundPoint);
+	virtual void Landed(const FHitResult& Hit) override;
 
 	/** Jump Input Action */
 	UPROPERTY(EditAnywhere, Category="Input")

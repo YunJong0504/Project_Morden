@@ -1,6 +1,7 @@
-﻿// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Project_MordenCharacter.h"
+#include "MordenCombatEffects.h"
 #include "MordenMotion.h"
 #include "Engine/LocalPlayer.h"
 #include "Camera/CameraComponent.h"
@@ -303,6 +304,8 @@ void AProject_MordenCharacter::BeginPlay()
 
 void AProject_MordenCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	MordenCombatEffects::Stop(ThrustReadyEffect);
+	MordenCombatEffects::Stop(ThrustStreakEffect);
 	//[예약 취소] 플레이 종료 중에는 저장한 행동을 실행하지 않는다.
 	PendingActionAfterHitStop = EMordenActionState::Idle;
 	GetWorldTimerManager().ClearTimer(ParryHitStopTimerHandle);
@@ -466,6 +469,44 @@ void AProject_MordenCharacter::FinishStandBeforeAction()
 	}
 }
 
+void AProject_MordenCharacter::UpdateThrustReadyEffect()
+{
+	const bool bReady = bHasEmpoweredThrustOpportunity && EmpoweredThrustTarget.IsValid()
+		&& CurrentHealth > 0.f && !IsHidden() && Cast<UMordenMotion>(GetMesh()->GetAnimInstance());
+	if (!bReady)
+	{
+		MordenCombatEffects::Stop(ThrustReadyEffect);
+		bThrustReadyEffectRequested = false;
+		return;
+	}
+	if (!bThrustReadyEffectRequested)
+	{
+		bThrustReadyEffectRequested = true;
+		if (IsValid(SwordTraceStartComponent))
+		{
+			ThrustReadyEffect = MordenCombatEffects::Attached(TEXT("Combat/Player/NS_Player_ThrustReady_v04"),
+				SwordTraceStartComponent->GetAttachParent());
+		}
+	}
+}
+
+void AProject_MordenCharacter::SpawnGroundDust(bool bRoll, const FVector& GroundPoint)
+{
+	if (!Cast<UMordenMotion>(GetMesh()->GetAnimInstance()) || IsHidden()) { return; }
+	if (auto* Dust = MordenCombatEffects::At(this, bRoll ? TEXT("Combat/Player/NS_Player_RollDust_v06")
+		: TEXT("Combat/Player/NS_Player_LandDust_v04"), GroundPoint, false))
+	{
+		Dust->SetVariableLinearColor(TEXT("User.DustColor"), FLinearColor(0.040f, 0.038f, 0.043f, 0.85f));
+		Dust->Activate(true);
+	}
+}
+
+void AProject_MordenCharacter::Landed(const FHitResult& Hit)
+{
+	Super::Landed(Hit);
+	if (CurrentHealth > 0.f) { SpawnGroundDust(false, Hit.ImpactPoint); }
+}
+
 void AProject_MordenCharacter::StartRoll()
 {
 	//[히트스톱 구르기 예약] 정지 중에는 입력만 저장하고 실행은 미룬다.
@@ -503,6 +544,7 @@ void AProject_MordenCharacter::StartRoll()
 
 	//[구르기 시작] 행동 상태를 구르기로 변경한다.
 	SetActionState(EMordenActionState::Rolling);
+	SpawnGroundDust(true, GetActorLocation() - FVector::UpVector * GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
 	if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
 	{
 		Motion->FastCloth(true);
@@ -720,6 +762,13 @@ void AProject_MordenCharacter::StartAttack()
 	if (bIsCurrentAttackEmpowered)
 	{
 		StartAttackMovement();
+		MordenCombatEffects::Stop(ThrustReadyEffect);
+		bThrustReadyEffectRequested = false;
+		if (NewMotion && IsValid(SwordTraceStartComponent))
+		{
+			ThrustStreakEffect = MordenCombatEffects::Attached(TEXT("Combat/Player/NS_Player_ThrustStreak_v03"),
+				SwordTraceStartComponent->GetAttachParent());
+		}
 	}
 }
 
@@ -766,6 +815,7 @@ void AProject_MordenCharacter::StartParry()
 void AProject_MordenCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	UpdateThrustReadyEffect();
 
 	//[구르기 갱신] 이동 구간과 회복 구간을 나누어 처리한다.
 	UpdateRollMovement(DeltaTime);
@@ -963,6 +1013,7 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	if (CurrentActionState == EMordenActionState::Attacking && NewState != EMordenActionState::Attacking)
 	{
 		StopAttackMovement();
+		MordenCombatEffects::Stop(ThrustStreakEffect);
 	}
 
 	//[피격 후퇴 종료] 피격 상태가 끝나거나 사망하면 남은 후퇴를 제거한다.
@@ -994,6 +1045,7 @@ void AProject_MordenCharacter::SetActionState(EMordenActionState NewState)
 	//[행동 상태 변경]
 	if (NewState != EMordenActionState::Idle) { bQueuedRiposte = false; }
 	CurrentActionState = NewState;
+	if (NewState == EMordenActionState::Dead) { MordenCombatEffects::Stop(ThrustReadyEffect); }
 
 	//[기립 예약 취소] 피격·사망 등 다른 상태로 바뀌면 예약 행동을 지운다.
 	if (NewState != EMordenActionState::Idle)
@@ -1263,6 +1315,25 @@ void AProject_MordenCharacter::UpdateSwordTrace()
 	//[공격 피해 전달] 실제로 적용된 피해량을 확인한다.
 	const float AppliedDamage = UGameplayStatics::ApplyDamage(
 		HitActor, DamageToApply, GetController(), this, UDamageType::StaticClass());
+	if (AppliedDamage > 0.f && Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+	{
+		if (auto* HitBoss = Cast<AMordenBossCharacter>(HitActor))
+		{
+			if (auto* Ash = MordenCombatEffects::At(this, TEXT("Combat/Boss/NS_Boss_HitAsh_v07"), Hit.ImpactPoint, false))
+			{
+				const FVector Normal = (Hit.ImpactPoint - HitBoss->GetMesh()->GetSocketLocation(TEXT("spine_03"))).GetSafeNormal();
+				Ash->SetVariableVec3(TEXT("User.HitNormal"), Normal);
+				Ash->SetVariableInt(TEXT("User.SparkCountA"), 5);
+				Ash->SetVariableInt(TEXT("User.SparkCountB"), 3);
+				Ash->SetVariableInt(TEXT("User.ShardCountA"), 21);
+				Ash->SetVariableInt(TEXT("User.ShardCountB"), 15);
+				Ash->SetVariableInt(TEXT("User.DustCount"), 1);
+				Ash->SetVariableVec2(TEXT("User.SparkSizeA"), FVector2D(0.9,11));
+				Ash->SetVariableVec2(TEXT("User.SparkSizeB"), FVector2D(0.8,10));
+				Ash->Activate(true);
+			}
+		}
+	}
 
 	//[강화 피격 반응] 강화 피해가 실제 적용된 보스에게만 반응을 요청한다.
 	if (AppliedDamage > 0.f && EmpoweredHitBoss.IsValid())
@@ -1426,6 +1497,8 @@ void AProject_MordenCharacter::ClearEmpoweredThrustOpportunity(AMordenBossCharac
 	//[강화 기회 만료] 사용하지 않은 기회와 대상 참조를 함께 정리한다.
 	bHasEmpoweredThrustOpportunity = false;
 	EmpoweredThrustTarget.Reset();
+	MordenCombatEffects::Stop(ThrustReadyEffect);
+	bThrustReadyEffectRequested = false;
 }
 
 void AProject_MordenCharacter::StartParryHitStop(AMordenBossCharacter* Boss)

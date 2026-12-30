@@ -1,0 +1,29 @@
+[
+  {
+    "case": "dash_cue_trail",
+    "status": "PASS",
+    "cue_time": 2.1584102995693684
+  },
+  {
+    "case": "parry_riposte_effects",
+    "status": "PASS",
+    "hp": 90,
+    "boss_hp": 270
+  },
+  {
+    "case": "death_dissolve",
+    "status": "PASS",
+    "start": 2.9041905030608177,
+    "done": 5.106193706393242,
+    "body_dynamic_slots": 13,
+    "cloth": 2
+  },
+  {
+    "case": "roll_land_dust",
+    "status": "PASS"
+  },
+  {
+    "case": "ready_effect_expires",
+    "status": "PASS"
+  }
+]

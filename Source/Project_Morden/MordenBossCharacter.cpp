@@ -5,6 +5,9 @@
 #include "MordenMotion.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
+#include "MordenCombatEffects.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Components/SkinnedMeshComponent.h"
 #include "Sound/SoundBase.h"
 #include "Components/CapsuleComponent.h"
 #include "Animation/AnimInstance.h"
@@ -71,9 +74,111 @@ void AMordenBossCharacter::BeginPlay()
     TargetPlayer = Cast<AProject_MordenCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
 }
 
+void AMordenBossCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	StopDashEffects();
+	MordenCombatEffects::Stop(DeathAshEffect);
+	Super::EndPlay(EndPlayReason);
+}
+
+void AMordenBossCharacter::StartDashTelegraphEffect()
+{
+	bTelegraphEffectStarted = true;
+	if (!Cast<UMordenMotion>(GetMesh()->GetAnimInstance()) || !IsValid(SwordTraceStartComponent)) { return; }
+	//[검 기준 예고] 매번 현재 검 컴포넌트를 찾아 사용자 조정 각도를 그대로 따라간다.
+	auto* Sword = SwordTraceStartComponent->GetAttachParent();
+	DashTelegraphEffect = MordenCombatEffects::Attached(TEXT("Combat/Boss/NS_Boss_DashTelegraph_v10"), Sword, FVector(0, 0, -10), false);
+	if (DashTelegraphEffect)
+	{
+		DashTelegraphEffect->SetVariableFloat(TEXT("User.TelegraphTime"), 0.6f);
+		DashTelegraphEffect->SetVariableFloat(TEXT("User.Intensity"), 1.f);
+		DashTelegraphEffect->SetVariableFloat(TEXT("User.DarkAlpha"), 0.75f);
+		DashTelegraphEffect->SetVariableVec2(TEXT("User.DarkSize"), FVector2D(150,150));
+		DashTelegraphEffect->SetVariableVec2(TEXT("User.BladeSize"), FVector2D(26,138));
+		DashTelegraphEffect->SetVariableVec2(TEXT("User.HaloSize"), FVector2D(7,42));
+		DashTelegraphEffect->SetVariableVec2(TEXT("User.RaySize"), FVector2D(6,90));
+		DashTelegraphEffect->Activate(true);
+	}
+}
+
+void AMordenBossCharacter::StopDashEffects()
+{
+	MordenCombatEffects::Stop(DashTelegraphEffect);
+	MordenCombatEffects::Stop(DashTrailEffect);
+	bTelegraphEffectStarted = false;
+}
+
+void AMordenBossCharacter::BeginDeathDissolve()
+{
+	//[재질 대응] 기존 슬롯의 재질 이름으로 같은 외형의 전달 사라짐 재질을 선택한다.
+	static const TMap<FName, FString> MaterialNames = {
+		{TEXT("MIS_MI_d3_ArmL"), TEXT("d3_ArmL")},
+		{TEXT("MIS_MI_d3_ArmR"), TEXT("d3_ArmR")},
+		{TEXT("MIS_MI_d3_Chest"), TEXT("d3_Chest")},
+		{TEXT("MIS_MI_d3_Head"), TEXT("d3_Head")},
+		{TEXT("MIS_MI_d3_Legs"), TEXT("d3_Legs")},
+		{TEXT("MIS_MI_d3_Skirt"), TEXT("d3_Skirt")},
+		{TEXT("MIS_MI_d3v4_Pauldron_S179"), TEXT("d3v4_Pauldron_S179")},
+		{TEXT("MI2S_Mesh_v42q_ai3d_part_0_material_033"), TEXT("MI2S_Mesh_v42q_AI3D_part_0_material_033")},
+		{TEXT("MI2S_Mesh_v42q_ai3d_part_6_material_032"), TEXT("MI2S_Mesh_v42q_AI3D_part_6_material_032")},
+		{TEXT("MI_d3_Skin"), TEXT("MI_d3_Skin")},
+		{TEXT("M_S197_Tabard"), TEXT("S197_Tabard")},
+		{TEXT("M_S207_Chain"), TEXT("S207_Chain")},
+		{TEXT("M_S207_Cloak"), TEXT("S207_Cloak")}
+	};
+	for (auto* Component : TInlineComponentArray<USkinnedMeshComponent*>(this))
+	{
+		for (int32 Slot = 0; Slot < Component->GetNumMaterials(); ++Slot)
+		{
+			auto* Original = Component->GetMaterial(Slot);
+			// 숨겨진 원본 망토 슬롯은 그대로 두고 실제 몸과 천의 재질만 전환한다.
+			const FString* Name = Original ? MaterialNames.Find(Original->GetFName()) : nullptr;
+			if (!Name) { continue; }
+			const FString AssetName = TEXT("M_Morden_AI3D_") + *Name + TEXT("_Dissolve_v04");
+			const FString Path = TEXT("/Game/ProjectMorden/VFX/Combat/Boss/Dissolve/") + AssetName + TEXT(".") + AssetName;
+			auto* Base = LoadObject<UMaterialInterface>(nullptr, *Path);
+			if (!Base) { continue; }
+			if (auto* Material = Component->CreateDynamicMaterialInstance(Slot, Base))
+			{
+				Material->SetScalarParameterValue(TEXT("Dissolve"), 0.f);
+				Material->SetScalarParameterValue(TEXT("DissolveEdgeWidth"), 0.0425f);
+				Material->SetScalarParameterValue(TEXT("DissolveEdgeDarken"), 0.85f);
+				const FLinearColor AshColor(0.022f, 0.022f, 0.025f);
+				Material->SetVectorParameterValue(TEXT("DissolveAshColor"), AshColor);
+				Material->SetVectorParameterValue(TEXT("DissolveEmberColor"), AshColor);
+				Material->SetVectorParameterValue(TEXT("DissolveRimColor"), FLinearColor::Black);
+				DeathDissolveMaterials.Add(Material);
+			}
+		}
+	}
+	DeathAshEffect = MordenCombatEffects::At(this, TEXT("Combat/Boss/NS_Cine_BossAshDissolve_v14"),
+		GetMesh()->GetSocketLocation(TEXT("spine_03")));
+}
+
+void AMordenBossCharacter::UpdateDeathDissolve(float DeltaTime)
+{
+	if (DeathDissolveElapsed < 0.f || DeathDissolveProgress >= 1.f) { return; }
+	const float Previous = DeathDissolveElapsed;
+	DeathDissolveElapsed += DeltaTime;
+	if (DeathDissolveElapsed < 2.9f) { return; }
+	if (Previous < 2.9f) { BeginDeathDissolve(); }
+	DeathDissolveProgress = FMath::Clamp((DeathDissolveElapsed - 2.9f) / 2.2f, 0.f, 1.f);
+	for (UMaterialInstanceDynamic* Material : DeathDissolveMaterials)
+	{
+		if (Material) { Material->SetScalarParameterValue(TEXT("Dissolve"), DeathDissolveProgress); }
+	}
+	if (DeathDissolveProgress >= 1.f)
+	{
+		//[사라짐 완료] 검은 이후 컷씬의 인계 대상이라 몸과 천만 숨긴다.
+		for (auto* Component : TInlineComponentArray<USkinnedMeshComponent*>(this)) { Component->SetVisibility(false, false); }
+		MordenCombatEffects::Stop(DeathAshEffect);
+	}
+}
+
 void AMordenBossCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	UpdateDeathDissolve(DeltaTime);
 
     //[보스 진행 단계 제한] 첫 패링과 일반 전투에서만 행동을 갱신한다.
     AProject_MordenGameMode* GameMode =
@@ -87,6 +192,7 @@ void AMordenBossCharacter::Tick(float DeltaTime)
         ConsumeMovementInputVector();
         bIsAttackWindowActive = false;
         RetreatRemaining = 0.f;
+        StopDashEffects();
         return;
     }
 
@@ -181,7 +287,11 @@ float AMordenBossCharacter::TakeDamage(float DamageAmount, const FDamageEvent& D
 			StopAnimMontage(AttackMontage);
         }
 
-        if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance())) { Motion->Play(TEXT("Death")); }
+        if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+        {
+            Motion->Play(TEXT("Death"));
+            DeathDissolveElapsed = 0.f;
+        }
         //[보스 처치 알림] 사망 정리가 끝나면 게임모드에 엔딩 전환을 요청한다.
         AProject_MordenGameMode* GameMode = Cast<AProject_MordenGameMode>(UGameplayStatics::GetGameMode(this));
 
@@ -361,8 +471,11 @@ void AMordenBossCharacter::UpdateAttackTrace()
             if (auto* Motion = Cast<UMordenMotion>(Player->GetMesh()->GetAnimInstance()))
             {
                 Motion->Play(TEXT("Recoil"));
-                auto* Spark = LoadObject<UNiagaraSystem>(nullptr, TEXT("/Game/ProjectMorden/VFX/Combat/Player/NS_Player_ParrySpark_v03.NS_Player_ParrySpark_v03"));
-                if (Spark) { UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, Spark, Hit.ImpactPoint); }
+                if (auto* Spark = MordenCombatEffects::At(this, TEXT("Combat/Player/NS_Player_ParrySpark_v03"), Hit.ImpactPoint, false))
+                {
+                    Spark->SetVariableVec3(TEXT("User.SparkDirection"), (TraceEnd - TraceStart).GetSafeNormal2D() * 0.8f + FVector::UpVector * 0.6f);
+                    Spark->Activate(true);
+                }
             }
             ReactToParry(Player);
             break;
@@ -780,6 +893,7 @@ void AMordenBossCharacter::StartDash()
 
     RetreatRemaining = 0.f;
     CurrentDashState = EMordenDashState::Telegraph;
+    StopDashEffects();
         if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
         {
             Motion->ResetWindow();
@@ -854,6 +968,7 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
     //[돌진 예고 추적] 제자리에서 플레이어를 향해 제한된 속도로 회전한다.
     if (CurrentDashState == EMordenDashState::Telegraph)
     {
+        if (!bTelegraphEffectStarted && DashStateTimeRemaining <= 0.6f) { StartDashTelegraphEffect(); }
         GetCharacterMovement()->StopMovementImmediately();
         ConsumeMovementInputVector();
 
@@ -904,6 +1019,11 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
         PreviousDashTraceLocation = GetActorLocation();
 
         CurrentDashState = EMordenDashState::Dashing;
+        MordenCombatEffects::Stop(DashTelegraphEffect);
+        if (Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
+        {
+            DashTrailEffect = MordenCombatEffects::Attached(TEXT("Combat/Boss/NS_Boss_DashTrail_v05"), GetMesh());
+        }
         if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
         {
             Motion->ResetWindow();
@@ -923,6 +1043,7 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
         GetCharacterMovement()->MaxWalkSpeed = SavedWalkSpeedBeforeDash;
 
         CurrentDashState = EMordenDashState::Recovery;
+        MordenCombatEffects::Stop(DashTrailEffect, false);
         if (auto* Motion = Cast<UMordenMotion>(GetMesh()->GetAnimInstance()))
         {
             Motion->ResetWindow();
@@ -944,6 +1065,7 @@ void AMordenBossCharacter::UpdateDash(float DeltaTime)
 
 void AMordenBossCharacter::FinishDash()
 {
+    StopDashEffects();
     //[중복 정리 방지] 돌진 중이 아니면 기존 속도를 변경하지 않는다.
     if (CurrentDashState == EMordenDashState::None)
     {
@@ -990,6 +1112,7 @@ void AMordenBossCharacter::UpdateDashTrace()
     {
         if (DashDuration - DashStateTimeRemaining >= 0.4f && Motion->Montage_IsPlaying(Motion->Clip(TEXT("Run"))))
         {
+            MordenCombatEffects::Stop(DashTrailEffect, false);
             Motion->Play(TEXT("Strike"));
         }
         if (!Motion->InWindow(Motion->Clip(TEXT("Strike")), 0.37f, 0.55f)

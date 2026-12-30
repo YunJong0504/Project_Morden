@@ -1,0 +1,5 @@
+source,target,path
+/Game/YOONG/_Test/VFX_S148/M_VFX148_ShardB_v01,/Game/ProjectMorden/VFX/Combat/Boss/Materials/M_VFX148_ShardB_v01,Content/ProjectMorden/VFX/Combat/Boss/Materials/M_VFX148_ShardB_v01.uasset
+/Game/YOONG/_Test/VFX_S148/M_VFX155_TipRibbon_v01,/Game/ProjectMorden/VFX/Combat/Boss/Materials/M_VFX155_TipRibbon_v01,Content/ProjectMorden/VFX/Combat/Boss/Materials/M_VFX155_TipRibbon_v01.uasset
+/Game/YOONG/_Test/VFX_S148/NS_Boss_DashTrail_v05,/Game/ProjectMorden/VFX/Combat/Boss/NS_Boss_DashTrail_v05,Content/ProjectMorden/VFX/Combat/Boss/NS_Boss_DashTrail_v05.uasset
+/Game/YOONG/_Test/VFX_S165/NS_Cine_BossAshDissolve_v14,/Game/ProjectMorden/VFX/Combat/Boss/NS_Cine_BossAshDissolve_v14,Content/ProjectMorden/VFX/Combat/Boss/NS_Cine_BossAshDissolve_v14.uasset
