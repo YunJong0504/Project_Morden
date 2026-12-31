@@ -1,0 +1,113 @@
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-0.5]]
+LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-0.5]]
+[2026.12.31-15.46.52:634][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1920"
+[2026.12.31-15.46.52:634][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1080"
+[2026.12.31-15.46.54:547][  0]LogShaderLibrary: Warning: Spent 36.83 ms in a blocking wait for shader preload, NumRefs: 10, FramePreloadStarted: 1, CurrentFrame: 1
+[2026.12.31-15.46.54:547][  0]LogShaderLibrary: Warning: Spent 36.72 ms in a blocking wait for shader preload, NumRefs: 10, FramePreloadStarted: 1, CurrentFrame: 1
+[2026.12.31-15.46.56:248][ 26]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/StartScreen.png
+[2026.12.31-15.46.56:546][ 33]LogTemp: Display: PACKAGE_ROUTE 0.00 wait
+[2026.12.31-15.46.56:569][ 34]LogTemp: Display: PACKAGE_ROUTE 0.00 start button
+[2026.12.31-15.46.57:029][ 60]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/Tutorial.png
+[2026.12.31-15.46.57:274][ 61]LogTemp: Display: PACKAGE_ROUTE 0.48 wait
+[2026.12.31-15.46.57:276][ 63]LogTemp: Display: PACKAGE_ROUTE 0.71 lesson
+[2026.12.31-15.46.59:392][190]LogTemp: Display: PACKAGE_ROUTE 2.83 walk -10019 -5310
+[2026.12.31-15.47.01:642][324]LogTemp: Display: PACKAGE_ROUTE 5.08 walk -10180 -4470
+[2026.12.31-15.47.01:659][325]LogTemp: Display: PACKAGE_ROUTE 5.09 lesson
+[2026.12.31-15.47.03:359][427]LogTemp: Display: PACKAGE_ROUTE 6.79 walk -10360 -3860
+[2026.12.31-15.47.07:593][681]LogTemp: Display: PACKAGE_ROUTE 11.03 walk -10100 -2280
+[2026.12.31-15.47.09:859][817]LogTemp: Display: PACKAGE_ROUTE 13.29 walk -9650 -1550
+[2026.12.31-15.47.11:810][935]LogTemp: Display: PACKAGE_ROUTE 15.24 walk -9070 -1090
+[2026.12.31-15.47.13:743][ 50]LogTemp: Display: PACKAGE_ROUTE 17.18 walk -8350 -970
+[2026.12.31-15.47.15:092][131]LogTemp: Display: PACKAGE_ROUTE 18.53 walk -7840 -1010
+[2026.12.31-15.47.16:642][225]LogTemp: Display: PACKAGE_ROUTE 20.08 walk -7300 -1225
+[2026.12.31-15.47.16:660][225]LogTemp: Display: PACKAGE_ROUTE 20.09 Jump
+[2026.12.31-15.47.17:026][247]LogTemp: Display: PACKAGE_ROUTE 20.46 walk -7220 -1285
+[2026.12.31-15.47.17:042][249]LogTemp: Display: PACKAGE_ROUTE 20.48 jump
+[2026.12.31-15.47.18:693][347]LogTemp: Display: PACKAGE_ROUTE 22.13 walk -6780 -1760
+[2026.12.31-15.47.18:710][348]LogTemp: Display: PACKAGE_ROUTE 22.14 lesson
+[2026.12.31-15.47.20:176][436]LogTemp: Display: PACKAGE_ROUTE 23.61 walk -6540 -2250
+[2026.12.31-15.47.21:942][542]LogTemp: Display: PACKAGE_ROUTE 25.38 walk -6380 -2900
+[2026.12.31-15.47.24:893][719]LogTemp: Display: PACKAGE_ROUTE 28.33 walk -6265 -4010
+[2026.12.31-15.47.28:843][956]LogTemp: Display: PACKAGE_ROUTE 32.28 walk -6185 -4580
+[2026.12.31-15.47.28:860][957]LogTemp: Display: PACKAGE_ROUTE 32.29 crouch
+[2026.12.31-15.47.29:926][ 21]LogTemp: Display: PACKAGE_ROUTE 33.36 walk -6070 -4870
+[2026.12.31-15.47.29:943][ 22]LogTemp: Display: PACKAGE_ROUTE 33.38 lesson
+[2026.12.31-15.47.31:560][119]LogTemp: Display: PACKAGE_ROUTE 34.99 walk -5690 -5340
+[2026.12.31-15.47.32:560][180]LogTemp: Display: PACKAGE_ROUTE 35.99 walk -5310 -5300
+[2026.12.31-15.47.34:109][272]LogTemp: Display: PACKAGE_ROUTE 37.54 walk -4950 -4830
+[2026.12.31-15.47.35:510][356]LogTemp: Display: PACKAGE_ROUTE 38.94 walk -4930 -4300
+[2026.12.31-15.47.35:526][357]LogTemp: Display: PACKAGE_ROUTE 38.96 Roll
+[2026.12.31-15.47.35:544][358]LogTemp: Display: PACKAGE_ROUTE 38.98 action state
+[2026.12.31-15.47.36:226][399]LogTemp: Display: PACKAGE_ROUTE 39.66 action state
+[2026.12.31-15.47.36:244][400]LogTemp: Display: PACKAGE_ROUTE 39.68 lesson
+[2026.12.31-15.47.37:926][502]LogTemp: Display: PACKAGE_ROUTE 41.36 walk -4700 -3510
+[2026.12.31-15.47.41:426][711]LogTemp: Display: PACKAGE_ROUTE 44.86 walk -4800 -2860
+[2026.12.31-15.47.44:409][891]LogTemp: Display: PACKAGE_ROUTE 47.84 walk -4710 -2410
+[2026.12.31-15.47.44:426][891]LogTemp: Display: PACKAGE_ROUTE 47.86 lesson
+[2026.12.31-15.47.47:126][ 53]LogTemp: Display: PACKAGE_ROUTE 50.56 walk -4650 -1400
+[2026.12.31-15.47.49:777][212]LogTemp: Display: PACKAGE_ROUTE 53.21 walk -4480 -410
+[2026.12.31-15.47.51:293][303]LogTemp: Display: PACKAGE_ROUTE 54.73 walk -4080 0
+[2026.12.31-15.47.53:010][406]LogTemp: Display: PACKAGE_ROUTE 56.45 walk -3450 0
+[2026.12.31-15.47.53:326][425]LogTemp: Display: PACKAGE_ROUTE 56.76 wait
+[2026.12.31-15.47.53:343][426]LogTemp: Display: PACKAGE_ROUTE 56.78 Attack
+[2026.12.31-15.47.53:359][427]LogTemp: Display: PACKAGE_ROUTE 56.80 action state
+[2026.12.31-15.47.54:543][499]LogTemp: Display: PACKAGE_ROUTE 57.98 action state
+[2026.12.31-15.47.54:560][499]LogTemp: Display: PACKAGE_ROUTE 58.00 lesson
+[2026.12.31-15.47.54:810][514]LogTemp: Display: PACKAGE_ROUTE 58.25 walk -3390 0
+[2026.12.31-15.47.55:110][532]LogTemp: Display: PACKAGE_ROUTE 58.55 wait
+[2026.12.31-15.47.55:126][533]LogTemp: Display: PACKAGE_ROUTE 58.56 Attack
+[2026.12.31-15.47.55:143][534]LogTemp: Display: PACKAGE_ROUTE 58.58 action state
+[2026.12.31-15.47.56:327][606]LogTemp: Display: PACKAGE_ROUTE 59.76 action state
+[2026.12.31-15.47.56:493][615]LogTemp: Display: PACKAGE_ROUTE 59.93 wait
+[2026.12.31-15.47.56:509][617]LogTemp: Display: PACKAGE_ROUTE 59.95 lesson
+[2026.12.31-15.47.56:526][617]LogTemp: Display: PACKAGE_ROUTE 59.96 Attack
+[2026.12.31-15.47.56:543][618]LogTemp: Display: PACKAGE_ROUTE 59.98 action state
+[2026.12.31-15.47.57:727][689]LogTemp: Display: PACKAGE_ROUTE 61.16 action state
+[2026.12.31-15.47.57:893][699]LogTemp: Display: PACKAGE_ROUTE 61.33 wait
+[2026.12.31-15.47.57:910][701]LogTemp: Display: PACKAGE_ROUTE 61.35 lesson
+[2026.12.31-15.47.58:760][744]LogTemp: Display: PACKAGE_ROUTE 62.08 arena entrance
+[2026.12.31-15.48.00:763][865]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/BossIntro.png
+[2026.12.31-15.48.08:742][329]LogTemp: Display: PACKAGE_ROUTE 72.14 first parry phase
+[2026.12.31-15.48.08:894][339]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/FirstParry.png
+[2026.12.31-15.48.09:164][340]LogTemp: Display: PACKAGE_ROUTE 72.22 wait
+[2026.12.31-15.48.09:167][341]LogTemp: Display: PACKAGE_ROUTE 72.33 slow motion
+[2026.12.31-15.48.10:099][397]LogTemp: Display: PACKAGE_ROUTE 72.70 first parry
+[2026.12.31-15.48.10:459][418]LogTemp: Display: PACKAGE_ROUTE 72.84 combat
+[2026.12.31-15.48.10:467][419]LogTemp: Display: PACKAGE_ROUTE 72.86 Attack
+[2026.12.31-15.48.11:185][462]LogTemp: Display: PACKAGE_ROUTE 73.57 first thrust
+[2026.12.31-15.48.11:199][463]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=270
+[2026.12.31-15.48.12:465][539]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/Combat.png
+[2026.12.31-15.48.22:737][143]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=240
+[2026.12.31-15.48.27:920][454]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=210
+[2026.12.31-15.48.39:471][147]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=180
+[2026.12.31-15.48.44:655][458]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=150
+[2026.12.31-15.48.56:204][151]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=120
+[2026.12.31-15.49.01:389][462]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=90
+[2026.12.31-15.49.12:938][155]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=60
+[2026.12.31-15.49.18:121][466]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=30
+[2026.12.31-15.49.29:673][159]LogTemp: Display: PACKAGE_ENDING 152.06 EMordenEndingStage::Victory
+[2026.12.31-15.49.29:673][159]LogTemp: Display: PACKAGE_ROUTE counter player=90 boss=0
+[2026.12.31-15.49.29:673][159]LogTemp: Display: PACKAGE_ROUTE 152.06 boss fight
+[2026.12.31-15.49.29:688][160]LogTemp: Display: PACKAGE_ROUTE 152.08 ending
+[2026.12.31-15.49.30:504][209]LogTemp: Display: PACKAGE_ROUTE 152.90 wait
+[2026.12.31-15.49.30:522][210]LogTemp: Display: PACKAGE_ROUTE 152.91 ending lock start
+[2026.12.31-15.49.30:654][219]LogTemp: Display: PACKAGE_ROUTE 153.05 ending movement
+[2026.12.31-15.49.30:688][220]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/Victory.png
+[2026.12.31-15.49.35:141][471]LogTemp: Display: PACKAGE_ENDING 157.48 EMordenEndingStage::Cinematic
+[2026.12.31-15.49.38:143][652]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/Cinematic.png
+[2026.12.31-15.50.04:239][204]LogTemp: Display: PACKAGE_ENDING 186.62 EMordenEndingStage::Credits
+[2026.12.31-15.50.05:241][265]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/Credits.png
+[2026.12.31-15.51.08:256][ 43]LogTemp: Display: PACKAGE_ENDING 250.64 EMordenEndingStage::Epilogue
+[2026.12.31-15.51.09:269][104]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/Epilogue.png
+[2026.12.31-15.51.16:959][555]LogTemp: Display: PACKAGE_ROUTE 259.35 end screen
+[2026.12.31-15.51.17:373][580]LogTemp: Display: PACKAGE_CAPTURE C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/packaging/PortfolioFinal/screens/EndScreen.png
+[2026.12.31-15.51.17:436][581]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::StartScreen frames=33 avg_fps=45.89 low_1pct_fps=4.64 max_ms=215.50
+[2026.12.31-15.51.17:436][581]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Tutorial frames=3709 avg_fps=59.76 low_1pct_fps=40.12 max_ms=244.60
+[2026.12.31-15.51.17:436][581]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::BossIntro frames=585 avg_fps=58.11 low_1pct_fps=13.37 max_ms=244.28
+[2026.12.31-15.51.17:436][581]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::FirstParry frames=89 avg_fps=51.17 low_1pct_fps=3.70 max_ms=269.94
+[2026.12.31-15.51.17:436][581]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Combat frames=4741 avg_fps=59.84 low_1pct_fps=42.36 max_ms=236.22
+[2026.12.31-15.51.17:437][581]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Ending frames=6396 avg_fps=59.62 low_1pct_fps=33.50 max_ms=246.41
+[2026.12.31-15.51.17:437][581]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::EndScreen frames=27 avg_fps=54.48 low_1pct_fps=16.11 max_ms=62.06
+[2026.12.31-15.51.17:437][581]LogTemp: Display: PACKAGE_ROUTE PASS time=259.78 player=90 boss=0

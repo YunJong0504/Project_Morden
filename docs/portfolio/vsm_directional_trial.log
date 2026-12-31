@@ -1,0 +1,15 @@
+LogCsvProfiler: Display: Metadata set : commandline="" Project_Morden -RenderOffscreen -windowed -ForceRes -ResX=1920 -ResY=1080 -NoVSync -nosound -unattended -ExecCmds="r.Shadow.Virtual.ResolutionLodBiasDirectional -0.5,r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving -0.5,Morden.PackageTest,t.MaxFPS 144" -abslog=C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/PortfolioQA/vsm_directional_retry.log""
+LogInit: Command Line: -RenderOffscreen -windowed -ForceRes -ResX=1920 -ResY=1080 -NoVSync -nosound -unattended -ExecCmds="r.Shadow.Virtual.ResolutionLodBiasDirectional -0.5,r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving -0.5,Morden.PackageTest,t.MaxFPS 144" -abslog=C:/Users/user/Desktop/Unreal_Engine/01_Projects/Project_Morden/Saved/PortfolioQA/vsm_directional_retry.log
+[2026.12.31-15.39.57:137][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.12.31-15.39.57:137][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.31-15.39.59:426][  0]LogShaderLibrary: Warning: Spent 34.03 ms in a blocking wait for shader preload, NumRefs: 10, FramePreloadStarted: 1, CurrentFrame: 1
+[2026.12.31-15.39.59:426][  0]LogShaderLibrary: Warning: Spent 33.99 ms in a blocking wait for shader preload, NumRefs: 10, FramePreloadStarted: 1, CurrentFrame: 1
+[2026.12.31-15.40.00:546][  0]r.Shadow.Virtual.ResolutionLodBiasDirectional = "-0.5"
+[2026.12.31-15.40.00:546][  0]r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving = "-0.5"
+[2026.12.31-15.44.20:044][265]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Tutorial frames=8667 avg_fps=141.50 low_1pct_fps=101.84 max_ms=37.01
+[2026.12.31-15.44.20:044][265]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::BossIntro frames=598 avg_fps=59.55 low_1pct_fps=30.94 max_ms=105.80
+[2026.12.31-15.44.20:044][265]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::FirstParry frames=244 avg_fps=141.07 low_1pct_fps=47.37 max_ms=47.52
+[2026.12.31-15.44.20:045][265]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Combat frames=11380 avg_fps=143.95 low_1pct_fps=119.62 max_ms=14.89
+[2026.12.31-15.44.20:046][265]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::Ending frames=15373 avg_fps=143.33 low_1pct_fps=105.67 max_ms=61.21
+[2026.12.31-15.44.20:046][265]LogTemp: Display: PACKAGE_PERF phase=EMordenGamePhase::EndScreen frames=2 avg_fps=121.43 low_1pct_fps=113.57 max_ms=8.80
+[2026.12.31-15.44.20:046][265]LogTemp: Display: PACKAGE_ROUTE PASS time=258.46 player=90 boss=0
