@@ -53,6 +53,6 @@
 | 튜토리얼 낙석 | [MordenTutorialRockfall.cpp](Source/Project_Morden/MordenTutorialRockfall.cpp) |
 | 패키지 실제 입력 회귀 시험 | [MordenPackageTest.cpp](Source/Project_Morden/MordenPackageTest.cpp) |
 
-[기술 포트폴리오](docs/portfolio/TECHNICAL_PORTFOLIO.md) · [최종 QA 및 최적화](docs/portfolio/FINAL_QA.md) · [최종 맵 수정 및 검증](docs/deliveries/YOONG_20261229/final_patch_connection.md) · [실제 해상도·포커스 검증](docs/release/final_resolution_focus_20261231.md)
+[최종 게임 기획서 (Notion)](https://app.notion.com/p/447358635faf8190b37bd27f2c7b46f2) · [기술 포트폴리오](docs/portfolio/TECHNICAL_PORTFOLIO.md) · [최종 QA 및 최적화](docs/portfolio/FINAL_QA.md) · [최종 맵 수정 및 검증](docs/deliveries/YOONG_20261229/final_patch_connection.md) · [실제 해상도·포커스 검증](docs/release/final_resolution_focus_20261231.md)
 
 **제작 상태** — 완성 프로젝트의 로컬 실행본 및 개발 기록을 포트폴리오용으로 정리한다. 게임 출시 및 실행 파일 공개 배포 계획은 없다.
